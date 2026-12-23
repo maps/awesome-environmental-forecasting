@@ -11,7 +11,7 @@ metadata:
 
 Install from conda-forge, which the project recommends: the PyPI package lacks xESMF, so regridding is disabled there. In a `uv` environment `import xscen` fails with `No module named 'pip'` until you add `pip` to it. Version 0.16.0 needs xclim 1.0 or newer.
 
-`compute_indicators` returns a dict keyed by output frequency, such as `"YS-JAN"`. Keep the `time` dimension (the default) in `climatological_op` when you will call `compute_deltas`, which needs it. Metadata travels in `cat:` attributes. In 0.15.3 `spatial.creep_fill` became `spatial.apply_weights`, and `spatial.creep_weights` takes `size`, the window width (`2 * n + 1`), in place of `n`.
+`compute_indicators` returns a dict keyed by output frequency, such as `"YS-JAN"`. Keep the `time` dimension (the default) in `climatological_op` when you will call `compute_deltas`, which needs it. Metadata travels in `cat:` attributes. In 0.15.3 `spatial.creep_fill` became `spatial.apply_weights`, and `spatial.creep_weights` takes `size`, the window width (`2 * n + 1`), in place of `n`. The old names still work with a warning.
 
 ```python
 # conda install -c conda-forge xscen

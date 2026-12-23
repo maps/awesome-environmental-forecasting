@@ -23,9 +23,9 @@ incidence = xr.DataArray([math.radians(35)] * 2, dims="x",
 dswe = compute_leinss_dswe(phase, incidence, wavelength_m=0.2384)   # metres
 ```
 
-The attributes are required: missing units or a missing phase definition raises an error. Phase is reference minus secondary, so a positive value means snow gain. Many processors use the opposite sign.
+The attributes are required: missing units or a missing phase definition raises an error. Phase is reference minus secondary, so a positive value means snow gain. If yours is secondary minus reference, flip the sign first, because the package refuses that definition.
 
-Results are changes between two dates in dry snow only. Absolute snow water equivalent and wet snow are out of scope. Remove atmospheric delay with `apply_phase_corrections()` and tie the phase to a known point with `reference_phase()` first; nothing is corrected or masked for you. `accumulate_dswe()` sums consecutive pairs.
+Results are changes between two dates in dry snow only. Absolute snow water equivalent and wet snow are out of scope. Remove atmospheric delay with `apply_phase_corrections()` and tie the phase to a known point with `reference_phase()` first, and mask low coherence yourself. `add_gunw_incidence()` sets only layover, shadow and grazing pixels to NaN. `accumulate_dswe()` sums consecutive pairs.
 
 Read NISAR files with `snowin.io.open_gunw()`. For incidence angles use the NISAR DEM, whose heights refer to the ellipsoid. Downloading NISAR data needs a free NASA Earthdata login.
 

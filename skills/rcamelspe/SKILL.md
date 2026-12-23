@@ -20,7 +20,7 @@ q <- load_pe_timeseries(gauge_ids = "PE_110139", variables = c("prec", "flow_obs
                         start_date = "2000-01-01", end_date = "2000-06-30")
 ```
 
-Check `nrow(stations)`: 2 means you are still on the sample and 136 is the full set. In a new session point to the data with `set_camels_pe_path()`.
+Check `nrow(stations)`: 2 means you are still on the sample and 136 is the full set. The sample covers only the year 2000 and its `flow_obs` is all NA, so the example shows no observed flow until you download. The download unpacks one folder down: in a new session run `set_camels_pe_path("CAMELS-PE/CAMELS-PE")`.
 
 Flow is in mm/day. `flow_obs` is the observed record and has many gaps, while `flow_sim` is a model simulation. The hydrological signatures in the attributes come from the simulated flow, so compute your own from `flow_obs` for work on observations. Dates run from 1981 to 2025. The data licence is CC BY 4.0. `RCamelsPE` is a separate package with similar function names.
 

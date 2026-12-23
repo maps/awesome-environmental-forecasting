@@ -9,7 +9,7 @@ metadata:
   example: ran
 ---
 
-Install with `pip install "hydromodpy>=2"` on Python 3.11 to 3.13. Version 2 has wheels for Linux x86-64, macOS arm64 and Windows only. On Linux arm64 an unpinned install silently gives 1.0.0, a different interface.
+Install with `pip install "hydromodpy>=2"` on Python 3.11 to 3.13. Version 2 installs only on Linux x86-64 (glibc 2.35 or newer), macOS arm64 and Windows, because it pins `whitebox-workflows`, which has wheels for those alone. On Linux arm64 an unpinned install silently gives 1.0.0, a different interface.
 
 ```bash
 hmp workspace init .

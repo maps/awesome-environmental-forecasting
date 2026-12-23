@@ -13,7 +13,7 @@ metadata:
 
 Call `pisco_download()` first; `pisco_read()` reads the cache and goes online only with `download = TRUE`. Monthly rainfall is 57 MB, daily rainfall 1.5 GB. A failed download returns `NULL` with a message, so check the result.
 
-`dates = c(1997, 1998)` selects those two years, and `aoi` takes `c(xmin, ymin, xmax, ymax)` or an `sf` object. `pisco_extract()` names its value column `precipitation` for temperature too, and gives climatology layers the date 1970-01-01; rename and number them yourself.
+Two years in `dates` are a range, so `c(1997, 2000)` returns all four years; three or more select only the years you list. `aoi` takes `c(xmin, ymin, xmax, ymax)` or an `sf` object. `pisco_extract()` names its value column `precipitation` for temperature too, and gives climatology layers the date 1970-01-01; rename and number them yourself.
 
 ```r
 # install.packages("rpisco")

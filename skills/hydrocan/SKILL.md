@@ -18,7 +18,7 @@ st <- hc_read_stations("cehq")
 q <- hc_read_daily_flows(c("030101", "3-230"), start_date = Sys.Date() - 30)
 ```
 
-The source is worked out from the station id; pass `source =` to fix it. `hc_read_flows()` gives sub-daily flow, and `hc_read_levels()` and `hc_read_daily_levels()` give stage. Every reader returns the same columns, with values in m3/s and sub-daily times in UTC. Check `parameter`, because Hydro-Quebec also reports `water_inflow`.
+The source is worked out from the station id; pass `source =` to fix it. `hc_read_flows()` gives sub-daily flow, and `hc_read_levels()` and `hc_read_daily_levels()` give stage. Flow is in m3/s and level in m, as the `unit` column says. Daily readers return a `date` column, and sub-daily readers a `timestamp` in UTC. Check `parameter`, because Hydro-Quebec also reports `water_inflow`.
 
 Hydro-Quebec serves only about the last 10 days, under a non-commercial licence (CC BY-NC 4.0). CEHQ has daily data only. British Columbia logger sites can lag by months, so a recent request may return no rows. `hc_citation()` gives the reference to cite.
 

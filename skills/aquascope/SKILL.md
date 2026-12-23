@@ -23,7 +23,7 @@ fit = flood_analysis(rec["series"], method="gev", return_periods=[10, 100])
 print(fit.return_periods, fit.confidence_intervals)      # 90 % interval
 ```
 
-The box is west, south, east, north. Read `rec["note"]`: records come from the project's own archive first, which can be weeks old, so pass `prefer_archive=False` for the agency's latest. `method` also takes `lp3`, `gumbel`, `gev_lmoments` and `gpd`.
+The box is west, south, east, north. Read `rec["note"]`: records come from the project's own archive first, which can be weeks old, so pass `prefer_archive=False` for the agency's latest. `method` also takes `lp3`, whose interval stays at 90 % whatever `ci_level` you pass, `gumbel` and `gev_lmoments`, which return no interval, and `gpd`, which needs a `threshold`. The MCP `find_stations` tool returns 25 gauges unless you raise its limit (200 at most).
 
 Most sources need no key. `USGS_API_KEY` raises the USGS limit, and Brazil's ANA needs credentials. River reaches and 15-day forecasts from GEOGLOWS and GloFAS are model output. The project says its Bulletin 17C fit does not yet match published examples with low outliers, so check design floods elsewhere.
 

@@ -9,7 +9,7 @@ metadata:
   example: ran
 ---
 
-Individual ensemble members are kept for about three days. For verification, request an ensemble mean model. The docs say most means are stored from March 2026, but the free address refused dates more than about three months old here, so save what you need. Names end in `_ensemble_mean`, and each variable gains a `_spread` twin. They use the same `/v1/ensemble` address as the members.
+Individual ensemble members are kept for about three days; older dates return empty values with no error. For verification, request an ensemble mean model. The docs say most means are stored from March 2026, but the free address refused dates more than about three months old here, so save what you need. Names end in `_ensemble_mean`, and each variable gains a `_spread` twin. They use the same `/v1/ensemble` address as the members.
 
 ICON ensembles moved to native grids on 6 October 2026 under the same model names, so the returned grid point can differ from older pulls. NOAA's AI ensembles are `ncep_aigefs025` and `ncep_hgefs025_ensemble_mean`. The seasonal API (`https://seasonal-api.open-meteo.com/v1/seasonal`) returns 51 members, from EC46 for 46 days and SEAS5 after that. Its values are not bias-corrected. The flood API still serves GloFAS v4.
 

@@ -13,7 +13,7 @@ GloFAS v5.0 became the operational forecast on 9 December 2026. Its reanalysis r
 
 - `system_version`: `operational` is gone. Use `version_5_0`, one version per forecast request. For v4 forecasts use `version_4_0` up to 8 December 2026 and `version_4_0_legacy` after it, for ten months.
 - The historical set takes `year`, `month`, `day` and a new `timespan`: `time_mean` for discharge and runoff, `instantaneous` for snow and soil wetness.
-- Forecasts take `forcing` (`ecmwf_ifs` or `ecmwf_aifs`) and `product_type` `control_forecast`, `ensemble_perturbed_forecasts` or `aifs_single_forecast`.
+- Forecasts take the same `timespan`, plus `leadtime_hour`, `forcing` (`ecmwf_ifs` or `ecmwf_aifs`) and `product_type` `control_forecast`, `ensemble_perturbed_forecasts` or `aifs_single_forecast`.
 
 Forecasts to 46 days are in the new `cems-glofas-subseasonal`. Discharge is in m3/s. Version 5 was recalibrated, so keep thresholds, bias corrections and forecasts on one version. Use the data store's own address and a free token, and accept the licence on the dataset page once.
 

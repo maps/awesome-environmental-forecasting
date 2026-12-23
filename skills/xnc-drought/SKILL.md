@@ -4,14 +4,14 @@ description: xnc-drought, Python code for SPI, SPEI, soil-moisture and streamflo
 license: CC0-1.0
 metadata:
   package: github:artessen/xnc-drought
-  version: "1.0.1"
+  version: "1.1.0"
   checked: "2026-12-23"
   example: ran
 ---
 
 `agg_period` counts time steps of `periodicity`. A 3-month SPI is `[3]` on monthly data and `[9]` on dekadal data. The result is a tuple with one Dataset per period, so unpack it.
 
-`spei` takes precipitation minus PET as its input; compute PET with `xnc_drought.pet` and report which method you used. Values outside the fitted range come back as infinity, which breaks means and plots, so set `bound_extremes=3` and say that you did. A cell needs at least 20 values per calendar month in the reference period (`min_obs_points`), or it stays missing.
+`spei` takes precipitation minus PET as its input; compute PET with `xnc_drought.pet` and report which method you used. Values outside the fitted range come back as infinity, which breaks means and plots, so set `bound_extremes=3` and say that you did. Since 1.1.0, `pzero_method="centre_of_mass"` gives dry months a finite value instead. A cell needs at least 20 values per calendar month in the reference period (`min_obs_points`), or it stays missing. SPI counts only non-zero totals, so months that are often dry drop out.
 
 Put the code under a `__main__` guard: with `ncores` above 1 the workers import your script again. For large grids, set `max_memory_gb`. An SPI of -2 says nothing about a return period; use `xnc_drought.extremes.return_levels` for that.
 

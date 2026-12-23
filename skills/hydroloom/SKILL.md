@@ -21,7 +21,7 @@ net <- add_levelpaths(net, name_attribute = "name", weight_attribute = "total_km
 navigate_hydro_network(net, start = 5, mode = "UM")
 ```
 
-Since 1.2.0 tables carry classes and functions check them: `navigate_hydro_network()` stops until `add_levelpaths()` has run. dplyr verbs drop the class, so wrap the result in `hy()` again. Mode `"UT"` also needs a `dn_topo_sort` column, which NHDPlus tables have.
+Since 1.2.0 tables carry classes and functions check them: `navigate_hydro_network()` stops until `add_levelpaths()` has run. `group_by()`, `summarise()` and `as_tibble()` drop the class, so wrap the result in `hy()` again; `filter()`, `mutate()`, `select()` and joins keep it. Mode `"UT"` also needs a `dn_topo_sort` column, which NHDPlus tables have.
 
 Use `to_flownetwork()` for braided networks; `add_toids(return_dendritic = FALSE)` is deprecated. 1.3.0 adds `get_confluences()` and `get_subpath()` for distances along a main stem. The repository documents 1.4.0, which is not yet on CRAN.
 

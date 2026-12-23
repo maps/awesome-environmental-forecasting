@@ -18,11 +18,10 @@ x <- hydro_service("UK_NRFA")
 timeseries_parameters(x)
 st <- stations(x)
 q <- timeseries(x, parameter = "water_discharge", stations = "39001",
-                start_date = "2020-01-01", end_date = "2020-01-10")
-q <- subset(q, as.Date(timestamp) >= "2020-01-01" & as.Date(timestamp) <= "2020-01-10")
+                start_date = "2020-01-01", end_date = "2020-01-10", mode = "range")
 ```
 
-Filter by date yourself: the `UK_NRFA` adapter ignored the range in 0.1.5 and returned the whole record from 1900. `mode = "complete"` asks for 1900 to today on purpose. Pass `stations`, because the default is every station of the provider.
+Pass `mode = "range"` whenever you give dates. Almost every adapter defaults to `mode = "complete"`, which ignores them and asks for the whole record. Pass `stations`, because the default is every station of the provider.
 
 The result has one row per value with `unit`, `quality_code` and `source_url`. Adapters break when an agency changes its service: `SE_SMHI` returned HTTP 406 for discharge on 23 December 2026, while its station list worked. Norway needs `NVE_API_KEY` and Brazil needs `ANA_IDENTIFICADOR` and `ANA_SENHA` as environment variables. Reuse terms differ by provider and are listed in `hydro_services()`.
 

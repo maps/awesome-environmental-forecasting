@@ -13,7 +13,7 @@ metadata:
 
 Set `REF_CONFIGURATION` first, because the database, software and results all go there. Pass `--provider` to `ref solve`, or it schedules every installed provider; `--dry-run` lists the work. Fetching both registries below takes about 570 MB, and the full obs4REF collection about 30 GB.
 
-Version 0.21 removed `climate_ref_core.cmip6_to_cmip7` and `ConvertedCMIP7Request`: ingest published CMIP7 files with `--source-type cmip7`. Versions 0.18.0 to 0.20.3 recorded the wrong input datasets for some executions when obs4REF was ingested, so rerun those.
+Version 0.21 removed `climate_ref_core.cmip6_to_cmip7` and `ConvertedCMIP7Request`: ingest published CMIP7 files with `--source-type cmip7`. Versions 0.18.0 to 0.20.3 recorded the wrong input datasets for some executions when obs4REF was ingested. Upgrading leaves those records as they are; back up the database and run the project's `scripts/repair-execution-datasets.py`.
 
 ```sh
 # pip install climate-ref climate-ref-example

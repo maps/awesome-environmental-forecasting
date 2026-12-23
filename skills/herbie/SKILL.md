@@ -9,7 +9,7 @@ metadata:
   example: ran
 ---
 
-The package installs as `herbie-data` and imports as `herbie`. Since 2026.10.0, `model="ifs"` returns the 0.1° grid for dates after 20 October 2026, and those files are split: the default is the surface file, and pressure levels need `levtype="pl"`. Pass `resolution="0p25"` for the older grid with every field in one file. A series that crosses that date changes grid unless you set the resolution.
+The package installs as `herbie-data` and imports as `herbie`. Since 2026.10.0, `model="ifs"` returns the 0.1° grid for dates from 20 October 2026 (the 00 UTC run that day has no 0.1° file, so it is not found), and those files are split: the default is the surface file, and pressure levels need `levtype="pl"`. Pass `resolution="0p25"` for the older grid with every field in one file. A series that crosses that date changes grid unless you set the resolution.
 
 `fxx` is the lead time in hours. The search string is a regular expression matched against the file's index, so look at `H.inventory()` first: NOAA files use names such as `TMP:2 m above ground` and ECMWF files use `:2t:`. Only the matching bytes are downloaded. NOAA's RRFS and REFS, which replaced NAM and HREF in November 2026, are `model="rrfs"` and `model="refs"`.
 
