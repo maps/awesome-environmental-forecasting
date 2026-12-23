@@ -136,7 +136,7 @@ GATES = {}
 LOCK = threading.Lock()
 
 
-def request(url, method="GET"):
+def request(url, method="GET", limit=None):
     """Return (status, body). Retries when a server asks us to slow down."""
     host = urllib.parse.urlsplit(url).netloc
     with LOCK:
@@ -149,7 +149,7 @@ def request(url, method="GET"):
         with gate:
             try:
                 with urllib.request.urlopen(urllib.request.Request(url, headers=headers, method=method), timeout=45, context=TLS) as r:
-                    return r.status, b"" if method == "HEAD" else r.read(8_000_000)
+                    return r.status, b"" if method == "HEAD" else r.read(limit)
             except urllib.error.HTTPError as err:
                 status = err.code
                 if status not in (429, 500, 502, 503, 504):
@@ -237,7 +237,7 @@ def bad_link(url):
     """Return (url, error or None, refused)."""
     status, _ = request(url, "HEAD")
     if status != 200:
-        status, _ = request(url)
+        status, _ = request(url, limit=1000)
     # An API address given without its parameters answers 400 or 422, which shows it is there.
     if isinstance(status, int) and (status < 400 or status in (400, 422)):
         return url, None, False
