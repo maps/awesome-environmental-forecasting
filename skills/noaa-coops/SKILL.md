@@ -23,6 +23,6 @@ highs = battery.get_data(begin_date="20260601", end_date="20260603", product="da
 
 Water levels come back as `v` (value), `s` (standard deviation), `f` (flags) and `q` (quality). Long requests are split into blocks, so look at `df.attrs["missing_blocks"]` for gaps that failed to download. Datums are in `battery.datums`.
 
-Version 1.0.0 (September 2026) needs Python 3.11 and is the first PyPI release since 0.4.0. Its `get_derived_product()` returns sea level trends, projections, flood-day counts and extreme water levels, for example with `"sea_level_trends"`.
+Version 1.0.0 (September 2026) needs Python 3.11 and is the first PyPI release since 0.4.0. Its `get_derived_product()` returns `"sea_level_trends"`, `"slr_projections"`, `"htf_annual"` flood-day counts and more. Check `stationId` in the trends result against your station: NOAA's service sometimes answers with every station, and the package keeps the first one, which is Nawiliwili in Hawaii.
 
 Docs: https://github.com/GClunies/noaa_coops

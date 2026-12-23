@@ -19,9 +19,9 @@ profiles = points.argo.point2profile()
 levels = profiles.argo.interp_std_levels([10, 50, 90])
 ```
 
-`mode="standard"` keeps good data and picks the best available values; `"research"` keeps delayed-mode data only, and `"expert"` returns everything with its flags. Use `.float(wmo)` or `.profile(wmo, cycle)` in place of `.region(box)`.
+For climate work use `mode="research"`, which keeps delayed-mode data flagged good; `"expert"` returns everything with its flags. Use `.float(wmo)` or `.profile(wmo, cycle)` in place of `.region(box)`.
 
-For biogeochemical floats use `DataFetcher(ds="bgc", params="DOXY", measured="DOXY")`. Since 1.4.0 the dataset has `ds.argo.canyon_b.predict()` for nutrients and carbonate variables and `ds.argo.content.predict()` for a consistent carbonate set.
+For biogeochemical floats use `DataFetcher(ds="bgc", params="DOXY", measured="DOXY")`. Since 1.4.0 the dataset has `ds.argo.canyon_b.predict()` for nutrients and carbonate variables and `ds.argo.content.predict()` for a consistent carbonate set. Install PyCO2SYS, numba and joblib for these.
 
 Version 1.5.0 deprecates `src="argovis"` and `ArgoNVSReferenceTables`; use `ArgoReferenceTable` for the latter. It also adds `ArgoFloat.open_profile()`. A "No module named pip" message during import is harmless.
 
