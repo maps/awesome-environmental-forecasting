@@ -8,7 +8,7 @@ metadata:
   example: ran
 ---
 
-scenfire picks events from simulations you already have (for example from FlamMap or FARSITE); it does not spread fire. `surface_threshold` multiplies `reference_surface` (mean annual burned area), so it is about the number of years to simulate, although the help page says 0 to 1. `check_fire_data()` returns a suitable value.
+scenfire picks events from simulations you already have (it reads FLP20 fire-list files with `flp20_to_df()`); it does not spread fire. `surface_threshold` multiplies `reference_surface` (mean annual burned area), so it is about the number of years to simulate, although the help page says 0 to 1. `check_fire_data()` returns a suitable value.
 
 `select_events()` starts its own workers and exports variables by name from the global environment, so in 0.1.0 your objects must be called exactly `event_probabilities`, `target_hist` and `bins`, at top level, with an `event_surfaces` object present.
 

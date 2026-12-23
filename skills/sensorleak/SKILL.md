@@ -23,6 +23,6 @@ a <- sensor_audit(d, time = "timestamp", sensor = "sensor_id", split = "split",
 summary(a)   # details in a$temporal, a$sensor, a$spatial
 ```
 
-`spatial_threshold` is in kilometres and defaults to 1; set it to the range of spatial correlation in your data. The audit leaves out overlapping lag windows: call `check_window_leakage()` for those. The spatial check compares rows pair by pair in 0.1.0, so pass unique sites when the data are long.
+`spatial_threshold` is in kilometres and defaults to 1; set it to the range of spatial correlation in your data. The audit leaves out overlapping lag windows: call `check_window_leakage()` for those. The spatial check reports pairs of rows, so pass one row per site when the data are long.
 
 Docs: https://github.com/division55/sensorLeak
