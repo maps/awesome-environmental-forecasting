@@ -11,7 +11,7 @@ metadata:
 
 TimesFM 3.0 is imported from `timesfm3`, a second module inside the `timesfm` package; the 2.5 code stays in `timesfm`, and 1.0 or 2.0 checkpoints need `timesfm==1.3.0`. Install the `torch` extra, because plain `timesfm` brings no backend and the 3.0 classes are missing without it.
 
-The 3.0 weights (1.3 GB) are restricted to non-commercial, non-production use. For commercial work use the Apache-2.0 2.5 weights, or 3.0 through BigQuery ML. Targets are `(variates, time)`; past-and-future covariates span context plus horizon. `TimesFM3Evaluator` has benchmark defaults that clip forecasts at zero when the history is non-negative, while `TimesFM3Forecaster` leaves them alone.
+The 3.0 weights (1.3 GB) are restricted to non-commercial, non-production use. For commercial work use the Apache-2.0 2.5 weights, or 3.0 through BigQuery ML. Targets are `(variates, time)`; past-and-future covariates span context plus horizon. `TimesFM3Evaluator` has benchmark defaults that clip forecasts at zero when the history is non-negative, while `TimesFM3Forecaster` leaves them alone. With more than 32 targets and covariates together, the evaluator splits the targets into groups and, if the covariates alone pass 31, drops some at random without a warning. Only the last 15,360 steps of history are used.
 
 ```python
 # pip install "timesfm[torch]"

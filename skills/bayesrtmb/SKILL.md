@@ -9,9 +9,9 @@ metadata:
   example: ran
 ---
 
-Model code uses Stan's block structure and distribution names (`normal`, `exponential`, `binomial`), written in R inside `rtmb_code()`. Declare parameters with `Dim()`, which carries bounds, and `random = TRUE` for Laplace-integrated effects.
+Model code uses Stan's block structure and distribution names (`normal`, `exponential`, `binomial`), written in R inside `rtmb_code()`. Declare parameters with `Dim()`, which carries bounds. Mark random effects with `random = TRUE`: `$optimize()` integrates them out by the Laplace approximation, while `$sample()` and `$variational()` do so only with `laplace = TRUE`.
 
-One model object gives every estimate: `$sample()` for NUTS, `$optimize()` for MAP, `$variational()`, and `$classic()` for frequentist output from the wrappers. Iterations are `sampling` and `warmup`, not one total. Chains run in sequence unless you set `parallel = TRUE`, which needs the `future` package. Wrappers such as `rtmb_glmer()` default to flat priors. Release 0.5.1 corrected bridge sampling and several Jacobians, so recompute marginal likelihoods and Bayes factors from earlier versions.
+One model object gives every estimate: `$sample()` for NUTS, `$optimize()` for MAP, `$variational()`, and `$classic()` for frequentist output from the wrappers. Iterations are `sampling` and `warmup`, not one total. Chains run in sequence unless you set `parallel = TRUE`, which needs the `future` package. Wrappers such as `rtmb_glmer()` default to flat priors. Release 0.5.1 corrected bridge sampling for simplex parameters and `sample(map = ...)` fits, and the Jacobians of correlation, covariance and centered parameters. Refit such models from earlier versions and recompute their marginal likelihoods and Bayes factors.
 
 ```r
 library(BayesRTMB)

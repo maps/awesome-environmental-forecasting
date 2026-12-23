@@ -19,7 +19,7 @@ pred <- emulator_predict(em, d$pde_para_test, dt_pde_test = d$dt_pde_test)
 sqrt(mean(unlist(Map(function(p, y) (p - y)^2, pred, d$dt_pde_test))))
 ```
 
-`emulator_predict()` here uses the held-out runs' own lagged output to build its autoregressive inputs, so the score is one step ahead. To draw fields at untried inputs with no simulator run, use `calibration_prepare()` followed by `emulator_simulate()`.
+`emulator_predict()` here uses the held-out runs' own lagged output to build its autoregressive inputs, so the score is one step ahead. To draw fields at untried inputs with no simulator run, or to calibrate, fit with `emulator_learn(..., covariance = "sigma2R")`; the default covariance is refused. Then call `calibration_prepare()` with lower and upper parameter bounds, followed by `emulator_simulate()` or `calibration_fit()`.
 
 Each field is stored column by column on `Ny` rows and `Nx` columns, row index fastest. Output from `gen_pde()` on a rectangular grid is stored the other way round, so pass it with `Nx` and `Ny` swapped.
 

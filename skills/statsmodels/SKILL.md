@@ -11,7 +11,7 @@ metadata:
 
 Use `rng=` wherever you would have written `seed=` or `random_state=`. The release notes say the old names only warn, but `simulate(random_state=...)` on a SARIMAX result raised a `TypeError` in 0.15.0.
 
-Many functions now return named tuples that unpack as before. Where the number of values would change, 0.15 keeps the old tuple and warns, and 0.16 switches over. That group includes `adfuller`, `kpss`, `acf` with `alpha` or `qstat`, `acorr_breusch_godfrey` and `het_arch`. Pass `result_object=True` and read fields by name, such as `.pvalue`, so the code works in both versions. Options given as strings are now validated and raise `ValueError` when misspelt. Formulas can use `formulaic` as well as `patsy`.
+Many functions now return named tuples that unpack as before. Where the number of values would change, 0.15 keeps the old tuple and warns, and 0.16 switches over. That group includes `adfuller`, `kpss`, `acf` with only one of `alpha` and `qstat`, `acorr_breusch_godfrey` and `het_arch`. Pass `result_object=True` and read fields by name, such as `.pvalue`, so the code works in both versions. Options given as strings are now validated and raise `ValueError` when misspelt. Formulas can use `formulaic` as well as `patsy`.
 
 ```python
 # pip install statsmodels

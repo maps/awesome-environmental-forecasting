@@ -24,6 +24,6 @@ glance(glm)
 
 Version 0.15.0 changed the Laplace log-likelihood of `spglm()` and `spgautor()`: it restores a constant term and, for `estmethod = "ml"`, uses a different determinant. AIC, BIC and log-likelihood from earlier versions are on another scale, so refit every candidate in one version before comparing.
 
-Since 0.14.0, `splm()` and `spautor()` report t-tests with Satterthwaite degrees of freedom when n is 500 or less. Set `ddf = "asymptotic"` for the earlier z-tests. That release also added `kcv()`, `conditional()` simulation and `decorrelate()`, which prepares spatial data for random forests or xgboost.
+Since 0.14.0, `splm()` and `spautor()` report t-tests with Satterthwaite degrees of freedom when n is 500 or less. Set `ddf = "asymptotic"` for the earlier z-tests. That release also added `kcv()`, `conditional()` simulation for point models (areal models follow in 0.15.0) and `decorrelate()`, which removes spatial correlation from the data and fits a random forest or xgboost model to the result.
 
 Docs: https://usepa.github.io/spmodel/

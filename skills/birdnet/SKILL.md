@@ -24,6 +24,8 @@ if __name__ == "__main__":
     emb = model.encode("soundscape.wav").embeddings
 ```
 
-Paths can be a file, a folder or a list. Limit species with `custom_species_list`, whose labels read `Scientific name_Common name`. For the location filter load `birdnet.load("geo", "3.0", "onnx")` and call `predict(lat, lon, week=20)`; weeks run from 1 to 48. The 2.4 weights are CC BY-NC-SA, the 3.0 weights Apache-2.0. Do not compare 3.0 scores made before 1.5.0, which used a preview model.
+Paths can be a file, a folder or a list. Limit species with `custom_species_list`, whose labels read `Scientific name_Common name`. By default `predict` keeps at most 5 species per 3-second segment and scores of 0.1 or more.
+
+For the location filter load `geo = birdnet.load("geo", "4.0", "onnx")`, then pass `model.species_list_for(geo.predict(lat, lon, week=20, min_confidence=0.1))` as `custom_species_list`; weeks run from 1 to 48. Labels from geo 3.0 raise a `ValueError` in BirdNET 3.0, and an empty list keeps every species. The 2.4 weights are CC BY-NC-SA, the 3.0 weights Apache-2.0. Do not compare 3.0 scores made before 1.5.0, which used a preview model.
 
 Docs: https://birdnet-team.github.io/birdnet/stable/

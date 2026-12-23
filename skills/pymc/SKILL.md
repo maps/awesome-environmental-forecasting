@@ -11,7 +11,7 @@ metadata:
 
 `pm.sample` returns an xarray `DataTree`. Add groups with `dt.update(other)` where older code called `extend`, and take a group as a dataset with `dt["posterior"].dataset`. Use `pm.Data` for all data containers and `pm.compile` to compile a function.
 
-nutpie is the default NUTS sampler when it is installed (extra `pymc[nutpie]`) and tunes for 400 steps; PyMC's own sampler tunes for 1000. Set `tune` yourself. In `sample_posterior_predictive`, `var_names` only chooses what is saved. Name variables to redraw in `sample_vars` and variables to reuse in `freeze_vars`. Two traps on a fresh install of 6.5.1: the default progress bar imports matplotlib, which pip does not bring, and a machine with `g++` but no Python headers stops at `Python.h: No such file`. Install the headers or set `PYTENSOR_FLAGS=cxx=`.
+nutpie is the default NUTS sampler when it is installed (extra `pymc[nutpie]`) and tunes for 400 steps; PyMC's own sampler tunes for 1000. Set `tune` yourself. In `sample_posterior_predictive`, `var_names` only chooses what is saved. Name variables to redraw in `sample_vars` and variables to reuse in `freeze_vars`. Two traps on a fresh install of 6.5.1: the default progress bar imports matplotlib, which pip does not bring, and a machine with `g++` but no Python headers stops at `Python.h: No such file`. Install the headers or set `PYTENSOR_FLAGS=cxx=`. PyMC's own sampler runs chains in separate processes, so a script on macOS or Windows needs an `if __name__ == "__main__":` guard or `cores=1`.
 
 ```python
 # pip install pymc matplotlib
@@ -22,7 +22,7 @@ with pm.Model():
     xd = pm.Data("x", x)
     b = pm.Normal("b", 0, 1, shape=2)
     pm.Poisson("y", pm.math.exp(b[0] + b[1] * xd), observed=y, shape=xd.shape)
-    dt = pm.sample(tune=1000, random_seed=1)
+    dt = pm.sample(tune=1000, cores=1, random_seed=1)
     pm.set_data({"x": np.array([1.1, 1.2])})
     pred = pm.sample_posterior_predictive(dt, predictions=True)
 dt.update(pred)

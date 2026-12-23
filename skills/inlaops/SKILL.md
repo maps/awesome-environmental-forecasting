@@ -11,7 +11,7 @@ metadata:
 
 Connects `bru` fits to vetiver, pins and plumber, so clients without R can post covariates or coordinates and get back `.pred`, `.pred_low`, `.pred_high` and `.pred_sd`. Models fitted to points are served; areal fits are not yet.
 
-Installing inlaops brings neither INLA, which is not on CRAN, nor the serving packages. Fit with `control.compute = list(config = TRUE)`, or the endpoint cannot sample the posterior. Give `pred_formula` as a character string, because the metadata is stored as YAML. Requests use 200 posterior samples unless you set `n_samples` in the metadata. For a parsnip fit from `bru_reg()`, pass the inner `fit$fit` to `vetiver_model()`. `bru_score()` returns CRPS, log, squared-error and Dawid-Sebastiani scores.
+Installing inlaops brings neither INLA, which is not on CRAN, nor the serving packages. Fit with `control.compute = list(config = TRUE)`, or the endpoint cannot sample the posterior. Give `pred_formula` as a character string, because the metadata is stored as YAML. Requests use 200 posterior samples unless you set `n_samples` in the metadata. For a parsnip fit from `bru_reg()`, pass the inner `fit$fit` to `vetiver_model()`. `.pred_low` and `.pred_high` are a 95% credible interval for whatever `pred_formula` computes; a linear predictor leaves out observation noise, so new observations scatter wider. The same goes for `bru_score()` (CRPS, log, squared-error and Dawid-Sebastiani scores): put the random draw in its formula, for example `~ rpois(length(x1), exp(Intercept + x1))`.
 
 ```r
 install.packages(c("inlaops", "vetiver", "pins", "plumber"))

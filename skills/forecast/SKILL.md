@@ -9,9 +9,9 @@ metadata:
   example: ran
 ---
 
-Since 9.0.0 `ets()` accepts missing values, so fit the series as it is and leave the gaps unfilled. The same release adds functions that return a model you can keep, inspect and refit, then pass to `forecast()`: `rw_model()`, `mean_model()`, `theta_model()`, `spline_model()` and `croston_model()`. The one-step forms `naive()`, `meanf()`, `thetaf()`, `splinef()` and `croston()` still work. `croston_model()` does not accept missing values.
+Since 9.0.0 `ets()` accepts missing values, so fit the series as it is and leave the gaps unfilled. The same release adds functions that return a model you can keep, inspect and refit, then pass to `forecast()`: `rw_model()`, `mean_model()`, `theta_model()`, `spline_model()` and `croston_model()`. The one-step forms `naive()`, `meanf()`, `thetaf()`, `splinef()` and `croston()` still work. `croston_model()` and `spline_model()` do not accept missing values.
 
-Version 9.1.0 corrects prediction intervals for some ETS models with damped trend or additive seasonality, so recompute stored intervals. It also adds `type = "additive"` to `theta_model()` for additive seasonal adjustment. For tidy dataframes of many series, use the fable package by the same group.
+Version 9.1.0 corrects forecasts and prediction intervals for ETS(M,Ad,M), and prediction intervals for ETS(A,N,A) and ETS(M,N,A), so recompute stored results from those models. It also adds `type = "additive"` to `theta_model()` for additive seasonal adjustment. For tidy dataframes of many series, use the fable package by the same group.
 
 ```r
 # install.packages("forecast")

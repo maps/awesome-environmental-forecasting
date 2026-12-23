@@ -24,6 +24,6 @@ if __name__ == "__main__":
     # many models: bacpipe.run_pipeline_for_models(models=["birdnet", "perch_v2"], audio_dir="audio")
 ```
 
-`"birdnet"` is BirdNET 2.4 and `"birdnet_v3"` is 3.0. Checkpoints go to `bacpipe_model_checkpoints` in the working directory. The Linux package needs CUDA wheels that exist for x86-64 only, so ARM Linux fails to install. Audio on a server: `audio_dir = "ssh /path/on/server"` plus `ssh_configs` in the settings. Each model keeps its own licence.
+`"birdnet"` is BirdNET 2.4. `"birdnet_v3"` is preview 3.1 of BirdNET 3.0, with other classes, scores and embeddings than the final model; use the `birdnet` package for that one. Checkpoints go to `bacpipe_model_checkpoints` in the working directory. The Linux package needs CUDA wheels that exist for x86-64 only, so ARM Linux fails to install. On Windows the TensorFlow models, BirdNET 2.4 among them, need Python 3.11. An `audio_dir` that starts with `ssh ` lets the dashboard play and draw clips from a server after the embeddings are made; making them needs the audio on the machine that runs the models. Each model keeps its own licence.
 
 Docs: https://bacpipe.readthedocs.io/en/latest/

@@ -9,11 +9,11 @@ metadata:
   example: ran
 ---
 
-Check that it still answers before you rely on it. Version 0.1.2 reads `waterservices.usgs.gov`, which USGS plans to shut down in the first quarter of 2027. For anything that must keep running, use `dataretrieval.waterdata` in Python or the `read_waterdata` functions in R's `dataRetrieval`, which use the replacement service.
+Check that it still answers before you rely on it. Version 0.1.2 reads `waterservices.usgs.gov`, which USGS shuts down on 22 February 2027, with planned slowdowns and outages from January. For anything that must keep running, use `dataretrieval.waterdata` in Python or the `read_waterdata` functions in R's `dataRetrieval`, which use the replacement service.
 
 No key is needed. Find a gauge with `usgs_find_nearest_sites` or `usgs_find_sites`, then pass its number as text, because the leading zero matters. Discharge (`00060`, the default parameter) is in cubic feet per second and gauge height (`00065`) in feet.
 
-`usgs_get_flood_status` compares the stage with National Weather Service flood levels. The markdown output of `usgs_get_instantaneous_values` shows only the last 20 readings, so ask for `response_format: "json"` to get up to 2000. Recent values marked `P` are provisional.
+`usgs_get_flood_status` compares the stage with National Weather Service flood levels. The markdown output of `usgs_get_instantaneous_values` shows only the last 20 readings, so ask for `response_format: "json"`, which returns the newest 2000 unless you raise `max_points`. A value of `-999999` means no reading, for example because of ice. Recent values marked `P` are provisional.
 
 ```sh
 claude mcp add usgs -- uvx usgs-mcp

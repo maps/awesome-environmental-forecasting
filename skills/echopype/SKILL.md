@@ -11,7 +11,7 @@ metadata:
 
 0.12.0 needs Python 3.13 or newer. On Python 3.12 pip installs 0.11.1 without a warning, so check `ep.__version__`. The project moved from OSOceanAcoustics to the echostack-org organisation on GitHub.
 
-0.12.0 adds BI500 files, `channels=` to read only some channels, and `commongrid.resample_to_geometry()`, which follows Echoview's match geometry. `combine_echodata` is on its way to deprecation.
+0.12.0 adds BI500 files, `channels=` to read only some channels, and `commongrid.resample_to_geometry()`, which follows Echoview's match geometry. `combine_echodata` still works but warns that support ends in 0.12.1.
 
 ```python
 # pip install echopype      (Python 3.13+)

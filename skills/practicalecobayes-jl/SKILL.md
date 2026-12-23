@@ -11,7 +11,7 @@ metadata:
 
 Each kernel draws one block of a model from its exact full conditional, inside the `Gibbs` sampler of PracticalBayes.jl. That package has its own `@model` and `Gibbs`, so load it instead of Turing. Kernels: `PolyaGammaLogit` for logistic coefficients, `OccupancyStates`, `NMixtureAbundance`, `IsingStates` and `PottsLabels`.
 
-Each kernel takes a function of the current state `c`, returning the pieces its conditional needs; read other variables from `c.values`. Leave missing visits out with `ismissing`, and restrict the detection regression to sites whose current state is occupied. `sample` returns a FlexiChain.
+Each kernel takes a function of the current state `c`, returning the pieces its conditional needs; read other variables from `c.values`. `PolyaGammaLogit` uses its own `prior_mean=0` and `prior_sd=2.5`, so pass both when the prior in your model differs. Leave missing visits out with `ismissing`, and restrict the detection regression to sites whose current state is occupied. `sample` returns a FlexiChain.
 
 ```julia
 using PracticalBayes, PracticalEcoBayes, Distributions

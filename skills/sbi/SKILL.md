@@ -11,7 +11,7 @@ metadata:
 
 The classes are `NPE`, `NLE`, `NRE`, `FMPE`, `NPSE` and `Simformer`; the `SNPE`-style aliases were removed in 0.28.0. Choose a network with a config object from `sbi.neural_nets`, such as `MAFConfig` or `NSFConfig`. Strings like `"maf"` still work with a warning and go away in 0.30.
 
-Defaults moved in 0.28, so results differ from older runs. The zuko NSF has three transforms (`num_transforms=5` restores the old net), and variational inference trains an NSF (`q="maf"` restores the old flow). `simulate_from_theta` runs a simulator in parallel. Trainers and posteriors have `save()` and `load()`. Set `TQDM_DISABLE=1` to silence progress output. It needs Python 3.11 and torch 2.5 or newer.
+Defaults moved in 0.28.0 and again in 0.28.1, so results differ from older runs. Since 0.28.1 the zuko NSF has three transforms (`num_transforms=5` restores the old count), and variational inference trains an NSF (`q="maf"` restores the old flow). `simulate_from_theta` runs a simulator in parallel when you set `num_workers`; the default is one. Trainers and posteriors have `save()` and `load()`. Set `TQDM_DISABLE=1` to silence progress output. It needs Python 3.11 and torch 2.5 or newer.
 
 ```python
 import torch

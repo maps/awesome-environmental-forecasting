@@ -11,7 +11,7 @@ metadata:
 
 `ForecastingAssistant()` works without an LLM or key: fixed rules choose the forecaster, lags and estimator, so the same data gives the same result. `forecast` returns `predictions`, `metrics` and `code`, the plain skforecast script it ran. With `test_size` it scores on the held-out end of the series; leave that out to forecast the real future. Use `compare` to rank candidates against a seasonal naive baseline.
 
-Only `ask()` needs a model, through the `llm` extra. It requires Python 3.11. Foundation models need the `foundation` extra, and since 0.6.0 runs above 500 inference windows need `confirm_cost=True`.
+Only `ask()` needs a model, through the `llm` extra. It requires Python 3.11. Foundation models need the `foundation` extra. `backtest` and `compare` stop with an error before a run of more than 50 estimator fits, or 500 foundation-model windows, unless you pass `confirm_cost=True`.
 
 ```python
 # pip install skforecast-ai
@@ -25,7 +25,7 @@ result = ForecastingAssistant().forecast(data=df, target="flow", date_column="da
 print(result.metrics, result.code)
 ```
 
-In Claude Code the MCP server installs with `/plugin marketplace add skforecast/skforecast-ai`, then `/plugin install skforecast-ai@skforecast-ai`. Its tools include `profile`, `plan`, `create_cv`, `backtest`, `compare` and `forecast`, and they read CSV files.
+In Claude Code the MCP server needs `uv` and installs with `/plugin marketplace add skforecast/skforecast-ai`, then `/plugin install skforecast-ai@skforecast-ai`. Its tools include `profile`, `plan`, `create_cv`, `backtest`, `compare` and `forecast`, and they read CSV files.
 
 The project ships a fuller skill: https://github.com/skforecast/skforecast-ai/tree/main/plugin/skills
 

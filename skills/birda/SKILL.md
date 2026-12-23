@@ -15,12 +15,14 @@ The README on the main branch describes unreleased features. The registry in 1.8
 
 ```bash
 curl -L https://github.com/tphakala/birda/releases/download/v1.8.1/birda-linux-x64-v1.8.1.tar.gz | tar xz
-birda models list-available
-birda models install birdnet-v24 --default
-birda recordings/ -o results/ -c 0.5 --lat 60.17 --lon 24.94 --week 24
-birda recording.wav --output-mode ndjson
-birda clip results/*.csv -c 0.7 -o clips --pre 3 --post 5
+./birda models list-available            # keep libonnxruntime.so next to the binary
+./birda models install birdnet-v24 --default     # in a terminal, asks you to type accept
+./birda recordings/ -o results/ -c 0.5 --lat 60.17 --lon 24.94 --week 24
+./birda recording.wav --output-mode ndjson
+./birda clip results/*.csv --base-dir recordings -c 0.7 -o clips --pre 3 --post 5
 ```
+
+`clip` looks for the audio beside each results file, so give `--base-dir` when the results went to another folder.
 
 There are Linux x86-64, Windows and Apple silicon builds, and CUDA bundles for the first two; for other machines build with `cargo build --release --no-default-features`. The BirdNET 2.4 weights are non-commercial. A file whose output exists is skipped unless you add `--force`.
 

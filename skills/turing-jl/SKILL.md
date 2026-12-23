@@ -11,7 +11,7 @@ metadata:
 
 Since 0.45 `sample` returns a FlexiChain. Index it with `chn[@varname(ρ)]` or a symbol, and summarise with `Turing.summarystats(chn)`. For the old type, run `using MCMCChains` and pass `chain_type=MCMCChains.Chains`; Turing no longer loads that package.
 
-`MH()` proposes from the prior and `MH(cov_matrix)` is a random walk over all linked parameters. To tune one variable, give it its own `MH(cov_matrix)` block inside `Gibbs`. `SGLD` and `SGHMC` were removed in 0.48. Gibbs models must create missing values as variables inside the model, since a `missing` in the arguments is refused, and every variable needs a block. For SMC the evidence is `chain[:log_normalizing_constant]`.
+`MH()` proposes from the prior and `MH(cov_matrix)` is a random walk over all linked parameters. To tune one variable, give it its own `MH(cov_matrix)` block inside `Gibbs`. `SGLD` and `SGHMC` were removed in 0.48. Gibbs models must create missing values as variables inside the model, since a `missing` in the arguments is refused, and every variable needs a block. For SMC the log evidence is `chain[:log_normalizing_constant]`, called `:logevidence` before 0.47; the value from `PG` is biased, so do not compare models with it.
 
 ```julia
 using Turing

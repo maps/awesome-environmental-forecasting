@@ -11,7 +11,7 @@ metadata:
 
 Bantham returns joint sample paths, so it can answer event questions that separate quantiles cannot: the chance of crossing a threshold at any step, for several steps running, or by a given time. Models are `digiLab-ai/bantham-1.2M` and `-4.7M`, 6.5 and 20 MB. It needs no PyTorch. Use the `hub` extra to download weights, and Python 3.11 or later.
 
-Arrays are `(batch, variates, time)` with NaN for gaps; `known_covariates` span context plus horizon. `floor` and `ceiling` are hard limits on every path. Conditions refer to a target by name, so pass `target_names` to `forecast`. `quantiles` has its 11 levels on the last axis, and `paths` is `(batch, 128, variates, horizon)`.
+Arrays are `(batch, variates, time)` with NaN for gaps; `known_covariates` span context plus horizon. Only the last 512 steps of context are read, without a warning. `floor` and `ceiling` are hard limits on every path. Conditions refer to a target by name, so pass `target_names` to `forecast`. `quantiles` has its 11 levels on the last axis, and `paths` is `(batch, 128, variates, horizon)`.
 
 ```python
 # pip install "bantham[hub]"

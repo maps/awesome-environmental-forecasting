@@ -11,7 +11,7 @@ metadata:
 
 A Python version of Joshua Chan's MATLAB toolkit with the same function names, imported as `statespace_toolkit`. It draws the whole state path at once from its banded precision matrix, where Kalman-based samplers step through time.
 
-`simulate_states(K, c, ndraws)` takes the sparse posterior precision `K` and the vector `c`, and returns three things: draws shaped (time, draws), the posterior mean, and the Cholesky factor. For a finished sampler call `ssm.models.uc` (trend plus gap with stochastic volatility), `ssm.models.sv` or `ssm.models.tvp_midas`. Results are structs with attribute access, and `res.forecast.q` holds predictive quantiles for the next `horizon` periods. The tutorials read data that is only in the GitHub repository, so clone it to run them.
+`simulate_states(K, c, ndraws)` takes the sparse posterior precision `K` and the vector `c`, and returns three things: draws shaped (time, draws), the posterior mean, and the Cholesky factor. For a finished sampler call `ssm.models.uc` (trend plus gap with stochastic volatility), `ssm.models.sv` or `ssm.models.tvp_midas`. Results are structs with attribute access. For `uc`, `res.forecast.q` holds predictive quantiles for the next `horizon` periods; `sv` needs a separate call to `ssm.models.sv_forecast`, and `tvp_midas` puts its nowcast in `res.nowcast` when `X` has one row more than `y`. The tutorials read data that is only in the GitHub repository, so clone it to run them.
 
 ```python
 import numpy as np, scipy.sparse as sp, statespace_toolkit as ssm

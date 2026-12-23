@@ -11,7 +11,7 @@ metadata:
 
 Extends dynamax to stochastic differential equations observed at arbitrary times, so you pass the observation times instead of resampling to a grid. The import name is `cd_dynamax`.
 
-`t_emissions` must have shape `(n, 1)`; a flat vector raises an `IndexError`. A NaN in the data makes the likelihood NaN unless you pass `emission_mask`, True where a value was observed (linear models since 0.4.2, nonlinear Gaussian models since 0.6.0). `initialize` returns parameters and their properties, and `fit_sgd` needs both. `ContDiscreteNonlinearGaussianSSM` and `ContDiscreteNonlinearSSM` cover nonlinear drift and non-Gaussian observations. In our run the default parameters printed many "matrix is not positive definite" warnings while the results stayed finite.
+`t_emissions` must have shape `(n, 1)`; a flat vector raises an `IndexError`. A NaN in the data makes the likelihood NaN unless you pass `emission_mask`, True where a value was observed (linear models since 0.4.2, nonlinear Gaussian models since 0.6.0). `initialize` returns parameters and their properties, and `fit_sgd` needs both. `ContDiscreteNonlinearGaussianSSM` covers nonlinear drift, and `ContDiscreteNonlinearSSM` adds non-Gaussian observations but takes no mask.
 
 ```python
 import jax.numpy as jnp, jax.random as jr

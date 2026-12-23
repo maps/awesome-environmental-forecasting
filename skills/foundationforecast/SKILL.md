@@ -11,7 +11,7 @@ metadata:
 
 Pass a dataframe with `unique_id`, `ds` and `y`; `forecast`, `cross_validation` and `detect_anomalies` then run every model and return one column per alias. Known-future covariates go in `X_df`, and only some models use them.
 
-Name each checkpoint with `repo_id`. The defaults can be old: `Chronos()` loads `amazon/chronos-t5-large`, so write `repo_id="amazon/chronos-3-small"`. Point-only models such as Kumo raise on `level` unless you pass `prediction_intervals=ConformalIntervals(...)`. The package is Apache-2.0, but each model keeps its own licence: TimesFM 3.0, TimeH2O, ChakraTS, Moirai, Tabby and recent TabPFN weights are non-commercial. The install pulls the libraries of most models, so give it a separate environment.
+Name each checkpoint with `repo_id`. The defaults can be old: `Chronos()` loads `amazon/chronos-t5-large`, so write `repo_id="amazon/chronos-3-small"`. Point-only models such as Kumo raise on `level` unless you pass `prediction_intervals=ConformalIntervals(...)`. The package is Apache-2.0, but each model keeps its own licence: TimesFM 3.0, TimeH2O, ChakraTS, Moirai, Tabby, recent TabPFN and the default PatchTST-FM weights are non-commercial. The install pulls the libraries of most models, so give it a separate environment.
 
 ```python
 # pip install foundationforecast

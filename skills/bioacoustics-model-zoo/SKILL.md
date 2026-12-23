@@ -24,6 +24,6 @@ geo = bmz.BirdNETGeomodel()
 likely = geo.get_species_list(51.2, -4.1, week=20, threshold=0.1)
 ```
 
-Install the extra for each family: `[perch]`, `[hawkears]`, `[birdset]` or `[all]`. `bmz.list_models()` lists the classes. The geomodel is version 4.0, where week runs from 1 to 48. Model licences differ from the package's MIT; BirdNET 2.4 is non-commercial.
+Install the extra for each family: `[perch]`, `[hawkears]` (HawkEars 1), `[hawkears2]`, `[birdset]` or `[all]`. `bmz.list_models()` lists the classes. The geomodel is version 4.0, where week runs from 1 to 48. Model licences differ from the package's MIT; BirdNET 2.4 is non-commercial.
 
 Docs: https://github.com/kitzeslab/bioacoustics-model-zoo

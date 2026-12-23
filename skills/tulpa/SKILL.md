@@ -9,7 +9,7 @@ metadata:
   example: ran
 ---
 
-Install with `install.packages("tulpa")`. Name the grouping column in the formula with `spatial(region)`, then describe the structure in the separate `spatial =` argument.
+Install with `install.packages("tulpa")`. For areas, name the grouping column in the formula with `spatial(region)` and describe the structure in the separate `spatial =` argument. For points, leave that term out and pass `spatial = spatial_gp(~ lon + lat)` or `spatial_spde()`.
 
 ```r
 library(tulpa)
@@ -23,7 +23,7 @@ summary(fit)
 predict(fit, newdata = data.frame(x = c(-1, 1)), type = "link", se.fit = TRUE)
 ```
 
-`mode = "auto"` picks a sampler or a Laplace method and records why in `summary(fit)$inference`. Variational modes run only when named. Families are strings such as `"neg_binomial_2"`; `family_names()` lists them. The summary prints a reliability verdict, so check it before using the intervals.
+`mode = "auto"` picks a sampler or a Laplace method and records why in `summary(fit)$inference`. Variational modes run only when named. Families are strings such as `"neg_binomial_2"`; `family_names()` lists them. The summary prints a reliability verdict, so check it before using the intervals. `predict()` holds area, time and group effects at zero, so the example gives the same value in every region; it adds the spatial field only for point models.
 
 CRAN has 0.7.5 while GitHub is at 0.8.0, whose `pathfinder()` has different arguments and output. Occupancy and abundance likelihoods live in the companion package tulpaObs. The authors call the interface experimental.
 

@@ -11,7 +11,7 @@ metadata:
 
 Since 3.2.0 the Auto models reject `cpus=` and `gpus=` with a `TypeError`. Pass `ray_options=RayOptions(gpus=1)`, imported from `neuralforecast.auto`; keep it at one GPU per trial and let Ray spread the trials.
 
-Since 3.3.0 `save` writes safetensors and JSON, and `load` refuses older pickled folders. Convert one with `python -m neuralforecast.migrate ./old_checkpoints/`, or pass `allow_pickle=True` if you trust it. Remote paths need `trust_remote=True`, and custom losses must be registered with `register_loss` in the loading process too. `TimeLLM` can no longer be saved. Training length is `max_steps`, counted in batches.
+Since 3.3.0 `save` writes safetensors and JSON, and `load` refuses an older folder if it holds `dataset.pkl`, which `save` wrote by default. Convert one with `python -m neuralforecast.migrate ./old_checkpoints/`, or pass `allow_pickle=True` if you trust it. Remote paths need `trust_remote=True`, and custom losses must be registered with `register_loss` in the loading process too. `TimeLLM` can no longer be saved. Training length is `max_steps`, counted in batches.
 
 ```python
 # pip install neuralforecast

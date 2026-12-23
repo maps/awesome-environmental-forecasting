@@ -13,7 +13,7 @@ Needs Node 24 or newer, or Bun, and no key. It gives observations and tide predi
 
 Start with `noaa_marine_find_stations`, by coordinates and `types`. Its `query` matches station names, so a town with no station of that name returns nothing. Tide stations often have no gauge, so look for `water_level` in `capabilities` before asking for observations.
 
-For recent water levels use `interval: "6min"`. `hourly` is published about a month late and fails with `verified_data_lag`. Tide station times are local and buoy times are UTC, so pass `time_zone: "gmt"` when you compare them. Units default to feet; `units: "metric"` gives metres. Heights are above mean lower low water unless you set `datum`.
+For recent water levels use `interval: "6min"`. `hourly` is published about a month late and fails with `verified_data_lag`. Tide station times are local and buoy times are UTC, so pass `time_zone: "gmt"` when you compare them. A reply shows 50 rows, about five hours of 6-minute data, unless you raise `limit` (up to 1,000). Tide heights default to feet; `units: "metric"` gives metres. Buoy readings are metric already. Heights are above mean lower low water unless you set `datum`.
 
 ```sh
 claude mcp add noaa-marine -- npx -y @cyanheads/noaa-marine-mcp-server@latest

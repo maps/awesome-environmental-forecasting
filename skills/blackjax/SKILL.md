@@ -11,7 +11,7 @@ metadata:
 
 You supply a function from a parameter pytree to a log density; tuning and the sampling loop are separate calls. `warmup.run` returns the tuned state and a dict of parameters to pass to the sampler. `run_inference_algorithm` returns the final state and the history, and since 1.7.0 it compiles its own loop, which avoids a slowdown on JAX 0.10.2 and later.
 
-Newer pieces: `multipathfinder`, whose importance-weighted draws can start chains (1.4), low-rank mass matrices through `window_adaptation_low_rank` (1.5), and `rhat`, `ess_bulk` and `ess_tail` (1.6.1). Those diagnostics expect `(chain, draw)` as the first two axes. Progress bars need the optional `fastprogress` package since 1.5. Optimisers come from optax, since 1.4 dropped jaxopt.
+Newer pieces: `multipathfinder`, whose importance-weighted draws can start chains (1.4), low-rank mass matrices (1.5) through `window_adaptation_low_rank`, its name since 1.6, and `rhat`, `ess_bulk` and `ess_tail` (1.6.1). Those diagnostics expect `(chain, draw)` as the first two axes. For a progress bar install `blackjax[progress]` and wrap the call in `with blackjax.progress_bar():`, which replaced the `progress_bar=True` argument in 1.6. Optimisers come from optax, since 1.4 dropped jaxopt.
 
 ```python
 import jax, jax.numpy as jnp, blackjax

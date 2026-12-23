@@ -22,6 +22,6 @@ plot(res)
 
 Supply annual layers or remove the seasonal cycle first with `compute_anomalies(x, cycle_type = "monthly", start_position = 8)`, where 8 means the first layer is August. It groups layers by position and ignores their dates. Pass the `$anomalies` element on.
 
-`workflow_tst()` controls false discoveries with the adaptive BKY method, while a direct call to `fdr_correction()` defaults to BH. `workflow_rta()` skips prewhitening. Each step is also available alone: `prewhiten()`, `trend_test()`, `slope_estimator()`. All rasters are held in memory, so try a crop before a large stack.
+`workflow_tst()` controls false discoveries with the adaptive BKY method, while a direct call to `fdr_correction()` returns both BH and BKY results unless you set `method`. `workflow_rta()` skips prewhitening and uses BH. Each step is also available alone: `prewhiten()`, `trend_test()`, `slope_estimator()`. All rasters are held in memory, so try a crop before a large stack.
 
 Docs: https://olive-r.github.io/sptrends/

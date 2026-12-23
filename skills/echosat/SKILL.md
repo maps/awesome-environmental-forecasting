@@ -11,7 +11,7 @@ metadata:
 
 One model produced all seven years together, so heights can be compared between years. The maps are open two ways. GeoTIFFs at echosat.uni-muenster.de need no login. The Earth Engine asset `projects/ai4forest/assets/echosat` is an image collection; call `.mosaic()` on it.
 
-In the GeoTIFFs, bands 1 to 7 are 2018 to 2024, values are integer centimetres, and nodata is -9999. Files are named by UTM zone and latitude band: Sentinel-2 tile T32TXP lies in `ECHOSAT_T32T_zstd.tif`. They run to tens of gigabytes, so read a window over HTTP, and set `GDAL_DISABLE_READDIR_ON_OPEN` as below or the read fails. They have no overviews. Data are CC BY 4.0; the repository's Apache-2.0 licence covers the training code.
+In the GeoTIFFs, bands 1 to 7 are 2018 to 2024, values are integer centimetres, and nodata is -9999. Files are named by UTM zone and latitude band: Sentinel-2 tile T32TXP lies in `ECHOSAT_T32T_zstd.tif`. They run to tens of gigabytes, so read a window over HTTP, and set `GDAL_DISABLE_READDIR_ON_OPEN` as below or the read fails. They hold reduced-size overviews, so for a quick look at a large area pass a small `out_shape` to `read`. Data are CC BY 4.0; the repository's Apache-2.0 licence covers the training code.
 
 ```python
 # pip install rasterio

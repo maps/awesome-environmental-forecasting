@@ -19,9 +19,11 @@ Y <- array(rnorm(n * q * nt), c(n, q, nt)); X <- array(rnorm(n * p * (nt + 2)), 
 prior <- make_prior(m0 = matrix(0, n + p, q), C0 = diag(n + p), nu0 = 3, Psi0 = diag(q), p = p)
 fit <- spFFBS(Y, X[, , 1:nt], D, grid = list(tau = c(0.5, 0.9), phi = c(2, 6)), prior = prior,
               do_BS = TRUE, do_forecast = TRUE, tnew = 2, X_all = X, L = 100, verbose = FALSE)
-fit$Wglobal
+data.frame(model = attr(fit$Wi, "model_labels"), weight = fit$Wglobal)
 dim(fit$forecast$Y_pred)
 ```
+
+`Wglobal` has no names and runs through the grid backwards, with the last `tau` and `phi` first, so read it beside the labels as above.
 
 Arrays are sites by variables by time. Version 1.0-1 takes covariates as the array `X`, where 0.0-2 took the observation matrix `P`. The system matrix is now `G_beta` (p by p) plus the scalar `rho`, both identity by default. Build the prior with `make_prior()`.
 

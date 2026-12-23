@@ -9,7 +9,7 @@ metadata:
   example: ran
 ---
 
-Install with `install.packages("ngme2")`. Models are built by function calls inside `f()`, such as `ar1()` or `matern()`; string names like `model = "ar1"` are rejected. Noise is `noise_nig()`, `noise_gal()` or `noise_normal()`.
+Install with `install.packages("ngme2")`. Models are built by function calls inside `f()`, such as `ar1()` or `matern()`; string names like `model = "ar1"` are rejected. Noise types include `noise_nig()`, `noise_gal()`, `noise_t()`, `noise_skew_t()` and `noise_normal()`.
 
 ```r
 library(ngme2)
@@ -23,6 +23,6 @@ predict(fit, map = list(ar = 301:305))[c("mean", "sd")]
 
 Give each `f()` term a `name`. `predict()` takes `map`, a list keyed by those names, plus `data` for fixed effects. Estimation is stochastic gradient descent over several chains, so heed the convergence warning and raise `iterations` or look at `traceplot()`. The short run above does warn.
 
-Version 1.0.0 fixed biased fixed-effect estimates under non-Gaussian measurement noise, so refit older models that used it.
+Version 1.0.0 fixed biased fixed-effect estimates under non-Gaussian measurement noise, and a wrong advection term in non-separable `spacetime()` models. Refit older models that used either.
 
 Docs: https://davidbolin.github.io/ngme2/

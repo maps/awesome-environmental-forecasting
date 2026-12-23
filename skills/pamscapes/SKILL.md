@@ -11,7 +11,7 @@ metadata:
 
 Load soundscape files (MANTA NetCDF, CSV or a data frame) with `loadSoundscapeData()` and detections with `loadDetectionData()`, then plot or bin.
 
-Since 0.17.2 a Makara export loads both `DETECTED` and `NOT_DETECTED` rows. Filter on `detectedFlag`, or set `detectedValues`, before counting; the plotting functions take `detectedValue`, `effort` and `matchEffort` to separate absence from missing effort.
+Since 0.17.2 a Makara export loads both `DETECTED` and `NOT_DETECTED` rows. Filter on `detectedFlag`, or set `detectedValues`, before counting. With `source = "csv"` always set `detectedValues`: without it the flag column is dropped and non-detections count as detections. The plotting functions take `detectedValue`, `effort` and `matchEffort` to separate absence from missing effort.
 
 ```r
 # install.packages("PAMscapes")
@@ -25,6 +25,6 @@ hits <- loadDetectionData(det, source = "csv", detectionType = "presence",
 table(hits$species)
 ```
 
-`source` defaults to `"makara"`, so name `"csv"` for other tables. `plotPSD()` takes one data frame since 0.15.0. `createOctaveLevel()` needs the full set of hybrid millidecade bands. `runSoundscapeExplorer()` and `runDetectionExplorer()` open interactive apps.
+`source` defaults to `"makara"`, so name `"csv"` for other tables. `plotPSD()` takes one data frame since 0.15.0. `createOctaveLevel()` stops if a hybrid millidecade band is missing between the lowest and highest in your data, and returns only the octaves those bands cover. `runSoundscapeExplorer()` and `runDetectionExplorer()` open interactive apps.
 
 Docs: https://cran.r-project.org/package=PAMscapes

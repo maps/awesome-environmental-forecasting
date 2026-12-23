@@ -9,9 +9,9 @@ metadata:
   example: read
 ---
 
-The package is `continuousintelligence`; the weights download on first load, 669 MB. History is `[variables, time]` as an array or tensor, or a dataframe with one column per variable. Arrays come back as `[variables, 9 quantiles, horizon]`; a dataframe comes back with `(variable, quantile)` columns. Set `horizon`, which defaults to 320 steps.
+The package is `continuousintelligence`; the first load downloads two checkpoints, 1.3 GB in all. History is `[variables, time]` as an array or tensor, or a dataframe with one column per variable. Arrays come back as `[variables, 9 quantiles, horizon]`; a dataframe comes back with `(variable, quantile)` columns. Set `horizon`, which defaults to 320 steps.
 
-Series passed together are forecast jointly and assumed to end at the same time. If their cutoffs differ, pass per-series `timestamps`, or a later series leaks the future into an earlier one. Calendar effects are used only when you give `timestamps` and `freq`. Histories above 16,384 steps switch to a second checkpoint.
+Series passed together are forecast jointly and assumed to end at the same time. If their cutoffs differ, pass per-series `timestamps`, or a later series leaks the future into an earlier one. Calendar effects are used only when the model has dates: pass `timestamps` and `freq` with an array, or give the dataframe a `DatetimeIndex`. Histories above 16,384 steps switch to the second checkpoint.
 
 ```python
 # pip install continuousintelligence

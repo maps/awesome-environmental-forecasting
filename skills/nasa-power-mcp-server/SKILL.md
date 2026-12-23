@@ -4,7 +4,7 @@ description: nasa-power-mcp-server, an MCP server for NASA POWER solar, wind, te
 license: CC0-1.0
 metadata:
   package: npm:@cyanheads/nasa-power-mcp-server
-  version: "0.5.0"
+  version: "0.5.1"
   checked: "2026-12-23"
   example: ran
 ---
@@ -13,7 +13,7 @@ Needs Node 24 or newer, or Bun, and no key. POWER is gridded history: weather ce
 
 Choose variables through `selection`, which needs a `mode`: `{"mode": "parameters", "parameters": [...]}`, or `"mode": "preset"` for a named set. Find codes with `nasa_power_search_parameters`.
 
-`PRECTOTCORR` is mm per day at every resolution, so multiply monthly values by the days in the month. Solar units follow `community`: `RE` gives kWh/m²/day and `AG` gives MJ/m²/day. The newest days come back null until NASA releases them. Monthly results include an extra annual row; drop it before averaging. Large results are stored as tables you read with `nasa_power_dataframe_query`.
+`PRECTOTCORR` is mm per day in daily and monthly data, so multiply monthly values by the days in the month; hourly data is mm per hour. Daily and monthly solar units follow `community`: `RE` gives kWh/m²/day and `AG` gives MJ/m²/day. Monthly requests take `startYear` and `endYear` in place of dates. The newest days come back null until NASA releases them. Monthly results include an extra annual row; drop it before averaging. Large results are stored as tables you read with `nasa_power_dataframe_query`.
 
 ```sh
 claude mcp add nasa-power -- npx -y @cyanheads/nasa-power-mcp-server@latest

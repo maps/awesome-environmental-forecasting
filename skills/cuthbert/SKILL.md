@@ -11,7 +11,7 @@ metadata:
 
 Reach for it over dynamax when the model needs sequential Monte Carlo, or when you already have the model matrices and want only the inference. It has no model classes: you pass functions that map the inputs of one time step to parameters.
 
-Covariances go in and come out as Cholesky factors (`chol_P0`, `chol_Q`, `chol_R`, `states.chol_cov`). `model_inputs` has T rows and the output has T + 1, because row 0 is the initial state. A NaN observation is skipped. `log_normalizing_constant` is cumulative, so the log likelihood is its last element. `parallel=True` suits the Gaussian and discrete methods. Particle and ensemble filters need `key=`. Importing `filter` hides the Python builtin.
+Covariances go in and come out as Cholesky factors (`chol_P0`, `chol_Q`, `chol_R`, `states.chol_cov`). Returned factors can have negative diagonals, so form `L @ L.T` before you read off a standard deviation. `model_inputs` has T rows and the output has T + 1, because row 0 is the initial state. The Kalman and ensemble filters skip a NaN observation; in a particle filter your own density has to handle it. `log_normalizing_constant` is cumulative, so the log likelihood is its last element. `parallel=True` suits the Gaussian and discrete methods. Particle and ensemble filters need `key=`. Importing `filter` hides the Python builtin.
 
 ```python
 import jax.numpy as jnp

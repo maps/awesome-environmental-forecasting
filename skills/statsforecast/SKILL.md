@@ -11,7 +11,7 @@ metadata:
 
 The models run in compiled C++ since 2.1.0, and Numba is no longer a dependency, so drop any `NUMBA_*` or `NIXTLA_NUMBA_*` settings and warm-up runs. The package pins `pandas<3`, so it cannot share an environment with code that needs pandas 3.
 
-New in 2.1.0: `UCM`, an unobserved-components model; `StatsForecast.simulate` for sample paths; and a `distribution` argument on `AutoARIMA` and `AutoETS` for non-normal errors. `StatsForecast(...)` takes no `df`; give the data to `forecast`, `fit` or `cross_validation`. Column names for `UCM` come from its settings unless you pass `alias`.
+New in 2.1.0: `UCM`, an unobserved-components model; `StatsForecast.simulate` for sample paths, which works for ARIMA and ETS but fails with `UCM`; and a `distribution` argument on `AutoARIMA` and `AutoETS` for non-normal errors. `StatsForecast(...)` takes no `df`; give the data to `forecast`, `fit` or `cross_validation`. Column names for `UCM` come from its settings unless you pass `alias`.
 
 ```python
 # pip install statsforecast

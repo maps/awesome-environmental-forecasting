@@ -11,7 +11,7 @@ metadata:
 
 1.0.0 changed the schema and the interface. A database now holds deployments, recordings, windows (with embeddings) and annotations, and you filter by their metadata. Convert an older database with the notebook `perch_hoplite/agile/99_migrate_db.ipynb` before opening it.
 
-Start with the notebooks in `perch_hoplite/agile` to embed audio and review results. TensorFlow is optional since 1.0, so install it if the embedding model needs it.
+Start with the notebooks in `perch_hoplite/agile` to embed audio and review results. TensorFlow is optional since 1.0. Install `perch-hoplite[tf]` to train classifiers, to convert an old database, or to embed with Perch or BirdNET; storing and searching work without it.
 
 ```python
 # pip install perch-hoplite

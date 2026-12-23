@@ -11,7 +11,7 @@ metadata:
 
 Output is a dataframe with `unique_id`, `ds` and `y`, ready for StatsForecast, MLForecast or NeuralForecast. `generate_series` draws from a mix of generators; import one from `synforecast.generators` to control the process, for example a seasonal period.
 
-For augmentation in 0.2.0 use `SynAugment`, with methods `augment`, `mbb`, `dba` and `mixup`. The README on GitHub describes unreleased classes such as `FitAndSimulate` and `CovariateEffects`; importing them from the PyPI version fails. Augmented frames contain the original series as well, under ids like `0_mbb_0`; pass `include_original=False` to `mbb` or `dba` to leave them out. Augment the training split only. The project is alpha, and the same seed can give different series after an upgrade.
+For augmentation in 0.2.0 use `SynAugment`, with methods `augment`, `mbb`, `dba` and `mixup`. The README on GitHub describes unreleased classes such as `FitAndSimulate` and `CovariateEffects`; importing them from the PyPI version fails. Augmented frames contain the original series as well as the new ones, which get ids like `0_mbb_0`; pass `include_original=False` to `mbb`, `dba` or `mixup` to leave the originals out. Augment the training split only. The project is alpha, and the same seed can give different series after an upgrade.
 
 ```python
 # pip install synforecast

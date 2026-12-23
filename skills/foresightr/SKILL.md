@@ -9,9 +9,9 @@ metadata:
   example: ran
 ---
 
-`backtest()` replays 36 past origins, scores 11 candidate models and an average of the best, and forecasts with the winner. The intervals are empirical quantiles of the backtest errors at each horizon. `total_forecast(bt, 6)` gives an interval for a sum, measured on past sums; adding monthly limits would overstate it.
+`backtest()` replays 36 past origins, scores 11 candidate models and an average of the best, and forecasts with the winner. The intervals are empirical quantiles of the relative backtest errors at each horizon. `total_forecast(bt, 6)` gives an interval for a sum, measured on past sums; adding monthly limits would overstate it.
 
-The default metric is MAPE, which breaks on zeros, so set `metric = "mase"` or `"mae"` for counts, rainfall or intermittent flow. A `ts` carries its period; a plain vector needs `period =`. The defaults need at least 48 observations before the first origin. Load it before or after tsibble and fabletools with care, because it masks `fill_gaps()`, `box_cox()` and `inv_box_cox()`. Installing from source compiles Rust; CRAN binaries avoid that.
+The default metric is MAPE, which cannot score periods whose actual value is zero, so set `metric = "mase"` or `"mae"` for counts, rainfall or intermittent flow. Zeros also drop the log and Holt-Winters models, with a warning. A `ts` carries its period; a plain vector needs `period =`. The defaults train on at least 48 observations, so a series shorter than 84 gets fewer than 36 origins without a warning, and one shorter than 60 raises an error. Load it before or after tsibble and fabletools with care, because it masks `fill_gaps()`, `box_cox()` and `inv_box_cox()`. Installing from source compiles Rust; CRAN binaries avoid that.
 
 ```r
 # install.packages("foresightr")

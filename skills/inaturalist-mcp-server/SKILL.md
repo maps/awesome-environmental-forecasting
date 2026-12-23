@@ -13,7 +13,7 @@ Needs Node 24 or newer, or Bun, and no key. It reads public records and cannot i
 
 Filters take numeric ids. Get a taxon id from `inaturalist_resolve_name` and a place id from `inaturalist_find_places`, and read the returned names, because several places can share one. Use `inaturalist_get_species_counts` for what lives in an area and `inaturalist_get_histogram` for seasonality, before paging through sightings.
 
-The histogram keeps only wild, research-grade records unless you change `quality_grade` and `captive`. Every reply lists the filters it applied, so compare those before comparing counts. Counts follow how many people were looking. For walks past 10,000 records, sort by `id` descending and follow `next_cursor`. Check `obscured` before mapping a point.
+Searches, species counts and histograms keep only wild, research-grade records unless you change `quality_grade` and `captive`. Every reply lists the filters it applied, so compare those before comparing counts. Counts follow how many people were looking. For walks past 10,000 records, sort by `id` descending and follow `next_cursor`. Check `obscured` before mapping a point.
 
 ```sh
 claude mcp add inaturalist -- npx -y @cyanheads/inaturalist-mcp-server@latest

@@ -11,7 +11,7 @@ metadata:
 
 `TabPFNClassifier()` and `TabPFNRegressor()` load TabPFN-3.5 since 9.0.0. The code is Apache-2.0, but every default weight since 2.5 is non-commercial. The first `fit` checks that the user has accepted the licence. Accepting is the user's decision: ask them to do it at https://ux.priorlabs.ai and to set `TABPFN_TOKEN`. TabPFN-2 weights allow commercial use with attribution, through `create_default_for_version(ModelVersion.V2)`.
 
-Pass raw columns, including text and missing values, and declare categories with `categorical_features_indices` in place of integer codes. Regressors saved before 10.0.0 must be fitted again. `sample_weight` raises for every released model since 10.1.0, which also breaks `BaggingRegressor` around it. On a CPU, 3.x models refuse tables above a sample limit.
+Pass raw columns, including text and missing values, and declare categories with `categorical_features_indices` in place of integer codes. Regressors saved before 10.0.0 must be fitted again. `sample_weight` raises for every released model since 10.1.0, which also breaks `BaggingRegressor` around it. On a CPU, 3.x models refuse tables above 5,000 rows and older ones above 1,000, unless you pass `ignore_pretraining_limits=True`.
 
 ```python
 # pip install tabpfn

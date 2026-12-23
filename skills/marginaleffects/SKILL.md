@@ -11,7 +11,7 @@ metadata:
 
 Use it to read a model on the response scale instead of from raw coefficients. `avg_predictions`, `avg_comparisons` and `avg_slopes` average over the data; `newdata = datagrid(...)` fixes the grid.
 
-For a custom aggregate, pass a function to `hypothesis` that returns a data frame with `term` and `estimate`; `byfun` now raises an error, and `autodiff()` is gone. Contrasts between groups are formulas, such as `hypothesis = ~ pairwise`. `vcov = "stata"` means HC1 since 1.0.0, and `vcov = "unconditional"` adds the sampling variation of the covariates. The Python package of the same name has its own version numbers.
+For a custom aggregate, pass a function to `hypothesis` that returns a data frame with `term` and `estimate`; `byfun` now raises an error, and `autodiff()` is gone. Contrasts between groups are formulas, such as `hypothesis = ~ pairwise`. `vcov = "stata"` means HC1 since 1.0.0, and `vcov = "unconditional"` adds the sampling variation of the covariates for `lm`, `glm`, `svyglm` and some `fixest` models, with an error for others. The Python package of the same name has its own version numbers.
 
 ```r
 library(marginaleffects)

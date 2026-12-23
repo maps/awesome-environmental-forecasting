@@ -9,9 +9,9 @@ metadata:
   example: ran
 ---
 
-Models take one series: `fit(y)` returns the model and `predict(h, level=[...])` returns a dict with `mean`, `lo-95` and `hi-95`. For many series use `BatchedForecaster`. For tables of series without JAX, StatsForecast is the parent project these models are ported from.
+Models take one series: `fit(y)` returns the model and `predict(h, level=[...])` returns a dict with `mean`, `lo-95` and `hi-95`. Models with conformal intervals only need `conformal_params` for that: without it `CrostonClassic` raises an error and `AutoCES` returns the mean alone. For many series use `BatchedForecaster`. For tables of series without JAX, StatsForecast is the parent project these models are ported from.
 
-The PyPI release holds the 28 classical models only. The README also describes 31 neural models, which are in the GitHub source; install them with `pip install git+https://github.com/Smlcrm/Chronax.git`. The seasonal period has different names: `season_length` in `AutoETS`, `period` in `AutoARIMA`. In our check the PyPI version gave a flat AutoETS forecast for the README's 24-month airline example, where the README prints a seasonal one, so compare against `SeasonalNaive` on short series.
+The PyPI release holds the 28 classical models only. The README also describes 31 neural models, which are in the GitHub source; install them with `pip install git+https://github.com/Smlcrm/Chronax.git`. The seasonal period has different names: `season_length` in `AutoETS`, `period` in `AutoARIMA`. In our check the PyPI version gave a flat AutoETS forecast for the README's 24-month airline example, where the README prints a seasonal one, and `AutoARIMA` gave 95% intervals hundreds of units wide on a sine wave of height 3 with little noise. Compare forecasts and intervals against `SeasonalNaive`.
 
 ```python
 # pip install chronax
