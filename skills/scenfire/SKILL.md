@@ -9,7 +9,7 @@ metadata:
   example: ran
 ---
 
-scenfire picks events from simulations you already have (it reads FLP20 fire-list files with `flp20_to_df()`); it does not spread fire. `surface_threshold` multiplies `reference_surface` (mean annual burned area), so it is about the number of years to simulate, although the help page says 0 to 1. `check_fire_data()` returns a suitable value.
+scenfire picks events from simulations you already have (it reads FLP20 flame-length files from FConstMTT with `flp20_to_df()`); it does not spread fire. `surface_threshold` multiplies `reference_surface` (mean annual burned area), so it is about the number of years to simulate, although the help page says 0 to 1. `check_fire_data()` returns a suitable value.
 
 `select_events()` starts its own workers and exports variables by name from the global environment, so in 0.1.0 your objects must be called exactly `event_probabilities`, `target_hist` and `bins`, at top level, with an `event_surfaces` object present.
 
@@ -28,6 +28,6 @@ sel <- select_events(event_surfaces, event_probabilities, target_hist, bins,
 str(sel$surface_index)   # rows of the chosen perimeters
 ```
 
-The worker processes stay open afterwards; restart R to clear them.
+`tolerance` must be given but has no effect; check `sel$final_discrepancy` yourself. The worker processes stay open afterwards; restart R to clear them.
 
 Docs: https://cran.r-project.org/web/packages/scenfire/vignettes/select-events.html

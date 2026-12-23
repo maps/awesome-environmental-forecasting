@@ -11,7 +11,7 @@ metadata:
 
 Build a record of rolling-origin errors with `cvforecast()`, then calibrate with `conformal(method = "scp")`, `"acp"`, `"pid"` or `"acmcp"`. `update()` extends a calibrated object when observations arrive, and works for all four methods since 0.2.0.
 
-0.2.0 also fixed the lower-tail scores in `scp()` and `acp()`, so recompute older intervals. Stored settings moved to `object$model$args`.
+0.2.0 also fixed the lower-tail scores in `scp()` and `acp()`, so recompute older intervals made with `symmetric = FALSE` (the default). Stored settings moved to `object$model$args`.
 
 ```r
 # install.packages("conformalForecast")

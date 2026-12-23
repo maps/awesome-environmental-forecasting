@@ -11,7 +11,7 @@ metadata:
 
 A Diebold-Mariano test is valid once, at a sample size fixed in advance. seqcomp gives confidence sequences and e-processes you may check after every new outcome and stop when you like.
 
-`compare_forecasts()` takes probabilities for a binary outcome. Scores are positively oriented, so a positive `estimate` favours `p`. Declare that `p` beats `q` when `e_pq` reaches `1 / alpha`.
+`compare_forecasts()` takes probabilities for a binary outcome. Scores are positively oriented, so a positive `estimate` favours `p`. Declare that `p` beats `q` when `e_pq` reaches `2 / alpha` (40 at `alpha = 0.05`), the package's threshold for watching both directions.
 
 ```r
 # install.packages("seqcomp")
@@ -23,6 +23,6 @@ out <- compare_forecasts(p, q, y, scoring_rule = "brier", alpha = 0.05)
 tail(out[, c("t", "estimate", "lower", "upper", "e_pq", "e_qp")], 1)
 ```
 
-The bounds need a bounded score: Brier and spherical use the empirical Bernstein sequence, and `"log"` switches to an asymptotic one. For continuous forecasts compute `crps_normal()` or `crps_empirical()` yourself and use the lower-level functions. For forecasts more than one step ahead use `eprocess_lag()` or `split_streams()`. For three or more models use `smcs_compare()`.
+The bounds need a bounded score: Brier and spherical use the empirical Bernstein sequence, and `"log"` switches to an asymptotic one and stops with an error unless you set `compute_e = FALSE`. For continuous forecasts compute `crps_normal()` or `crps_empirical()` yourself and use the lower-level functions. For forecasts more than one step ahead use `eprocess_lag()` or `split_streams()`. For three or more models use `smcs_compare()`.
 
 Docs: https://alasgarliakbar.github.io/seqcomp/

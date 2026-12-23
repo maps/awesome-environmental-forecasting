@@ -9,7 +9,7 @@ metadata:
   example: ran
 ---
 
-Rerun any significance test made before 1.7.0. The default null model, `ps_rand(fun = "tip_shuffle")`, compared the data with unshuffled copies of itself and returned quantiles of 0 at every site. Ties now count as one half.
+Rerun `ps_rand()` tests made with 1.2.0 to 1.6.0 and the default null model, `fun = "tip_shuffle"`: those versions compared the data with unshuffled copies of itself and returned quantiles of 0 at every site. In all versions before 1.7.0, ties counted against the observed value, so sites that a null model cannot alter looked significantly low. Ties now count as one half, which can also change CANAPE categories.
 
 `wt_row` and `wt_col` now raise an error. For a null model restricted to nearby sites, pass `site_groups`, for example from `ps_tile_groups()`, with `fun = "nullcat"` or `"quantize"`. `summary` accepts several values, and `"ties"` shows where the null model gave no comparison.
 

@@ -23,6 +23,6 @@ for out in runner.run(input_states=state, lead_time=1104):   # hours; 46 days
 
 Each run is one member with fresh noise; ECMWF typically uses 100. Read the result as an anomaly: at weeks 3 to 6 the model's drift is larger than the signal, so rerun the same calendar dates over past years (ECMWF uses 20 years, five start dates, ten members) and subtract that mean at the same lead time.
 
-The shipped `inference.yaml` names no input source, so the command line needs one added. You need an Ampere or newer NVIDIA GPU with FlashAttention. The years 2007 to 2011 were held out of training, so test there.
+The shipped `inference.yaml` names no input source, so the command line needs one added. You need an Ampere or newer NVIDIA GPU and FlashAttention, which the pip line above does not install: add a `flash-attn` build that matches your PyTorch and CUDA, or copy the versions pinned in the repository's `pyproject.toml`. The years 2007 to 2011 were held out of training, so test there.
 
 Docs: https://huggingface.co/ecmwf/aifs-subs-0.1

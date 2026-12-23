@@ -9,9 +9,9 @@ metadata:
   example: ran
 ---
 
-Each source is a module with the same functions: `datasets()`, `info()`, `fields()`, `count()`, `download()`, `download_file()` and `load_file()`. Modules are WFIGS, IRWIN, FPA_FOD, MTBS, FIRMS, LANDFIRE, FEDS, CWFIS, HMS, GWIS, EGP and RxCADRE.
+Each source is a module. WFIGS, IRWIN, MTBS and EGP share `datasets()`, `info()`, `fields()`, `count()`, `download()`, `download_file()` and `load_file()`. The others differ: FEDS and CWFIS list `collections()`, FIRMS lists `sources()`, HMS downloads by date, FPA_FOD is a database you `query()`, LANDFIRE has `download_product()` and GWIS has `download_tile()`. The repository also has RxCADRE, which 0.1.1 does not include.
 
-Filters are ArcGIS SQL in `where`, and field names carry prefixes in WFIGS (`poly_GISAcres`, `attr_...`), so check `fields()` first. Downloads stop at the server's transfer limit with a warning; compare with `count()` and split the `where` clause if rows are missing.
+In the first four, filters are ArcGIS SQL in `where`, and field names carry prefixes in WFIGS (`poly_GISAcres`, `attr_...`), so check `fields()` first. Their downloads stop at the server's transfer limit with a printed warning, which `verbose = false` hides; compare with `count()` and split the `where` clause if rows are missing. `FEDS.download()` returns only 10 features unless you pass `limit`, without a warning, and `MTBS.fires()` and `FPA_FOD.fires()` stop at 1000.
 
 ```julia
 # using Pkg; Pkg.add("WildfireData")
@@ -22,6 +22,6 @@ fc = WFIGS.download(:current_perimeters; limit = 3)   # GeoJSON.FeatureCollectio
 propertynames(first(fc))
 ```
 
-Areas are in acres and WFIGS date fields are epoch milliseconds. Only FIRMS needs a key: a free MAP_KEY in the environment variable `FIRMS_MAP_KEY`.
+WFIGS areas are in acres and its date fields are epoch milliseconds. Only FIRMS needs a key: a free MAP_KEY in the environment variable `FIRMS_MAP_KEY`.
 
 Docs: https://rallypointone.github.io/WildfireData.jl/stable/

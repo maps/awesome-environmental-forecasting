@@ -11,7 +11,7 @@ metadata:
 
 Data come in as a `pep` object from one of three places: `pep_import(path)` reads the CSV files you downloaded after registering at pep725.eu, `as.pep()` converts your own table, and `data(pep_seed)` is a small synthetic set for testing. `pep_download()` fetches a 64 MB synthetic set of 7.2 million rows. Synthetic data are for learning only.
 
-A `pep` object is a `data.table`, and `day` holds the day of year. `pheno_normals()` defaults to 1991 to 2020 with at least 20 years per group, so set `period` and `min_years` for short series. Version 1.1.0 corrected `calc_thermal_units(method = "single_sine")`, which had returned about double the right value, and `pheno_trend_turning()`; rerun older results. Use `mann_kendall_z()`; the old name `kendall_tau()` is deprecated.
+A `pep` object is a `data.table`, and `day` holds the day of year. `pheno_normals()` defaults to 1991 to 2020 with at least 20 years per group, so set `period` and `min_years` for short series. Version 1.1.0 corrected `calc_thermal_units(method = "single_sine")`, which had returned too much warmth (about double when the base temperature sits midway between the day's minimum and maximum), and `pheno_trend_turning()`; rerun older results. Use `mann_kendall_z()`; the old name `kendall_tau()` is deprecated.
 
 ```r
 library(pep725)

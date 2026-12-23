@@ -11,7 +11,7 @@ metadata:
 
 predictset covers split, CV+, jackknife+, quantile, weighted, Mondrian and adaptive conformal methods for regression, and APS, RAPS and LAC sets for classification. The guarantee assumes exchangeable data; for spatial data see spconform and for time series conformalForecast.
 
-Use 0.4.0 or newer and re-run older results. Before it, a formula or fitted `model` was ignored and `lm(y ~ .)` fitted in its place, and `conformal_aci()` updated in the wrong direction.
+Use 0.4.0 or newer and re-run older results. Before it, a formula or fitted `model` was ignored and `lm(y ~ .)` fitted in its place, `conformal_aci()` updated in the wrong direction, APS and RAPS sets came out too large, and `conformal_weighted()` gave every test point the same quantile.
 
 ```r
 # install.packages("predictset")

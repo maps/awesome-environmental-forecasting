@@ -22,6 +22,6 @@ out <- predict(fit, newdata = meuse[-i, ], alpha = 0.1)   # out$pred, out$lower,
 coverage_report(out, meuse$logz[-i])
 ```
 
-Built-in predictors are `"trend"` (default), `"idw"`, `"gam"` and `"mean"`. For your own model pass `pred_fun = function(s_train, y_train, s_new)`, which returns predictions at `s_new`. Half the data calibrates the intervals (`split = 0.5`); set `seed` to fix the split. For polygons, `scp_areal(nc, response = "SID74")` builds the neighbours from sf, or give an spdep `nb` or `listw`.
+Built-in predictors are `"trend"` (default), `"idw"`, `"gam"` and `"mean"`. For your own model in `scp_fit()` pass `pred_fun = function(s_train, y_train, s_new)`, which returns predictions at `s_new`. Half the data calibrates the intervals (`split = 0.5`); set `seed` to fix the split. For polygons, `scp_areal(nc, response = "SID74")` builds the neighbours from sf, or give an spdep `nb` or `listw`.
 
 Docs: https://amjed-droid.github.io/spconform/

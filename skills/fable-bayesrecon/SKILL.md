@@ -9,7 +9,7 @@ metadata:
   example: ran
 ---
 
-These functions go inside `reconcile()`, where `min_trace()` would go, and `forecast()` does the work. `bayesRecon_t()` gives Student-t forecasts that account for an uncertain covariance, which helps with short series. `bayesRecon_BUIS()` takes any base distribution and is the choice for counts. `bayesRecon_MixCond()` and `bayesRecon_TDcond()` handle Gaussian upper series with discrete bottom series; use TDcond for large hierarchies.
+These functions go inside `reconcile()`, where `min_trace()` would go, and `forecast()` does the work. `bayesRecon_t()` gives Student-t forecasts that account for an uncertain covariance, which helps with short series; it stops unless every base forecast is Normal. `bayesRecon_BUIS()` takes other base distributions and is the choice for counts, but continuous bottom series need continuous upper ones. `bayesRecon_MixCond()` and `bayesRecon_TDcond()` handle Gaussian upper series with discrete bottom series; use TDcond for large hierarchies.
 
 ```r
 # install.packages(c("fable.bayesRecon", "fable"))

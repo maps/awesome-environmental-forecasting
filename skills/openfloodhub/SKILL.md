@@ -18,12 +18,12 @@ uv pip install -r requirements.txt
 .venv/bin/python -m flood_warning.predict        # bundled weights, 7 Washington DC gauges
 # for your own gauges: add rows to flood_warning/sites.py, then
 .venv/bin/python -m flood_warning.fetch
-.venv/bin/python -m flood_warning.train 01646500
+.venv/bin/python -m flood_warning.train 01646500     # one gauge a run: use your gauge's id
 .venv/bin/python -m flood_warning.thresholds
 ```
 
 Use `uv pip`, because the README's `.venv/bin/pip` is missing from a venv made by uv. `predict` can take more than five minutes and writes `outputs/dmv-cnn-12h/preds.json`; copy it to `web/` for the map. Flows are in m3/s.
 
-`USGS_API_KEY` is optional. `GOOGLE_FLOOD_API_KEY` adds Google's forecast for comparison. Skill falls with basin size: 12-hour test NSE is 0.95 on the Potomac and 0.02 on a 3.6 square mile creek. The authors call it a research prototype, so do not use it for warnings.
+`USGS_API_KEY` is optional. `GOOGLE_FLOOD_API_KEY` adds Google's forecast for comparison. Skill drops as basins get smaller: 12-hour test NSE is 0.95 on the Potomac and 0.02 on a 3.6 square mile creek. The authors call it a research prototype, so do not use it for warnings.
 
 Docs: https://github.com/abhiramm7/openfloodhub

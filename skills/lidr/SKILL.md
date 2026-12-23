@@ -9,7 +9,7 @@ metadata:
   example: ran
 ---
 
-Version 4.3.0 adds two algorithms to try before the older defaults. `ptd()` classifies ground by densifying a triangulated surface, and works inside `classify_ground()`. `spikefree()` builds a canopy height model without the pits that first returns leave, and works inside `rasterize_canopy()`. Set its `freeze_distance` to about three times the average pulse spacing, or use `lspikefree()`, which adapts to local density. `point_metrics()` is back after its removal in 4.1.2.
+Version 4.3.0 adds algorithms for ground and canopy. `ptd()` classifies ground by densifying a triangulated surface, and works inside `classify_ground()`; the manual strongly recommends it over the older ones. `spikefree()` builds a canopy height model without the pits that first returns leave, and works inside `rasterize_canopy()`. Set its `freeze_distance` to about three times the average pulse spacing, or use `lspikefree()`, which adapts to local density and is meant for first returns spaced under 0.7 m. `point_metrics()` is back after its removal in 4.1.2.
 
 Read files with `readALS()` or `readTLS()`, since `readLAS()` has to guess the lidar type. `classify_ground()` overwrites ground classes already in the file. Rasters come back as terra objects.
 

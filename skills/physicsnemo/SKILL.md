@@ -9,7 +9,7 @@ metadata:
   example: ran
 ---
 
-Version 2 moved most import paths, and 2.3 removed the `physicsnemo.compat` layer that kept the old ones working. To run pretrained weather models, use Earth2Studio; PhysicsNeMo is for training.
+Version 2.0 moved most import paths. Versions 2.0 to 2.2 could still accept the old ones if you switched on `physicsnemo.compat`; 2.3 removed it. To run pretrained weather models, use Earth2Studio; PhysicsNeMo is for training.
 
 ```python
 # pip install nvidia-physicsnemo
@@ -29,7 +29,8 @@ Current homes of what older code imports:
 - `Module`, `ModelMetaData`: `physicsnemo.core`
 - layers: `physicsnemo.nn`
 - `SongUNet` and other diffusion networks: `physicsnemo.models.diffusion_unets`
-- diffusion losses, samplers: `physicsnemo.diffusion`
+- diffusion losses: `physicsnemo.diffusion.metrics`
+- diffusion samplers: `physicsnemo.diffusion.samplers`
 - `save_checkpoint`, `load_checkpoint`: `physicsnemo.utils.checkpoint`
 - loggers: `physicsnemo.utils.logging`
 - `ShardTensor`: `physicsnemo.domain_parallel`

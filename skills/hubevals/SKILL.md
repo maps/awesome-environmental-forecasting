@@ -25,6 +25,6 @@ s <- score_model_out(hubUtils::as_model_out_tbl(fc), truth,
 summarize_model_out_scores(s, by = "model_id", relative_metrics = "wis", baseline = "a")
 ```
 
-Pass one `output_type` at a time. Every entry of `relative_metrics` must also be in `metrics`, and `"bias"` is refused there. For ordinal pmf targets give `output_type_id_order`. The result is a tibble since 0.3.0.
+Pass one `output_type` at a time. Every entry of `relative_metrics` must also be in `metrics`, and `"bias"` and interval coverage are refused there. For ordinal pmf targets give `output_type_id_order`. The result is a tibble since 0.3.0.
 
 Docs: https://hubverse-org.github.io/hubEvals/

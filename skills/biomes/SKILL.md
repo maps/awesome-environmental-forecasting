@@ -9,7 +9,7 @@ metadata:
   example: ran
 ---
 
-The package ships one 31-layer global raster at 10 km, downloaded on first use (36 MB) and cached. It suits continental to global questions; 10 km is too coarse for work inside one country.
+The package reads one 31-layer global raster at 10 km (36 MB), downloaded on first use. An interactive session asks to keep it; a script stores it in the temporary folder and downloads it again in every session until you have agreed once. The data suit continental to global questions; 10 km is too coarse for work inside one country.
 
 `biomes_rank()` scores all schemes for your records and stores the winner in the `best_scheme` attribute. The winner can be a land-use scheme with classes such as villages and cropland, so set `definition` (for example `"vegetation"` or `"climate"`) when you mean natural biomes. Then classify with `biomes_classify()` and count with `biomes_tab()`. Points off the map come back as `no_biome`.
 

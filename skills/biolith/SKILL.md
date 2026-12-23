@@ -13,7 +13,7 @@ Biolith covers in Python what unmarked and spOccupancy do in R. Install `pytest`
 
 Array shapes changed in 0.1.0. `obs` is now species x sites x periods x replicates, `obs_covs` is sites x periods x replicates x covariates, and `site_covs` stays sites x covariates. Add length-one axes for a single species or season. Species do not interact and periods are independent of one another, so use another package for species associations or colonisation and extinction.
 
-`fit()` returns an object with posterior draws in `.samples` and the NumPyro run in `.mcmc`. Models include `occu`, `occu_rn`, `occu_cop`, `occu_cs` and `nmixture`.
+`fit()` returns an object with posterior draws in `.samples` and the NumPyro run in `.mcmc`. Models include `occu`, `occu_rn`, `occu_cop`, `occu_cs` and `nmixture`. In 0.1.0 `waic()` scores each visit separately, so its values are not comparable with spOccupancy's; GitHub code from 14 December 2026 scores whole detection histories.
 
 ```python
 # pip install biolith pytest

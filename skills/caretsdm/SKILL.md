@@ -13,11 +13,12 @@ Changes since the versions a model is likely to know: `predict_sdm()` no longer 
 
 Refit MaxEnt models from versions before 1.9.3, which trained on background points as if they were presences. `algo = "maxent"` needs a `background()` step first.
 
-`th` in `predict_sdm()` drops models whose ROC is below it; the default is 0.9. Many algorithms need their own package (for example naivebayes), and training fails when it is missing.
+`th` in `predict_sdm()` keeps models whose mean ROC is above it; the default is 0.9, and the call stops if no model passes. Many algorithms need their own package (for example naivebayes). When it is missing, `train_sdm()` prints a message, leaves that algorithm out and fits the others, so check which models came back.
 
 ```r
 install.packages("caretSDM")
 library(caretSDM)
+set.seed(1)                           # small demo data: some seeds leave no model above th
 sa <- sdm_area(parana, cell_size = 100000, output_crs = 6933) |>
   add_predictors(bioc) |> select_predictors(c("bio1", "bio12")) |> add_scenarios()
 i <- occurrences_sdm(occ, occ_crs = 6933) |> input_sdm(sa) |>

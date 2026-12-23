@@ -11,9 +11,9 @@ metadata:
 
 kuenm2 is the authors' new version of kuenm. It fits `maxnet` models or GLMs inside R, so no maxent.jar is needed, and it passes R objects between steps; a fixed folder layout is needed only for projections to many scenarios.
 
-The chain is `prepare_data()`, `calibration()`, `fit_selected()`, `predict_selected()`. `calibration()` already selects models: `error_considered` is the allowed omission error in percent, and `delta_aic` defaults to 2. Use `project_selected()` for many scenarios. Predictions come back as a list; `General_consensus` holds the median, mean, standard deviation and range.
+The chain is `prepare_data()`, `calibration()`, `fit_selected()`, `predict_selected()`. `calibration()` already selects models: `error_considered` is the allowed omission error in percent, and `delta_aic` defaults to 2. Use `project_selected()` for many scenarios. Predictions come back as a list; `General_consensus` holds the median, mean, standard deviation and range when there are several replicates or models.
 
-In 0.1.5 all GLM predictions are on the cloglog scale, so GLM outputs from earlier versions are not comparable. 0.1.4 added `replace_partition()` for spatial blocks made with ENMeval or flexsdm.
+In 0.1.5 GLM predictions default to a Maxent-style cloglog scale that removes the effect of background weights, so GLM values and thresholds from earlier versions are not comparable, and GLMs saved by them must be refitted. 0.1.4 added `replace_partition()` for spatial blocks made with ENMeval or flexsdm.
 
 ```r
 install.packages("kuenm2")

@@ -9,7 +9,7 @@ metadata:
   example: ran
 ---
 
-flexsdm is on CRAN since October 2026, so `install.packages()` replaces the GitHub install. Three things differ from older GitHub copies: `sdm_directory()` stops unless you give `main_dir`; fitting functions no longer fix the random seed, so call `set.seed()` yourself; and `fit_raf()` and `tune_raf()` now use the `ntree` you set or tune.
+flexsdm is on CRAN since October 2026, so `install.packages()` replaces the GitHub install. Results and calls can differ from older GitHub copies. Among other fixes, `sdm_directory()` stops unless you give `main_dir`; fitting functions no longer fix the random seed, so call `set.seed()` yourself; and `fit_raf()` and `tune_raf()` now use the `ntree` you set or tune. The kappa metric in `sdm_eval()` was also wrong before 1.4.1.
 
 The `n_cores` argument of `sdm_predict()` exists only in the GitHub version.
 

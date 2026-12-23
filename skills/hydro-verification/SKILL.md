@@ -22,6 +22,6 @@ hyve-forecast-crps score --forecast mr/ --reanalysis reanalysis.nc --output sc/
 hyve-forecast-crps aggregate --scores sc/ --start 2026-01-16 --end 2026-01-20 --output crps.nc
 ```
 
-The variable defaults to `dis` (`--variable` changes it); for grids pass `--spatial_dims lat lon`. `aggregate` stops when a start time in the window has no score file, unless you add `--allow_missing`.
+The variable defaults to `dis` (`--variable` changes it); for grids pass `--spatial_dims lat lon`. `aggregate` selects by valid time (`--by start_time` changes it), so it also needs the scores of forecasts started before `--start` whose lead times reach into the window. It stops if one is missing, unless you add `--allow_missing`.
 
 Docs: https://github.com/ecmwf/hyve

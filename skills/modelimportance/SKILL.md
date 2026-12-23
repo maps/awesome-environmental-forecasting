@@ -25,6 +25,6 @@ imp <- model_importance(fc, truth, ensemble_fun = "simple_ensemble", importance_
 aggregate(imp, by = "model_id")
 ```
 
-Input is hubverse model output with one `output_type` (mean, median, quantile or pmf). The forecast date column must be `forecast_date`, `origin_date` or `reference_date`. Call `future::plan(multisession)` to run in parallel.
+Input is hubverse model output with one `output_type` (mean, median, quantile or pmf). The forecast date column must be `forecast_date`, `origin_date` or `reference_date`. `aggregate()` rounds to two decimals and skips tasks a model missed, unless you set `na_action` to `"worst"` or `"average"`. Call `future::plan(multisession)` to run in parallel.
 
 Docs: https://mkim425.github.io/modelimportance/articles/get-started.html

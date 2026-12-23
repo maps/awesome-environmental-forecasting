@@ -13,10 +13,10 @@ New since a model's training: 6.0 maps richness outside geography, with `lets.en
 
 `lets.range()` clusters each species' points, wraps each cluster in a buffered concave hull and clips it by `crop_shp`. Keep `intersection = TRUE` for land species with a land polygon, and set it to `FALSE` for marine species to cut land away. `buf` and `eps_m` are in metres. It needs GEOS 3.11 or later. The result goes straight into `lets.presab()`.
 
-Build the matrix with `remove.cells = FALSE` before `lets.envpam()`. Rasters are `terra` objects. The functions `lets.iucn()` and its relatives are gone.
+Build the matrix with `remove.cells = FALSE` before `lets.envpam()`. Rasters are `terra` objects. The functions `lets.iucn()`, `lets.iucn.ha()` and `lets.iucn.his()` are gone.
 
 ```r
-install.packages("letsR")
+install.packages(c("letsR", "rnaturalearth", "rnaturalearthdata"))   # the last two for the land map
 library(letsR)
 occ <- data.frame(scientificName = "Example_brasiliensis",
                   decimalLongitude = c(-37.2, -36.8, -35.8, -34.5, -33.8),

@@ -9,10 +9,9 @@ metadata:
   example: ran
 ---
 
-Pass `version = "007"` to `ATLAS_dataFinder()`. Its default is still "006", which NASA's catalogue no longer holds, so the default finds nothing. Searching and downloading use Python through `reticulate`; run `ICESat2VegR_configure()` once and restart R. Downloads need a free Earthdata login. Work locally unless you are in AWS us-west-2.
+Pass `version = "007"` to `ATLAS_dataFinder()`. Its default is still "006", which NASA's catalogue no longer holds, so the default finds nothing. Searching and downloading run in R alone. Python is needed only for reading granules straight from the cloud (`cloud_computing = TRUE`) and for Earth Engine; for those, run `ICESat2VegR_configure()` once. Downloads need a free Earthdata login, and `ATLAS_dataDownload()` writes your password as plain text to `.netrc` in the output folder, so keep that file out of version control.
 
-`ATL08_read()` opens one granule, so use `lapply()` over files. Missing heights are stored as about 3.4e38; filter them before any summary, as below. Loading the package masks `base::sample()`, so write `base::sample()` when you mean R's own.
-
+`ATL08_read()` opens one granule, so use `lapply()` over files. Missing heights are stored as about 3.4e38; filter them before any summary, as below.
 ```r
 library(ICESat2VegR)
 granules <- ATLAS_dataFinder("ATL08", -96, 40, -95.5, 40.5, version = "007",

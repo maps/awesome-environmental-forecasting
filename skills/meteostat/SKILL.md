@@ -11,7 +11,7 @@ metadata:
 
 Version 2 is a functional interface: `ms.daily()`, `ms.hourly()`, `ms.monthly()` and `ms.normals()` return a `TimeSeries`, and `.fetch()` gives a DataFrame or `None` when there is no data. It replaces the 1.x classes such as `Daily(...)`.
 
-For a point, get stations with `ms.nearby()`, request their series, then call `ms.interpolate()`. Hourly requests over 3 years raise an error until you set `ms.config.block_large_requests = False`. Gaps can be filled with model or reanalysis values; pass `model=False` for observations only, and `fetch(sources=True)` to see where each value came from. Normals default to 1991-2020 since 2.3.0. The daily mean column is `temp` (`tavg` in 1.x), snow depth is `snwd`, and wind is in km/h.
+For a point, get stations with `ms.nearby()`, request their series, then call `ms.interpolate()`. Requests for more than 10 stations, 3 years of hourly data or 30 years of daily data raise an error until you set `ms.config.block_large_requests = False`; `ms.nearby()` returns up to 100 stations, so give it a `limit`. Gaps can be filled with model or reanalysis values; pass `model=False` for observations only, and `fetch(sources=True)` to see where each value came from. Normals default to 1991-2020 since 2.3.0. The daily mean column is `temp` (`tavg` in 1.x), snow depth is `snwd`, and wind is in km/h.
 
 ```python
 # pip install meteostat

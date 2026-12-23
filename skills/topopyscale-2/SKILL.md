@@ -13,7 +13,7 @@ The PyPI package `TopoPyScale` is the older, separate tool. Install this one, `t
 
 `tps2 init` writes a config for a box; the config below is for points. Choose pressure levels that reach below the lowest and above the highest site. Two days took 90 seconds.
 
-Output is `output/forcing.nc`, with dimension `unit`. Relative humidity runs 0 to 1. Precipitation is the amount per time step and keeps ERA5's bias, which the authors put at up to 2.5 times too wet; wind is 20 to 30% low. Rerun point jobs made before 0.1.4, after deleting `forcing_cache`.
+Output is `output/forcing.nc`, with dimension `unit`. Relative humidity runs 0 to 1. Precipitation is the amount per time step and keeps ERA5's bias: the authors measured about 2.5 times too much at a dry alpine valley and at high Himalayan sites, and too little in big winters at Weissfluhjoch. Wind is 20 to 30% low. Before 0.1.4, a point job whose sites were far apart gave some of them ERA5 from the wrong place with no error, so rerun those; sites within a few kilometres of each other were not affected.
 
 ```yaml
 # pip install topopyscale2 --find-links https://github.com/joelfiddes/topopyscale2/releases/expanded_assets/v0.1.4

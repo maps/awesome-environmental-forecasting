@@ -15,13 +15,14 @@ Install from conda-forge, which also supplies CDO and the GDAL libraries: `conda
 import oceanval
 
 oceanval.add_gridded_comparison(name="temperature", source="myobs", model_variable="thetao",
-                                obs_path="/data/obs/sst.nc", obs_variable="sst")
+                                obs_path="/data/obs/sst.nc", obs_variable="sst",
+                                climatology=False)
 oceanval.matchup(sim_dir="/data/run1", start=2010, end=2019, n_dirs_down=2,
                  cores=6, ask=False, out_dir="/data/val")
 oceanval.validate(data_dir="/data/val", out_dir="/data/val")
 ```
 
-Give `validate` the matchup folder as `data_dir`, because it looks in the current folder by default. Set `ask=False` for unattended runs, since `matchup` otherwise waits for you to confirm the file mapping. `n_dirs_down` is how many folder levels sit between `sim_dir` and the files. Use `obs_multiplier` and `obs_adder` to bring units into line with the model, and `add_point_comparison` for stations and casts.
+For your own gridded data `climatology` is required, and leaving it out raises an error: use `True` when the file holds a multi-year average, `False` when its years are real. Give `validate` the matchup folder as `data_dir`, because it looks in the current folder by default. Set `ask=False` for unattended runs, since `matchup` otherwise waits for you to confirm the file mapping. `n_dirs_down` is how many folder levels sit between `sim_dir` and the files. Use `obs_multiplier` and `obs_adder` to bring units into line with the model, and `add_point_comparison` for stations and casts.
 
 Running `oceanval` in a shell opens the browser app added in 0.6.0. It replaces `create_recipes()`, which now warns that it is deprecated. In 0.7.3 vertical calculations need `thickness`, either `"z_level"` or the cell thickness.
 

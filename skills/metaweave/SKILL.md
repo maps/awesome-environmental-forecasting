@@ -9,7 +9,7 @@ metadata:
   example: ran
 ---
 
-Reach for metaweave when you have presence rasters for two groups (plants and pollinators, prey and predators) and pairwise interaction probabilities, and want a network and its metrics in every cell. It does not fit distributions; bring those from an SDM or range maps.
+Reach for metaweave when you have presence rasters for two groups (plants and pollinators, prey and predators) and pairwise interaction probabilities, and want a network and its metrics in every cell. It does not fit distributions; bring those from an SDM or range maps. Any value other than 0 or `NA` counts as present, so threshold suitability maps first.
 
 Give `probability_matrix_model()` a matrix of species-pair probabilities with species names on both sides, or `block_model()` a guild table and guild probabilities. Raster layer names must match the matrix names. Species missing from the matrix are left out of the network and listed in its `metadata`.
 

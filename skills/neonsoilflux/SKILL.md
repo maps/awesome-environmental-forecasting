@@ -11,7 +11,7 @@ metadata:
 
 Downloads need a free NEON API token. Store it with `neon_api_token("YOUR_TOKEN", install = TRUE)` or in the environment variable `NEON_TOKEN`; without one, `acquire_neon_data()` stops. Each call fetches one site and one month, given as "YYYY-MM".
 
-`compute_neon_flux()` returns one row per half hour and sensor plot (`horizontalPosition`). Fluxes sit in the list column `flux_compute`, with eight estimates each: four layer combinations times two diffusivity models, in micromoles per square metre per second. Rows where a sensor failed its checks hold `NA`, so read the quality columns (such as `soilCO2concentrationMeanQF`) first. The bundled June 2022 data for site SJER let you test without a token.
+`compute_neon_flux()` returns one row per half hour and sensor plot (`horizontalPosition`). Fluxes sit in the list column `flux_compute`, with eight estimates each: four layer combinations times two diffusivity models, in micromoles per square metre per second. When a sensor reading fails NEON's checks, the package puts that sensor's monthly mean in its place and still computes a flux. The quality columns (such as `VSWCMeanQF`) say which happened: 0 is measured, 1 includes a monthly mean, and 2 means no usable data, so the flux is `NA`. In the bundled data, 95% of the flux estimates rest on a monthly mean for soil moisture, so filter on these columns. The bundled June 2022 data for site SJER let you test without a token.
 
 ```r
 library(neonSoilFlux)

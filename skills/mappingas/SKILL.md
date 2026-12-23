@@ -11,9 +11,9 @@ metadata:
 
 `assess_species()` does the whole screening: EOO, AOO on 2 km cells, subpopulations, locations, land-cover conversion and, on request, fire and protected areas. The result is preliminary and needs an assessor.
 
-Set `initiative = "auto"` outside Brazil. The default, `"brazil"`, reads MapBiomas Brazil. Land cover, fire and protected areas are read over the web without an account; `mapbiomas = FALSE` works offline.
+Set `initiative = "auto"` outside Brazil to pick the MapBiomas product for each species' country. The default, `"brazil"`, reads MapBiomas Brazil. Either way, a species without MapBiomas data gets the global Sentinel-2 land cover, so check the `mapbiomas_initiative` column. On 23 December 2026 the MapBiomas Brazil file refused anonymous access and Brazilian species fell back to Sentinel-2 too, with a warning. No account is needed; `mapbiomas = FALSE` works offline.
 
-`category_B` stays NT until decline is known: it comes from land cover or from `decline = TRUE`. `provisional_cat` uses the size thresholds alone.
+In 1.13.2 a small range stays NT in `category_B` until you pass `decline = TRUE` or other sub-criteria yourself; converted land is reported and does not count as decline. `provisional_cat` uses the size thresholds alone.
 
 Check species with few or clustered points by hand on CRAN 1.13.2. It does not raise EOO to AOO when EOO is smaller, as IUCN asks, so clustered points can get an EOO near 0 and a CR flag for B1. GitHub release 1.15.0 fixes this, writes codes in the official form and infers decline from a habitat trend, so categories can differ between the two. In 1.13.2 AOO uses random grid shifts; call `set.seed()` first.
 

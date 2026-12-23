@@ -9,7 +9,7 @@ metadata:
   example: ran
 ---
 
-Reach for taxify over taxize or rgbif for long lists: names are matched against files on disk, so there are no rate limits and a run can be repeated on the same data.
+Reach for taxify over taxize or rgbif for long lists: names are matched against files on disk, so there are no rate limits. Once per session `taxify()` replaces an installed backbone with the latest release, so results can change between runs; set `options(taxify.offline = TRUE)` or `taxify_pin()` to keep the same data.
 
 Run `install_backbones()` once; it fetches Catalogue of Life, GBIF and ITIS, about 1.1 GB. Name others explicitly, for example `install_backbones("worms")`. In a non-interactive script `taxify()` stops if a backbone is missing.
 

@@ -9,9 +9,9 @@ metadata:
   example: ran
 ---
 
-Build five objects, then call `run_ctool()`: period, carbon inputs, management, soil and starting pools, plus a monthly temperature table with columns `month`, `yr` and `Tavg` (°C). Stocks and inputs are in Mg of carbon per hectare. Topsoil is 0 to 25 cm and subsoil 25 to 100 cm, so `Csoil_init` is the stock to one metre.
+Build five objects, then call `run_ctool()`: period, carbon inputs, management, soil and starting pools, plus a monthly temperature table with columns `month` and `Tavg` (°C). Its rows are matched to the simulation by position, so row one must be the first simulated month. Stocks and inputs are in Mg of carbon per hectare. Topsoil is 0 to 25 cm and subsoil 25 to 100 cm, so `Csoil_init` is the stock to one metre.
 
-`soil_config()` has defaults for every argument, including clay content and the starting stock, so a forgotten argument raises no error; set your site's values. Clay is a fraction. The monthly allocation columns say what share of each year's input lands in each month. Bring your own temperature data: `set_monthly_temperature_data()` takes a CSV path or a vector and downloads nothing.
+`soil_config()` has defaults for every argument, including clay content and the starting stock, so a forgotten argument raises no error; set your site's values. Clay is a fraction. The monthly allocation columns say what share of each year's input lands in each month. Bring your own temperature data: `set_monthly_temperature_data()` takes a CSV path, a data frame or a vector and downloads nothing. From a vector it returns only `Tavg`, so add the `month` column yourself or `run_ctool()` stops.
 
 ```r
 library(rCTOOL)

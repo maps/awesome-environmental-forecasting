@@ -12,6 +12,7 @@ metadata:
 Reach for Icechunk when readers must keep a consistent view while a writer appends. It needs Python 3.12 or newer and works through a session store.
 
 ```python
+# pip install icechunk xarray      (icechunk does not install xarray)
 import icechunk, xarray as xr
 from icechunk.xarray import to_icechunk
 

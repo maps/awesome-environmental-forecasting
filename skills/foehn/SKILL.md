@@ -13,7 +13,7 @@ No login is needed. `load()` returns a Polars DataFrame, one row per time step, 
 
 Grids need the extra `foehn[grids]` and `open_dataset(..., match=...)`. Forecast files disappear after about a day and radar files after two weeks.
 
-For the MCP server, install `foehn[mcp]` and run `foehn mcp`. Its tools include `load_data`, `aggregate_data`, `get_stations`, `get_parameters`, `get_points` and `describe_grid`; `load_data` returns at most 500 rows a call.
+For the MCP server, install `foehn[mcp]` and run `foehn mcp`. Its tools include `load_data`, `describe_data`, `get_stations`, `get_parameters`, `get_points` and `describe_grid`. `load_data` returns 50 rows a call unless you raise `limit`, which stops at 500, and it does not say when rows were cut.
 
 ```python
 # pip install foehn
