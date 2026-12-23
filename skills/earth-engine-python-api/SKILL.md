@@ -11,9 +11,9 @@ metadata:
 
 Install `earthengine-api` and import `ee`. It needs Python 3.11 or newer. Every session names a Google Cloud project registered for Earth Engine.
 
-Since 1 December 2026, anything that touches `gs://`, exports included, needs a Cloud Storage scope in the credentials. The defaults of `ee.Authenticate()` already cover it. Credentials you build yourself, such as a service account with only the `earthengine` scope, fail until you add one, as below.
+Since 1 December 2026, anything that touches `gs://`, exports included, needs a Cloud Storage scope in the credentials. The defaults of `ee.Authenticate()` already cover it. Credentials you build yourself, such as a service account with only the `earthengine` scope, fail until you add one. The code below does that for a service account. It cannot add scopes to your own gcloud login; for that, use `ee.Authenticate()`.
 
-Since 1.7.49, `ee.Image.loadZarrV2Array()` and `ee.ImageCollection.loadZarrV2Array()` read Zarr version 2. Give the path to the `.zarray` file. The store needs a `.zmetadata` file in the parent folder, `_ARRAY_DIMENSIONS` attributes with latitude and longitude last, and a bucket in the US multi-region or us-central1.
+Since 1.7.49, `ee.Image.loadZarrV2Array()` and `ee.ImageCollection.loadZarrV2Array()` read Zarr version 2. Give the path to the `.zarray` file. The store needs a `.zmetadata` file in the parent folder, `_ARRAY_DIMENSIONS` attributes with latitude and longitude last, and a bucket in the US multi-region, us-central1 or a dual-region that includes it.
 
 ```python
 # pip install earthengine-api

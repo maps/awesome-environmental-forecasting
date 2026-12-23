@@ -9,7 +9,7 @@ metadata:
   example: ran
 ---
 
-Search with one fetcher, then download with a fresh one. Bounds from `query()` stay on the fetcher and would trim the download.
+Search with one fetcher, then use a fresh one for each download. Bounds from `query()` stay on the fetcher and would trim the download, and a second `to_pandas()` on the same fetcher returns the first result again even after you change `dataset_ids`.
 
 ```python
 from gliderpy.fetchers import GliderDataFetcher
@@ -23,8 +23,8 @@ glider.dataset_ids = ["whoi_406-20160902T1700"]
 df = glider.to_pandas()["whoi_406-20160902T1700"]
 ```
 
-`dataset_ids` is a list, and `to_pandas()` returns a dict of DataFrames keyed by dataset ID. Version 2.0.0 removed `DatasetList`; `query()` does that job.
+`dataset_ids` is a list, and `to_pandas()` returns a dict of DataFrames keyed by dataset ID. A dataset that comes back empty is left out of the dict without a message, so compare the keys with what you asked for. Version 2.0.0 removed `DatasetList`; `query()` does that job.
 
-A bound of exactly 0 is read as unset, so pass 0.001 at the equator or Greenwich. Delayed-mode datasets are left out unless you ask with `delayed=True`. An `AttributeError` about `status_code` hides an error from the server; check the dataset ID and constraints. Install matplotlib, cartopy and gsw yourself for the plotting methods.
+A bound of exactly 0 is read as unset, so pass 0.001 at the equator or Greenwich. Delayed-mode datasets are left out unless you ask with `delayed=True`. An `AttributeError` about `status_code` hides an error from the server; check the dataset ID and constraints. For the plotting methods, `pip install "gliderpy[plotting]"`.
 
 Docs: https://ioos.github.io/gliderpy/

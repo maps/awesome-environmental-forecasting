@@ -9,14 +9,14 @@ metadata:
   example: ran
 ---
 
-Everything lives in `earthlens.core`; import from there. The plain install covers open sources such as CHIRPS (`data_source="chirps"`). Others need an extra, for example `earthlens[ecmwf]` or `earthlens[gee]`, plus that provider's own login. `find("precipitation")` lists which installed sources hold a dataset; sources whose extra is missing are skipped, so a short list may only mean a small install.
+Everything lives in `earthlens.core`; import from there. The plain install covers open sources such as CHIRPS (`data_source="chirps"`). Others need an extra, for example `earthlens[ecmwf]` or `earthlens[gee]`, plus that provider's own login. `find("precipitation")` lists which installed sources hold a dataset; sources whose extra is missing are skipped, so a short list may only mean a small install. It also stops at 10 or 20 names per source without saying so, and leaves out the dataset used below.
 
-`variables` maps a dataset name to a list of variable names, and a wrong dataset name is the usual error, so copy it from `find()`. Extents are `lat_lim` and `lon_lim`, each `[min, max]`. `temporal_resolution` defaults to "daily". `download()` returns the file paths. The package releases almost weekly with breaking changes in minor versions, so pin the version.
+`variables` maps a dataset name to a list of variable names. Copy the name from the full list, `EarthLens.catalog("chirps").datasets`. Extents are `lat_lim` and `lon_lim`, each `[min, max]`. `temporal_resolution` defaults to "daily". `download()` returns the file paths. The package releases almost weekly with breaking changes in minor versions, so pin the version.
 
 ```python
 # pip install "earthlens==0.35.1"
-from earthlens.core import EarthLens, find
-print(find("precipitation")["chc"])
+from earthlens.core import EarthLens
+print(sorted(EarthLens.catalog("chirps").datasets))
 lens = EarthLens(
     data_source="chirps", temporal_resolution="monthly",
     start="2023-01-01", end="2023-02-28",

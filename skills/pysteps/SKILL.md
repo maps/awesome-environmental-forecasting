@@ -26,7 +26,7 @@ fc = transformation.dB_transform(fc, threshold=-10.0, inverse=True)
 members = fc[fc.attrs["precip_var"]]             # (ens_number, time, y, x)
 ```
 
-With radar files, start from `io.read_timeseries()`, which already returns the dataset. `metadata` is the same dictionary as before; leave `transform` out of it when the data are untransformed, because `None` raises an error.
+With radar files, start from `io.read_timeseries()`, which already returns the dataset. `metadata` is the same dictionary as before; leave `transform` out of it when the data are untransformed, because `None` raises an error in `to_rainrate`. A stereographic `projection` string must include `+x_0` and `+y_0`, or the conversion stops with a `KeyError`. PyPI has wheels for Windows and x86-64 Linux only, so `pip` compiles from source on a Mac.
 
 `rapsd` in 2.1.0 computes the spectrum itself; pass `fft_method=None` if yours is already a power spectrum, or the result is silently wrong. Blending uses `preprocess_nwp_data`, stores skill as JSON and ignores old `.pkl` files. Importer plugins need `pysteps-nwp-importers` 2.0 or later.
 

@@ -27,7 +27,7 @@ run!(Simulation(model, Δt = 5minutes, stop_time = 6hours))
 
 Temperature and humidity are fields of the atmosphere itself in 0.10. This run warns that `radiation` is missing; pass `radiation = JRA55PrescribedRadiation(arch)` with `JRA55PrescribedAtmosphere(arch)` for realistic forcing.
 
-Pin the version, since breaking releases arrive about monthly. Version 0.10 moved solver options into a `solver` object and cannot restore older checkpoints. Since 0.9 the default tracer advection needs a vertical halo of at least 4, or 5 on an immersed grid.
+Pin the version, since breaking releases arrive about monthly. Version 0.10 moved solver options into a `solver` object and cannot restore older checkpoints. Since 0.9 `ocean_simulation` refuses a three-dimensional grid with Oceananigans' default halo of 3: pass `halo = (6, 6, 4)`, or `(7, 7, 5)` for an immersed grid. Single columns like this one are exempt.
 
 ECCO downloads read `ECCO_USERNAME` and `ECCO_WEBDAV_PASSWORD` from the environment.
 

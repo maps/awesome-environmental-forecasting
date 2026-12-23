@@ -9,7 +9,7 @@ metadata:
   example: read
 ---
 
-Since June 2026 NEON refuses downloads without an API token, and versions before 4.0.0 cannot send it correctly. Create a free token in your neonscience.org account and pass it as `token =` to every download function.
+Since June 2026 NEON refuses downloads without an API token. Version 4.0.0 added the new sign-in, and 4.0.1 fixed it for `byTileAOP()`. Create a free token in your neonscience.org account and pass it as `token =` to every download function.
 
 `loadByProduct()` downloads, joins the monthly files and returns a named list of tables plus a variables file. In a script set `check.size = FALSE`, or it waits for you to approve the size. Dates are whole months, `"YYYY-MM"`. The default is the latest release. Recent months are provisional, so add `include.provisional = TRUE` to get them.
 

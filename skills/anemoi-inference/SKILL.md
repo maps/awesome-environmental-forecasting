@@ -23,7 +23,7 @@ for out in runner.run(input_states=state, lead_time=240):     # hours
     print(out["date"], out["fields"]["2t"].shape)
 ```
 
-The argument is `input_states`; releases up to 0.8 called it `input_state`. You supply all prognostic and constant fields, on the model's grid; the runner computes only solar and calendar forcings.
+The argument is `input_states`; releases before 0.11 called it `input_state`. You supply all prognostic and constant fields, on the model's grid; the runner computes only solar and calendar forcings.
 
 From the command line: `anemoi-inference run config.yaml date=2026-12-01T00 lead_time=240h`. The runner now defaults to `auto`, which reads the task from the checkpoint. `create_input_state()` takes `dates=[t-6h, t]`, the exact input times, in place of one date (0.13). Set `seed:` in the config, since 0.14 ignores `ANEMOI_BASE_SEED`. The `opendata` input comes from `anemoi-plugins-ecmwf-inference[opendata]`.
 

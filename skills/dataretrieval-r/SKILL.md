@@ -11,7 +11,7 @@ metadata:
 
 Since 2.7.27 every `readNWIS*()` function stops with an error, and USGS takes the servers offline on 22 February 2027. Use `read_waterdata_daily()` for `readNWISdv()`, `read_waterdata_continuous()` for `readNWISuv()`, `read_waterdata_monitoring_location()` for `readNWISsite()` and `read_waterdata_peaks()` for `readNWISpeak()`. Water Quality Portal calls such as `readWQPdata()` stay.
 
-Site numbers carry an agency prefix, "USGS-05427718". Give `time` as character dates, `Date` or `POSIXct`; plain numbers raise an error, and `NA` leaves one end open. Results are a long `sf` table with `time`, `value`, `unit_of_measure` and `approval_status`, so the old `X_00060_00003` columns are gone. No login is needed; a free key in the environment variable `API_USGS_PAT` raises the rate limit.
+Site numbers carry an agency prefix, "USGS-05427718". Give `time` as character dates, `Date` or `POSIXct`; plain numbers raise an error, and `NA` leaves one end open. `read_waterdata_continuous()` returns only the latest year when you leave `time` out, and one request can cover at most three years. Results are a long `sf` table with `time`, `value`, `unit_of_measure` and `approval_status`, so the old `X_00060_00003` columns are gone. No login is needed; a free key in the environment variable `API_USGS_PAT` raises the rate limit.
 
 ```r
 install.packages("dataRetrieval")

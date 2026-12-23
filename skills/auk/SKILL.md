@@ -13,7 +13,7 @@ auk works on eBird Basic Dataset files you have already requested from eBird and
 
 Version 0.10.0 uses the 2026 eBird taxonomy. Species filters check names against it, so pair it with a dataset downloaded after 27 November 2026, or pass `taxonomy_version` to `auk_species()` for an older file.
 
-`auk_unique()` merges shared checklists and now adds an `effort_disagreement` column, which is `TRUE` where group members reported different duration, distance, protocol or completeness. `auk_rollup()` in this version drops domestic forms such as feral pigeons. To build absences, filter the sampling file alongside the observations and keep `auk_complete()`.
+`auk_unique()` merges shared checklists and now adds an `effort_disagreement` column, which is `TRUE` where group members reported different duration, distance or completeness. Protocol differences go unflagged in current files, because the default looks for a `protocol_type` column that eBird now calls `protocol_name`. To check them, read with `read_ebd(unique = FALSE)` and name the columns in `effort_cols`. `auk_rollup()` in this version drops domestic forms such as feral pigeons. To build absences, filter the sampling file alongside the observations and keep `auk_complete()`.
 
 ```r
 install.packages("auk")

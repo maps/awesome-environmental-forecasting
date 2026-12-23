@@ -22,7 +22,7 @@ python run_inference_standalone.py \
     --ensemble-size 5 --score --output-path forecasts.nc
 ```
 
-Pass `--config-path` as shown: the script's default, `configs/config.yaml`, is missing from the repository, and it looks for the file only after downloading the checkpoint. Forecasts reach disk only with `--output-path`. Training data runs to 2019, so score on 2020.
+Pass `--config-path` as shown: the script's default, `configs/config.yaml`, is missing from the repository, and it looks for the file only after downloading the checkpoint. Forecasts reach disk only with `--output-path`. Training data runs to 2019 and the authors recommend scoring on 2020, which was also their validation year.
 
 To retrain, run `run.py --config-name config_det` for the deterministic stage, then `config_prob` starting from that checkpoint. Set `logger.wandb.mode=disabled` to keep logs local.
 

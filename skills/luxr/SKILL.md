@@ -22,7 +22,7 @@ irradiance2lux(depths[["10"]])
 
 Crop to 350 to 700 nm first, since the bundled Jerlov table stops there. The result is a list named by depth. `jerlov_types` lists the water types. With your own light readings at two depths, `fit_Kd(x0, 0, x10, 10)` estimates attenuation.
 
-`colour_jnd()` compares two colours for a named species in just-noticeable differences; pass `band = c(350, 700)`. Bare numbers with `photonic = TRUE` are taken as raw photons, a factor of about 6e17 from micromoles.
+`colour_jnd()` compares two colours for a named species in just-noticeable differences; pass `band = c(350, 700)`. In `par_irradiance()`, bare numbers with `photonic = TRUE` are taken as raw photons, a factor of about 6e17 from micromoles. `irradiance2lux()` does the same unless you pass `molar_unit = "umol"`.
 
 The light model is Beer-Lambert attenuation and leaves out scattering. The authors mark the distance and contrast functions as unvalidated. Version 0.2.0 removed `ft2m` and `n2W_spec_irradiance`.
 

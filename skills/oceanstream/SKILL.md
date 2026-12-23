@@ -24,8 +24,8 @@ track = gpd.read_parquet("out/DEMO_2026",
 
 The `ignore_prefixes` list keeps GeoPandas away from the STAC and tile files in the same folder.
 
-Use `--provider noaa_pmel` for Saildrone data; the help text still mentions a `saildrone` provider that 1.0.0 lacks. Other providers include `r2r`, `ooi`, `emso`, `emodnet`, `cmems` and `plocan`. Track conversion is in the base install, so old `geotrack` and `geo` extras are gone.
+Use `--provider noaa_pmel` for Saildrone data; `saildrone` still works as an alias for it. Other providers include `r2r`, `ooi`, `emso`, `emodnet`, `cmems` and `plocan`. Track conversion is in the base install, so old `geotrack` and `geo` extras are gone.
 
-Install the `echodata` extra in its own environment, because it brings a fork that takes over the `echopype` module name. The `multibeam` extra needs Python 3.12 or later. Map tiles need `tippecanoe` and `pmtiles` on the path.
+Install the `echodata` extra in its own environment, because it brings a fork that takes over the `echopype` module name. The `echodata` and `multibeam` extras need Python 3.12 or later; on 3.11 pip installs them without their main reader and gives no error. Track map tiles need `tippecanoe` and `pmtiles` on the path.
 
 Docs: https://github.com/OceanStreamIO/oceanstream-cli/tree/main/docs

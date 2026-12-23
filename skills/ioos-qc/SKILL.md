@@ -24,8 +24,8 @@ store.compute_aggregate(name="rollup")
 flags = store.save(write_data=False, write_axes=False)
 ```
 
-This gives one column per test, such as `sst_qartod_spike_test`, plus `qartod_rollup`. Flags are 1 good, 2 not evaluated, 3 suspect, 4 fail and 9 missing. The spike test also flags the neighbours of a spike, so review those points before dropping them. `flat_line_test` thresholds are in seconds.
+This gives one column per test, such as `sst_qartod_spike_test`, plus `qartod_rollup`. Flags are 1 good, 2 not evaluated, 3 suspect, 4 fail and 9 missing. The spike test also flags the neighbours of a spike, so review those points before dropping them. `flat_line_test` thresholds are in seconds. Give it a `tolerance` above 0, such as 0.01, because the default of 0 never flags anything.
 
-Version 3.0.0 (August 2026) needs Python 3.11 and takes `bbox` out of `location_test`. Use `location_bounds_test` for a bounding box or polygon, and `location_on_land_test` to catch positions on land. Choose spans from local climatology, since the numbers above are only an illustration.
+Version 3.0.0 (August 2026) needs Python 3.11 and takes `bbox` out of `location_test`. Use `location_bounds_test` for a bounding box or polygon, and `location_on_land_test` to catch positions on land, which needs `pip install "ioos-qc[extras]"`. Choose spans from local climatology, since the numbers above are only an illustration.
 
 Docs: https://ioos.github.io/ioos_qc/
