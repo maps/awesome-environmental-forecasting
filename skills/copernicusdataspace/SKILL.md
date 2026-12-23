@@ -11,7 +11,7 @@ metadata:
 
 A search is a request you narrow with `dplyr` verbs and send with `collect()`. Join the conditions inside `filter()` with `&`. In 0.0.5 a comma keeps only the first condition and drops the rest without a warning, so a date range written with a comma returns scenes outside it. A search returns 10 scenes unless you set `slice_head(n = )`, and nothing tells you more exist. For Sentinel-2 L2A stay at 100 or below and split longer periods. Load `sf` for `st_intersects()`, which takes a bounding box or geometry.
 
-Searching needs no login. Downloads need a free account, and credentials come from environment variables: `CDSE_API_S3ID` and `CDSE_API_S3SECRET` for `dse_stac_download()`, `CDSE_API_USERNAME` and `CDSE_API_PASSWORD` for OData, `CDSE_API_CLIENTID` and `CDSE_API_CLIENTSECRET` for Sentinel Hub. Name the `collection` when downloading; guessing it can fail.
+Searching needs no login. Downloads need a free account, and credentials come from environment variables: `CDSE_API_S3ID` and `CDSE_API_S3SECRET` for `dse_stac_download()`, which falls back to `CDSE_API_USERNAME` and `CDSE_API_PASSWORD` when the S3 pair is not set and stops with `HTTP 401 Unauthorized` when neither is; `CDSE_API_USERNAME` and `CDSE_API_PASSWORD` for OData; `CDSE_API_CLIENTID` and `CDSE_API_CLIENTSECRET` for Sentinel Hub. Name the `collection` when downloading; guessing it can fail.
 
 ```r
 library(CopernicusDataspace); library(dplyr); library(sf)

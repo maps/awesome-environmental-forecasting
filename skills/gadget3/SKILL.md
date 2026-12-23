@@ -9,7 +9,7 @@ metadata:
   example: ran
 ---
 
-Version 1.1-0 fails to compile weight-length models against RcppEigen 0.5, on CRAN since 3 December 2026 (`no matching function for call to ... pow`). Install the older one until the next release: `remotes::install_version("RcppEigen", "0.3.4.0.2")`.
+Version 1.1-0 fails to compile weight-length models against RcppEigen 0.5, on CRAN since 3 December 2026 (`no matching function for call to ... pow`). The example below fails that way on a fresh install. Install the older RcppEigen first, until the next gadget3 release: `install.packages("remotes"); remotes::install_version("RcppEigen", "0.3.4.0.2")`.
 
 ```r
 library(gadget3)

@@ -9,7 +9,7 @@ metadata:
   example: ran
 ---
 
-Install `toto-2` and import `toto2`; it needs Python 3.12 or newer. The `toto-ts` package holds Toto 1.0, which is still the one to use for fine-tuning or exogenous variables, since 2.0 supports neither. Checkpoints are `Datadog/Toto-2.0-4m`, `-22m`, `-313m`, `-1B` and `-2.5B`.
+Install `toto-2` and import `toto2`; it needs Python 3.12 or newer. The project's README installs the same package through its umbrella, `pip install toto-models`. The `toto-ts` package holds Toto 1.0, which is still the one to use for fine-tuning or exogenous variables, since 2.0 supports neither. Checkpoints are `Datadog/Toto-2.0-4m`, `-22m`, `-313m`, `-1B` and `-2.5B`.
 
 `forecast` takes a dict of tensors and returns quantiles 0.1 to 0.9 on the first axis: `(9, batch, variates, horizon)`. Give variates the same `series_ids` value to forecast them together. Use `decode_block_size=None` for short horizons and `768` for horizons near 1000 steps or longer. Leave `has_missing_values` at `True` whenever the mask contains `False`.
 
