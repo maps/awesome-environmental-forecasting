@@ -23,7 +23,7 @@ emb = get_embedding_from_data("olmoearth", data)
 emb.data        # one vector; pass output=OutputSpec.grid() for a feature map
 ```
 
-This route needs no account. `UserData.from_raster("scene.tif", collection="s2")` reads a GeoTIFF. `get_embedding(model, spatial=..., temporal=...)` fetches imagery through Earth Engine, so run `earthengine authenticate` first.
+This route needs no account. `UserData.from_raster("scene.tif", collection="s2")` reads a GeoTIFF. `get_embedding(model, spatial=..., temporal=...)` fetches imagery through Earth Engine, so run `earthengine authenticate` first. The `tessera` model needs no account, because it reads finished embeddings. They come from the Cambridge v1.1 run, whose vectors do not match the `geotessera` default.
 
 Hold torch below 2.16, where the DOFA adapter fails to import and takes `list_models_for_data` down with it. Weights download on first use, and each model keeps its own licence.
 

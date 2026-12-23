@@ -25,6 +25,6 @@ inside <- aoa_inside(aoa, X)               # FALSE where the model has no simila
 
 Set `raw = TRUE` for the stored 8-bit files and `raw = FALSE` for decoded values such as those from Earth Engine; the automatic guess can be wrong. Rows holding -128 become `NaN`, and the rest are scaled to unit length.
 
-`change_trajectory(list(year1, year2, year3))` gives cosine distances from 0 to 2 per pixel, with the step of largest change in `max_step`. `area_estimate()` turns an accuracy matrix and mapped areas into areas with confidence intervals. `to_raster()` writes results back onto a template. Use block folds, as random ones overstate accuracy for neighbouring pixels.
+`change_trajectory(list(year1, year2, year3))` measures change per pixel. Each year-to-year step in `steps` is a cosine distance from 0 to 2, `total` adds the steps up, and `max_step` names the step of largest change. `area_estimate()` turns an accuracy matrix and mapped areas into areas with confidence intervals. `to_raster()` writes results back onto a template. Use block folds, as random ones overstate accuracy for neighbouring pixels.
 
 Docs: https://geophilo1.gitlab.io/aeflab/

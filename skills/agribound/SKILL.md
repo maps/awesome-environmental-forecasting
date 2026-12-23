@@ -9,7 +9,7 @@ metadata:
   example: ran
 ---
 
-The default engine, `delineate-anything`, draws fields on Sentinel-2 or finer imagery; it needs an Earth Engine project and the project recommends a GPU. The example below runs on a CPU with no account by clustering AlphaEarth embeddings.
+The default engine, `delineate-anything`, draws fields on satellite or aerial images, and a GPU is recommended. Most image sources need an Earth Engine project; your own GeoTIFFs do not, once the crop filter is off. The example below runs on a CPU with no account by clustering AlphaEarth embeddings.
 
 ```python
 # pip install "agribound[embedding]"
@@ -26,6 +26,6 @@ fields = agribound.delineate(
 
 For Sentinel-2, install `agribound[gee,delineate-anything]` and pass `source="sentinel2", engine="delineate-anything", gee_project="..."`. Leave the crop filter on there, except for orchards and plantations, which it tends to remove as trees.
 
-Resolution limits accuracy: in the project's New Mexico test, F1 was 0.15 at 30 m and 0.43 at 1 m. Rerun anything made with 0.1.x, since 1.0 fixed errors that changed results. `agribound mcp` serves its tools to agents.
+Resolution limits accuracy: in the project's New Mexico test, F1 was 0.15 at 30 m and 0.43 at 1 m. Rerun anything made with 0.1.x, since 1.0 fixed errors that changed results. With `agribound[agent]` installed, `agribound mcp serve` offers its tools to agents.
 
 Docs: https://montimaj.github.io/agribound

@@ -1,6 +1,6 @@
 ---
 name: nisar-l-band-products
-description: NISAR, free L-band radar from NASA and ISRO for biomass, wetlands, soil moisture and ground motion. Use when cloud or canopy defeats Sentinel-1 or optical data, or when you need repeat radar from 2026 on.
+description: NISAR, free L-band radar from NASA and ISRO for biomass, wetlands, soil moisture and ground motion. Use when cloud or canopy defeats Sentinel-1 or optical data, or when you need repeat radar from late 2025 on.
 license: CC0-1.0
 metadata:
   package: url:https://asf.alaska.edu/notices/nisar-l-band-data-now-publicly-available/
@@ -9,9 +9,9 @@ metadata:
   example: ran
 ---
 
-Calibrated data opened to the public on 20 July 2026. Earlier samples carry `BETA` or `PROVISIONAL` in the collection name. Use the validated collections, such as `NISAR_L2_GCOV_V1`, and check `collectionName` on each result because a search can mix them.
+Data come at three levels of maturity, and one search can mix them, so check `collectionName` on each result. Beta samples came out in February 2026 and are not fully calibrated. Provisional data followed on 20 July 2026. Validated collections, such as `NISAR_L2_GCOV_V1`, opened on 6 November 2026 for scenes from 21 October 2026 on; most earlier scenes are due to be reprocessed in 2027. There are no scenes from 27 July to 10 August 2026. Soil moisture (`SME2`) is still provisional and not fully calibrated.
 
-For vegetation and wetlands start with `GCOV`, the geocoded polarimetric covariance product. `SME2` is soil moisture, `GUNW` is unwrapped interferograms and `GSLC` is geocoded complex data. Files are HDF5, and one GCOV scene here was 5 to 6 GB, so read the frequency and polarisation you need. Searching needs no login. Downloading needs a free NASA Earthdata account.
+For vegetation and wetlands start with `GCOV`, the geocoded polarimetric covariance product. `SME2` is soil moisture, `GUNW` is unwrapped interferograms and `GSLC` is geocoded complex data. Files are HDF5 and GCOV scenes are large, so read the frequency and polarisation you need. Searching needs no login. Downloading needs a free NASA Earthdata account.
 
 ```python
 # pip install asf_search
@@ -25,4 +25,4 @@ for h in hits:
 # hits.download(path=".", session=asf.ASFSession().auth_with_token(TOKEN))
 ```
 
-Docs: https://asf.alaska.edu/notices/nisar-l-band-data-now-publicly-available/
+Docs: https://nisar-docs.asf.alaska.edu/availability-overview/

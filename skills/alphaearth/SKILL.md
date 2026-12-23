@@ -6,7 +6,7 @@ metadata:
   package: github:spatial-tools/alphaearth
   version: "0.1.1"
   checked: "2026-12-23"
-  example: read
+  example: ran
 ---
 
 The data come from the free Source Cooperative copy, so no Earth Engine account is needed. `index()` downloads about 540 MB once and keeps it in a local DuckDB file.

@@ -9,7 +9,7 @@ metadata:
   example: ran
 ---
 
-CLMS data moved to the Copernicus Data Space Ecosystem. The global products came first, and most European ones have followed since March 2026. Search the Data Space STAC catalogue, where 221 collections start with `clms_`. Names follow `clms_<variable>_<area>_<resolution>_<frequency>_<version>`. Global ones end in `_cog` or `_nc` for the file format.
+CLMS data moved to the Copernicus Data Space Ecosystem. The global products came first, and European ones have been following since March 2026. Search the Data Space STAC catalogue, where 221 collections start with `clms_`. Names follow `clms_<variable>_<area>_<resolution>_<frequency>_<version>`. Many end in the file format, such as `_cog`, `_nc` or `_geojson`.
 
 Watch the version: `clms_ndvi_global_300m_10daily_v2_cog` stops at the end of 2025 and `v3` runs from 2014 to now, so use one version for a whole series. European tree cover, crops, grassland and mowing layers are under `clms_vlcc_`, and snow and water under `clms_wsi_`.
 

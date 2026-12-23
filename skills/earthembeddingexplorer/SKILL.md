@@ -21,7 +21,7 @@ export DOWNLOAD_ENDPOINT=modelscope.ai    # or huggingface; the default is model
 python app.py --models SigLIP
 ```
 
-SigLIP suits everyday words and FarSLIP remote-sensing terms. DINOv2, Clay and OlmoEarth take images only, and SatCLIP takes coordinates. Each model brings its own weights and an embedding file; the SigLIP file is 1.2 GB. `configs/config.yaml` points those files at ModelScope whichever endpoint you choose.
+SigLIP suits everyday words and FarSLIP remote-sensing terms; TIPSv2 and Qwen3VL also take text or images. DINOv2, Clay and OlmoEarth take images only, and SatCLIP takes coordinates. Each model brings its own weights and an embedding file; the SigLIP file is 1.2 GB. `configs/config.yaml` points those files at ModelScope whichever endpoint you choose.
 
 For scripted searches skip the app and read the vectors from https://huggingface.co/datasets/Major-TOM/Core-S2RGB-249k-SigLIP, a GeoParquet file under CC-BY-SA-4.0.
 

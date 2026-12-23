@@ -24,7 +24,7 @@ row, col, t = int((y0 - y) // res), int((x - x0) // res), year - 2017
 vector = g["embeddings"][t, :, row, col] * g["scales"][t, row, col]      # 128 float32
 ```
 
-Use v1.1 from the dClimate run, the complete one. The Cambridge v1.1 run, v1.0 and the v2 beta each have their own embedding space, so train and predict within one of them. The old NPY tiles are deprecated. AWS Open Data carries an Icechunk copy at `s3://tessera-embeddings/v1.1/dclimate.icechunk`.
+Use v1.1 from the dClimate run, the complete one. The Cambridge v1.1 run, v1.0 and the v2 beta each have their own embedding space, so train and predict within one of them. The old NPY tiles are deprecated. AWS Open Data carries an Icechunk copy at `s3://tessera-embeddings/v1.1/dclimate.icechunk`; its registry page gives the licence as CC-BY-SA, where the project says CC0.
 
 Source Cooperative describes its access methods for agents at https://source.coop/llms.txt.
 

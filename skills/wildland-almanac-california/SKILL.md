@@ -21,8 +21,8 @@ with rasterio.open(f"{base}/{layer}/WildlandAlmanac_CA_{layer}_{year}.tif") as s
     pct = src.read(1, window=from_bounds(*b, src.transform), masked=True) / 100
 ```
 
-Files are cloud-optimised GeoTIFFs in EPSG:5070 and need no account. Most values are scaled integers with no scale tag in the file, so take the divisor from the README table: 100 for cover, 100,000 for `Fire_BurnProb`. The ELMFIRE and `Fire_LCP` layers use 0 for no data without marking it.
+Files are cloud-optimised GeoTIFFs in EPSG:5070 and need no account. Look up each layer's stored unit in the README table. Divide cover by 100 and `Fire_BurnProb` by 100,000, since those files carry no scale. `Carbon_AGB`, `Carbon_GPP` and most water layers are unscaled, and `src.scales` holds the factor for biomass change, flame length and spread rate. A few cover pixels fall outside 0 to 100%, so mask them. The ELMFIRE and `Fire_LCP` layers use 0 both for no data and as a real value; take the mask from `Veg_TreeFrac`.
 
-Years are water years: 2025 runs from October 2024 to September 2025, and 2026 is provisional. Use `Carbon_AGB` for where biomass is and `Carbon_AGBflux` for how it changes. Fire layers describe the landscape and are no forecast. Stay within one release, since each reprocesses every year.
+Years are water years: 2025 runs from October 2024 to September 2025, and 2026 is provisional. Use `Carbon_AGB` for where biomass is and `Carbon_AGBflux` for how it changes. Fire layers describe the landscape and are no forecast. Stay within one release, since each reprocesses every year. The burn probability and biomass change files were replaced in place on 7 December 2026, so fetch older copies again.
 
 Docs: https://data.source.coop/wildland-almanac/california/README.md

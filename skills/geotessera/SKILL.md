@@ -22,7 +22,7 @@ vector, status = gt.probe(-4.12, 51.08, 2025)                # valid, water, nod
 gt.export_geotiffs((-4.12, 51.07, -4.11, 51.075), 2025, "out")
 ```
 
-Values arrive decoded, on the native UTM grid; classify there and reproject only the result. Pass all points in one `sample_points` call. For large areas loop over `iter_region()`. A NaN row means water or no data.
+Values arrive decoded, on the native UTM grid; classify there and reproject only the result. Pass all points in one `sample_points` call. For large areas loop over `iter_region()`. Both it and `read_region` read only the UTM zone that holds the centre of the box, so split a box that crosses a zone edge, or use `export_geotiffs`, which writes one file per zone. A NaN row means water or no data.
 
 The default changed in 0.11 to `v1.1-dclimate`. The Cambridge v1.1 run, v1.0 and the v2 beta are separate spaces, so keep one dataset per analysis and check `gt.dataset.name`. Choose another with `GeoTesseraZarr(zarr_store_url("v2"))` from `geotessera.registry`; `geotessera info` lists them.
 

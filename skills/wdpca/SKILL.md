@@ -16,7 +16,7 @@ curl -H "Authorization: Bearer $PP_TOKEN" \
   "https://api.protectedplanet.net/v4/protected_areas/search?country=GBR&marine=true&with_geometry=true&per_page=50"
 ```
 
-Use API v4; v3 closed on 1 May 2026. Every call needs a free token from the request form. A search needs at least one filter, returns at most 50 sites a page, and leaves out geometry unless you ask for it.
+Use API v4; v3 was due to be taken down on 1 May 2026. Every call needs a free token from the request form. A search needs at least one filter, returns at most 50 sites a page, and leaves out geometry unless you ask for it.
 
 Version 4 renamed fields: the identifiers are `site_id` and `site_pid`, where the second marks parcels of one site. Count sites by `site_id`, because a site can have several parcels.
 

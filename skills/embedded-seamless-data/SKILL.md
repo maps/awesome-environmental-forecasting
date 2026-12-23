@@ -15,14 +15,18 @@ Stored values are packed codes, so decode them before any distance or model. Tor
 
 ```python
 # pip install torchgeo
+import pandas as pd
 from torchgeo.datasets import EmbeddedSeamlessData
 
 ds = EmbeddedSeamlessData("tiles/")      # files named SDC30_EBD_V001_<tile>_<year>.tif
 xmin, xmax = 500000, 507680              # in the tile's UTM coordinates
-sample = ds[xmin:xmax, 5592320:5600000]
+year = slice(pd.Timestamp(2024, 1, 1), pd.Timestamp(2024, 12, 31))
+sample = ds[xmin:xmax, 5592320:5600000, year]
 image = sample["image"]                  # (12, 6, y, x), values from -1 to 1
 features = image.flatten(0, 1)           # 72 bands
 ```
+
+Always give the year. Without it, TorchGeo merges every year in the folder into one image and gives no warning.
 
 Without TorchGeo, use `Quantizer().indices_to_codes()` from `esd_quantizer.py` in the repository, whose notebooks cover classification and change detection.
 

@@ -23,12 +23,13 @@ async def main():
     tiles = await index.query(bbox=(-4.25, 51.10, -4.24, 51.11), years=(2024, 2025))
     async with VirtualTiffReader() as reader:
         tree = await reader.open_tiles_by_zone(tiles)
-        cube = tree["30N"].ds.embeddings               # (time, band, y, x), int8
-        return dequantize_aef(cube.isel(x=slice(0, 256), y=slice(0, 256)).load())
+        cube = tree["30N"].dataset.embeddings          # (time, band, y, x), int8
+        # the box in the tile's UTM coordinates, y from south to north
+        return dequantize_aef(cube.sel(x=slice(412500, 413100), y=slice(5661700, 5662800)).load())
 z = asyncio.run(main())
 ```
 
-`years` is a first and last year, inclusive. The query returns whole tiles of 8192 by 8192 pixels, so crop with `sel` or `isel` before loading, and load inside the `async with` block. `y` runs south to north. The tree has one group per UTM zone; `reproject_datatree(tree, geobox)` joins them on one grid. Decode with `dequantize_aef` before computing distances, since the stored scale is squared.
+`years` is a first and last year, inclusive. The query returns whole tiles of 8192 by 8192 pixels, so convert your box to the zone's coordinates with `pyproj`, crop with `sel`, and load inside the `async with` block. The first rows and columns are the tile's south-west corner, which may hold no data. The tree has one group per UTM zone; `reproject_datatree(tree, geobox)` joins them on one grid. Decode with `dequantize_aef` before computing distances, since the stored scale is squared.
 
 Name the source every time: the default is `DataSource.GCS`, which reads Google's bucket and stops without a `gcp_project`.
 
