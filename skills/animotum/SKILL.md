@@ -9,7 +9,7 @@ metadata:
   example: ran
 ---
 
-Version 1.3-0 fits animals jointly. `model = "jmp"` shares movement and error parameters across tracks, and `"jcrw"` does the same for a correlated random walk. `share_control()` picks what is pooled. A joint fit has one AICc for the whole group, so compare it with other joint fits.
+Version 1.3-0 fits animals jointly. `model = "jmp"` fits move persistence with one set of error parameters for all tracks, while movement variance differs by animal around a group mean. `"jcrw"` is the joint correlated random walk. `share_control()` picks what is shared. A joint fit has one AICc for the whole group, so compare it with other joint fits.
 
 Three changes affect results. `projection = "auto"` chooses a conformal projection for the data; the default is still Mercator, which distorts distance at high latitude. `sf` input keeps its own projection. The `crw` and `mp` models can break persistence across long gaps with `ssm_control(gap.thresh = )`, in hours, which is off by default. Mark seal haulouts with `ho = 1` to hold the animal nearly still.
 

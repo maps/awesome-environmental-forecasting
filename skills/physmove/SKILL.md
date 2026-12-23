@@ -22,7 +22,7 @@ ent <- entropy(tracks)
 pred <- predictability(tracks, ent)
 ```
 
-A character id stops every function, so convert ids to integers first. `rms()` slopes near 0.5 mean diffusive movement and near 1 mean straight travel.
+Convert ids to integers first. A character id stops most functions, but `entropy()` runs and returns `NA` ids with only a warning. `rms()` slopes near 0.5 mean diffusive movement and near 1 mean straight travel.
 
 `fitDist()` and `compDist()` fit and rank step-length distributions; pass the `calcDisp()` result. `fitDist()` and `plotDispPDF()` normalise displacements by default; set `normalise = FALSE` to work in km. `infomapCommunities()` needs three things CRAN does not install: the infomapecology and emln packages from GitHub and the standalone Infomap program.
 

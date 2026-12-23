@@ -26,6 +26,6 @@ res$strategy_stats      # shows the strategy that ran
 
 Use `"most_connected_networks"`, `"most_connected_networks_2"`, `"largest_single_network"` or `"landscape_fluidity"`. Any other name runs the default without a warning, including `"reachable_habitat_advanced"` from the README, so check `strategy_stats` (the default reports itself as `most_connected_habitat`).
 
-Patches need a projected CRS. `terralink_raster()` defaults to `units = "pixels"`, where the budget is a number of corridor cells. Routing around barriers (`obstacle_layers`) needs gdistance. Compare scenarios on the same data and workflow, since raster and vector runs give different numbers.
+Vector patches need a CRS but any will do: `terralink_vector()` works in the local UTM zone and returns results in the input CRS. Rasters are not reprojected, so give `terralink_raster()` a projected one in metres. It defaults to `units = "pixels"`, where the budget is a number of corridor cells. Routing around barriers (`obstacle_layers`) needs gdistance. Compare scenarios on the same data and workflow, since raster and vector runs give different numbers.
 
 Docs: https://cran.r-project.org/package=terralink

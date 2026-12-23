@@ -25,6 +25,6 @@ Run one animal at a time; the track has no id column. `as_ctdf()` expects longit
 
 `cluster_track()` changes its input by reference as well as returning it. Copy the object first when comparing settings.
 
-Set `deltaT` in days to cap time gaps and `aggregate_dist` in kilometres to merge neighbouring sites. Lower `z_min` gives tighter clusters with more unassigned points. The interactive maps are in clusterTrack.Vis, which is only on GitHub.
+Set `deltaT` in days to cap time gaps and `aggregate_dist` in kilometres to merge neighbouring sites. Clusters of three or fewer locations are dropped unless you lower `minCluster`. Lower `z_min` gives tighter clusters with more unassigned points. The interactive maps are in clusterTrack.Vis, which is only on GitHub.
 
 Docs: https://ornitho-logics.github.io/clusterTrack/

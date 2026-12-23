@@ -22,8 +22,8 @@ zamba predict --data-dir videos --model time_distributed --save-dir out -y
 
 `zamba image` exists only when the image extra is installed; `zamba predict` alone means video. Weights download on first use.
 
-Image models are `lila.science` and `speciesnet`, a conversion of Google's SpeciesNet added in 2.7.0. Video models are `time_distributed`, `slowfast`, `european` and `blank_nonblank`. Image prediction finds animals with MegaDetector first, then writes `out/zamba_predictions.csv` with one row per box and one score column per species. `--results-file-format megadetector` writes JSON instead. Video work also needs FFmpeg above 4.3 and below 5.
+Image models are `lila.science` and `speciesnet`, a conversion of Google's SpeciesNet added in 2.7.0. Video models are `time_distributed`, `slowfast`, `european` and `blank_nonblank`. Image prediction runs MegaDetector first, then writes `out/zamba_predictions.csv` with one row per box and one score column per species. Boxes around people and vehicles get species scores too, so keep only rows where `detection_category` is 1 (animal). An image with no box above 0.2 confidence has no row at all; compare the CSV with your file list to count blanks. `--results-file-format megadetector` writes JSON instead. Video work also needs FFmpeg above 4.3 and below 5.
 
-In 2.7.2 `zamba image train` ignores `--batch-size`; the fix is on the main branch only.
+Two bugs in 2.7.2 are fixed on the main branch only. `zamba image train` ignores `--batch-size`, and the JSON output writes class IDs as numbers while the keys of `classification_categories` are text, so convert them before a lookup.
 
 Docs: https://zamba.drivendata.org/docs/stable/

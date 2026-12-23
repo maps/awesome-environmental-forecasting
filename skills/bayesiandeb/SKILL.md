@@ -9,7 +9,7 @@ metadata:
   example: ran
 ---
 
-Fitting needs cmdstanr, which is not on CRAN, and a one-time CmdStan build of about ten minutes. Data checks, priors and simulators work without them.
+Fitting needs cmdstanr, which is not on CRAN, and a one-time CmdStan build. Data checks, priors and simulators work without them.
 
 ```r
 # install.packages("BayesianDEB")

@@ -24,7 +24,7 @@ estimate_catch_rate(design)
 tibble::as_tibble(estimate_total_catch(design))
 ```
 
-Pass `n_anglers`. Without it the rate is per party-hour while effort is per angler, and the total is wrong for parties larger than one. `add_counts()` treats raw columns as instantaneous counts, so send angler-hours through `prep_counts_daily_effort()` first. Rates use complete trips by default.
+Pass `n_anglers`. Without it the rate is per party-hour while effort is per angler, and the total is wrong for parties larger than one. `add_counts()` treats raw columns as instantaneous counts, so send angler-hours through `prep_counts_daily_effort()` first. Rates use complete trips by default, or all trips if `add_interviews()` was given `interview_type = "roving"`.
 
 In 9.0.0 `est_length_distribution()` and `est_age_distribution()` return season catch totals and need counts on the design. Intervals now use Student's t. `standardize_species()` returns `NA` for group names such as "perch" or "bass" unless you map them in `custom_codes`.
 

@@ -11,7 +11,7 @@ metadata:
 
 Functions take plain vectors plus `dates` and return a data frame with `value`, `index` and `unit`, and a `period` or `date` column. Temperatures are in °C and rain in mm. `ck_etccdi_27()` maps each ETCCDI code to its function.
 
-Percentile indices (`ck_tx90p()`, `ck_hwf()` and similar) use 1961-1990 by default and stop when the record starts later, so pass `ref_start` and `ref_end`. In 0.2.4 `ck_spi()` and `ck_spei()` need complete daily data: a missing day makes that month and every window containing it `NA`. Two results in the CRAN version are corrected only in the development version: `ck_total_precip()`, `ck_r95p()` and `ck_r99p()` count missing days as dry, and `ck_growing_season()` with a negative `lat` cuts Southern Hemisphere seasons short.
+Percentile indices (`ck_tx90p()`, `ck_hwf()` and similar) use 1961-1990 by default. A record with no days in that period stops with an error, but one that starts in 1970 is scored against 1970-1990 with no warning, so pass `ref_start` and `ref_end`. In 0.2.4 `ck_spi()` and `ck_spei()` need complete daily data: a missing day makes that month and every window containing it `NA`. Two results in the CRAN version are corrected only in the development version: `ck_total_precip()`, `ck_r95p()` and `ck_r99p()` count missing days as dry, and `ck_growing_season()` with a negative `lat` cuts Southern Hemisphere seasons short.
 
 ```r
 # install.packages("climatekit")

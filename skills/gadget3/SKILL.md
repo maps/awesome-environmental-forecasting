@@ -25,7 +25,7 @@ p <- attr(cpp, "parameter_template") |> g3_init_val("fish.Linf", 100) |>
 tmb <- g3_tmb_adfun(cpp, p)
 ```
 
-`tmb` goes to `optim()` with `g3_tmb_lower(p)` and `g3_tmb_upper(p)`. Parameters are estimated only once they have bounds. `g3_to_r()` takes the same actions and runs without a compiler.
+`tmb` goes to `optim()` with `g3_tmb_lower(p)` and `g3_tmb_upper(p)`. A parameter is estimated only if its `optimise` is `TRUE`, which `g3_init_val()` sets when you give both `lower` and `upper`. `g3_to_r()` takes the same actions and runs without a compiler.
 
 In 1.1-0 the close-kin likelihood is `g3l_ckmr_po()`. The AR1 projections take `from_year_f` and `to_year_f` in place of `lastx_f`.
 

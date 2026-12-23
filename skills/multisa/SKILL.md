@@ -24,6 +24,6 @@ summary(ret)                # Mohn's rho
 
 Ages start at zero, so `na` classes end in a plus group at `na - 1`. `Fmax` is per season. Movement is off unless you set `est_mov = "dist_random"` or `"gravity_fixed"` in `make_parameters()`.
 
-Refit seasonal movement or tag models made before 0.3.0, which corrected a one-season lag. In 0.5.0 the selectivity options `"B"` and `"SB"` became `"total"` and `"mature"`.
+Refit seasonal models with movement made before 0.4.0. Movement was applied one season late, and the fix came in three steps: tag predictions in 0.2.0, the population in 0.3.0 and the equilibrium distribution in 0.4.0. In 0.5.0 the selectivity options `"B"` and `"SB"` became `"total"` and `"mature"`.
 
 Docs: https://blue-matter.github.io/multiSA/

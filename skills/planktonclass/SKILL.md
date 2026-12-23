@@ -21,6 +21,6 @@ planktonclass report plk
 
 For your own data, run `init` without `--demo` and put images in `data/images/<class>/`. To start from a published model, run `planktonclass pretrained my_project --model FlowCam`; the other names are FlowCyto, ZooScan and PI10. Check which checkpoint file you have before loading it: FlowCam and ZooScan ship `final_model.h5`, FlowCyto and PI10 ship `best_model.keras`, and new training saves `best_model.keras` when a validation split exists.
 
-`planktonclass api` serves predictions at `http://127.0.0.1:5000/ui`. The licence is AGPL-3.0, which covers a modified version offered over a network.
+`planktonclass api` serves predictions at `http://127.0.0.1:5000/ui`. The 0.1.5 package on PyPI carries an Apache-2.0 licence. The GitHub repository changed to AGPL-3.0 on 7 September 2026, three days after that release, so code taken from there comes with a duty to share your source if you offer a modified version over a network.
 
 Docs: https://planktonclass.readthedocs.io/en/latest/

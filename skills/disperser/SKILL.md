@@ -21,7 +21,7 @@ phase.summary(mov)
 draw.timeline(mov)
 ```
 
-ARP is a settled area. Type 0 is movement before the first one, Type 1 a loop back, Type 2 a move to a new area and Type 3 a move between known areas. Version 0.1.0 labels a track that ends in motion `Type 2 or Type 1`; the README shows a later label.
+ARP is a settled area. Type 0 is movement before the first one, Type 1 a loop back, Type 2 a move to a new area and Type 3 a move between known areas. Version 0.1.0 labels a track that ends in motion `Type 2 or Type 1`, though it could also be Type 3; 0.2.0, so far only on GitHub, calls it `Undetermined`.
 
 For raw fixes in projected coordinates, run `divide.track.by.gap()`, `resample.ctmm()` and `fitHMM.wrap()` first. Always set `delta.days` and `pct.state1`, since leaving them out skips those filters with a warning. `delta.days` counts from first to last fix in a cluster, so two brief visits days apart can pass as settled.
 

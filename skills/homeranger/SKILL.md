@@ -1,6 +1,6 @@
 ---
 name: homeranger
-description: HomeRangeR, an R package that predicts vertebrate home-range size from body mass. Use when a species has no tracking data and you need a first estimate for a bird, mammal, fish, reptile or turtle.
+description: HomeRangeR, an R package that predicts vertebrate home-range size from body mass. Use when a species has no tracking data and you need a first estimate for a bird, mammal, fish, lizard, snake or turtle.
 license: CC0-1.0
 metadata:
   package: cran:HomeRangeR
@@ -21,7 +21,7 @@ r$note
 predict_home_range(c(1, 2), "birds")$estimated_home_range
 ```
 
-Mass is in kilograms and may be a vector. The result is a list. Read `response_unit` every time: river fishes come back as a length in km, lake and marine fishes and all other groups as km2.
+Mass is in kilograms and may be a vector. The result is a list. Read `response_unit` every time: river fishes come back as a length in km, lake and marine fishes and all other groups as km2. For fishes give `"river"`, `"lake"` or `"marine"`; with `"freshwater"` or no environment the unit is left as km or km2.
 
 When no model exists for the combination you ask for, the function uses a coarser one. Check `model_used` and `note`. Always give `environment` with `trophic_level`; without it the result has no model (`NA | NA | NA`). Snakes and turtles take a foraging mode (`"active"`, `"ambush"`, `"mixed"`) there. Amphibians are not covered.
 

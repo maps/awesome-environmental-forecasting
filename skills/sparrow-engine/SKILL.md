@@ -23,8 +23,8 @@ for d in results[0].detections:
 spe.export(results, "megadet", "out.json", model_id="MDV6-yolov10-c")
 ```
 
-Download each model first: inference raises "Model manifest not found" when the model is missing, and the default detector is `MDV6-yolov10-e`. Models go to `~/.sparrow-engine/models` or to `SPARROW_ENGINE_MODEL_DIR`. Boxes are fractions of the image, so multiply by `results[0].image_size` (width, height) for pixels. `detect` always returns a list and accepts a path, a folder or a NumPy array, read as RGB unless you pass `channel_order="bgr"`.
+Download each model first: inference raises "Model manifest not found" when the model is missing, and the default detector is `MDV6-yolov10-e`. Models go to `~/.sparrow-engine/models` or to `SPARROW_ENGINE_MODEL_DIR`. Boxes are fractions of the image, so multiply by `results[0].image_size` (width, height) for pixels. `detect` always returns a list and accepts a path, a folder or a NumPy array, read as RGB unless you pass `channel_order="bgr"`. A folder is read at its top level only; pass `recursive=True` for subfolders. Image files that fail are skipped, so compare the number of results with the number of images.
 
-`spe.pipeline(path, detector=..., classifier=...)` detects and then names species. Model licences differ; `MDV6-yolov10-c` is AGPL-3.0. The `spe` command line tool comes from Homebrew or the GitHub release.
+`spe.pipeline(path, detector=..., classifier=...)` detects and then names species. Only catalogue entries with `downloadable` true can be fetched; Google's SpeciesNet and MegaDetector V5 are listed as links only. Model licences differ; `MDV6-yolov10-c` is AGPL-3.0. The `spe` command line tool comes from Homebrew or the GitHub release.
 
 Docs: https://github.com/microsoft/SPARROW-Engine/blob/main/docs/user-manual.md

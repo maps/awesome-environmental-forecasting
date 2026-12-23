@@ -9,7 +9,7 @@ metadata:
   example: ran
 ---
 
-Run it from a clone with `uv`, on Python 3.10 to 3.12. A GPU is strongly recommended. There is no Linux arm64 build, because `open3d` has none. The command below needs no account and uses the clip in the repository.
+Run it from a clone with `uv`, on Python 3.10 to 3.12. A GPU is strongly recommended. `uv sync` fails on Linux arm64, because the lock file pins `open3d` 0.19.0, which has no build for it. The command below needs no account and uses the clip in the repository.
 
 ```bash
 git clone --branch v1.2.0 https://github.com/eceo-epfl/deepreefmap && cd deepreefmap

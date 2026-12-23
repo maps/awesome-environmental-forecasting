@@ -22,6 +22,6 @@ available_models()
 
 Lengths are metres, frequency is hertz, angles are radians and `TS` is in dB. `g` and `h` are density and sound-speed contrasts with the surrounding water. Assign the result: `target_strength()` returns the object with the model stored inside it.
 
-Models replaced `DCM` with `TRCM` (`model = "trcm"`), which handles straight and bent cylinders. Load ready-made targets with `data(cod)`, `data(sardine)` or `data(krill)`. `simulate_ts()` repeats a model over varying parameters and runs in parallel by default. Version 2.1.0 rewrote the prolate spheroid solution (`"psms"`) and moved KRM to C++, so recheck stored values from those two.
+Models replaced `DCM` with `TRCM` (`model = "trcm"`), which handles straight and bent cylinders. Load ready-made targets with `data(cod)`, `data(sardine)` or `data(krill)`. `simulate_ts()` repeats a model over varying parameters and runs in parallel by default. Version 2.1.0 rewrote the prolate spheroid solution (`"psms"`) and added C++ versions of `"krm"`, `"fcms"` and `"calibration"`, so recheck stored values from those models.
 
 Docs: https://brandynlucca.github.io/acousticTS/

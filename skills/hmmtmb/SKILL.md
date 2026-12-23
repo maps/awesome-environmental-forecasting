@@ -9,7 +9,7 @@ metadata:
   example: ran
 ---
 
-Version 2.0.0 adds forecasting and spatial fields. `Forecast$new()` takes a fitted model and gives the full predictive density for each step ahead. `quantile()` and `mean()` need the variable name first. Pass `preset_eval_range` when the default grid, the training range plus 10 percent, is too narrow. If the model has covariates, give their future values in `forecast_data`.
+Version 2.0.0 adds forecasting and spatial fields. `Forecast$new()` takes a fitted model and gives the predictive density for each step ahead at the fitted parameter values, so its intervals leave out parameter uncertainty. `quantile()` and `mean()` need the variable name first. Set `preset_eval_range` yourself: the default is 100 points over the training range, with each end moved out by 10 percent of its own value, which adds almost nothing at an end near zero. If the model has covariates, give their future values in `forecast_data`.
 
 For space, use `s(x, y, bs = "spde", xt = list(mesh = mesh))` with a `fmesher` mesh. INLA is not needed. Refit models that had several smooth terms in one formula: earlier versions biased their smoothing.
 

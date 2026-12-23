@@ -9,7 +9,7 @@ metadata:
   example: ran
 ---
 
-Install with `install.packages("birp")`; building from source needs cmake. The data frame must have the columns `location`, `timepoint`, `counts`, `effort` and `CI_group`. Pass a list of data frames, one per survey method, to estimate one trend from all of them.
+Install with `install.packages("birp")`; building from source needs cmake. The data frame must have the columns `location`, `timepoint`, `counts` and `effort`, plus `CI_group` when you compare groups; without it all locations form one group. Pass a list of data frames, one per survey method, to estimate one trend from all of them.
 
 ```r
 library(birp)

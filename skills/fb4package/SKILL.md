@@ -28,6 +28,6 @@ res$summary$p_value; head(res$daily_output)
 
 Weights are grams, energies J/g and temperatures degrees C. Some species, chinook included, have no predator energy density and stop until you supply it. In 2.1.0 a single `ED_data` value gives `NA` results; use `ED_ini` with `ED_end`, or a vector of `duration + 1` values.
 
-For standard errors use `strategy = "mle"` or `"bootstrap"` with `observed_weights`.
+For standard errors pass `observed_weights`, `fit_to = "Weight"` and either `strategy = "mle", backend = "tmb"` or `strategy = "bootstrap", upper = 1`. In 2.1.0 `"mle"` on the default R backend returns `NA` for `p_se`. `"bootstrap"` and `"optim"` search p-values up to 5 and can settle on an impossible one: about 3 instead of 0.78 for the fish above. Version 2.1.1 fixes the `"mle"` error and lowers the upper limit to 2, but it is only on GitHub.
 
 Docs: https://hansttito.github.io/fb4package/

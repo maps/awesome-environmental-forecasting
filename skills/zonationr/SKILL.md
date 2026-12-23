@@ -24,6 +24,6 @@ feature_curves(dir = ".")
 
 The first three calls write plain files into the working directory: `feature_list.txt`, `settings_file.z5` and `command_file.sh` (`.cmd` on Windows). Weights are ignored unless `flags` contains `w`. Keep one command file per folder, because `run_command_file()` stops if it finds two.
 
-On Linux the script calls `zonation5` from `zonation_path`, so that must be the folder holding an executable of that name; rename or link the AppImage.
+On Linux the script calls `zonation5` from `zonation_path`, so that must be the folder holding an executable of that name; rename or link the AppImage. `priority_map()` treats coordinates as longitude and latitude, so its axes and scale bar are wrong for a projected raster; plot `output/rankmap.tif` with terra instead.
 
 Docs: https://thiago-cav.github.io/ZonationR/
