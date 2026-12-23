@@ -13,7 +13,7 @@ You need a free CDS account, the ERA5 licence accepted on the dataset page, and 
 
 The order of `area` depends on the function. `hourly` and `retrieve` take `[north, west, south, east]`. `monthly` and `yearly` take `[south, west, north, east]` and reorder it, although the README passes `yearly` a north-first box. For `hourly`, the named form `(lat=(35, 70), lon=(-15, 40))` avoids the question.
 
-Give `hourly` several variables and it sends one request each; `batch=true` sends one request for all, which the docstring says is several times faster, and may return several files. Existing files are reused unless `overwrite=true`. Set `dataset=:era5_land` for ERA5-Land. Values stay in ERA5 units: kelvin, metres of water, pascals.
+Give `hourly` several variables and it sends one request each; `batch=true` sends one request for all, which the docstring says is several times faster, and may return several files. Existing files are reused unless `overwrite=true`, except with `batch=true`, which always downloads again. `monthly` and `yearly` fetch every hour of the period, so they do not give monthly or yearly means. Set `dataset=:era5_land` for ERA5-Land. Values stay in ERA5 units: kelvin, metres of water, pascals.
 
 ```julia
 # using Pkg; Pkg.add("CopernicusClimateDataStore")

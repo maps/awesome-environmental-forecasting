@@ -26,6 +26,6 @@ Since 1.15 the project is split into `pystac-core` and one `pystac-ext-*` packag
 
 Files are written as STAC 1.1.0. In the projection extension, set `code` with an authority string; `epsg` is the older field. Read extension values through `item.ext`, for example `item.ext.proj.code`.
 
-`validate()` needs `pip install "pystac[validation]"`. Since 1.16 it checks extensions against schemas shipped with the packages.
+`validate()` needs `pip install "pystac[validation]"`. Since 1.16 it checks extensions against schemas shipped with the packages. It still downloads the schema of an extension that has no package, such as `processing`.
 
 Docs: https://pystac.readthedocs.io/en/stable/

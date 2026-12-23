@@ -24,6 +24,6 @@ s <- arr$subset(x = c(1000, 4000), y = c(1000, 4000))   # by coordinate value
 
 `create_geozarr_array()` takes the CRS as a nested list, new in 0.4.0. `as_geozarr()` converts an R array in one call and reads coordinates from named `dimnames`, but has no CRS argument.
 
-The coordinates choose the encoding. Regular X and Y with Y decreasing, and at most one band or class axis, use the compact `spatial` convention. Anything with time, height or irregular spacing uses `cs`, which few other tools read. The package is marked experimental.
+The coordinates choose the encoding. Regular X and Y with Y decreasing, and at most one band or class axis, use the compact `spatial` convention. Anything with time, height or irregular spacing uses `cs`, a convention from the same developers. The package is marked experimental.
 
 Docs: https://github.com/R-CF/geozarr

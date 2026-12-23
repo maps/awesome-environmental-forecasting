@@ -27,6 +27,6 @@ out = ctx.sql("""
 
 For DuckDB, call `xql.register(con, "era5", ds, chunks=dict(time=24))` and convert the result with `xql.to_dataset(rel, template=ds)`.
 
-`ctx.prepare(sql)` returns a function you can call with another dataset, such as `q(era5=ds2)`. Since 0.7.1 a prepared query raises an error once its table has been replaced; prepare it again. Version 0.7 needs DataFusion 55.
+`q = ctx.prepare(sql)` plans a query once; `q()` runs it and returns a pyarrow table. `q(era5=ds2)` first writes the values of `ds2` into the registered table, so later queries see them, and it can overwrite the arrays of your original `ds` in memory. Register a copy (`ds.copy(deep=True)`) if you need the original. `ds2` must have the same coordinates. A prepared query raises an error once its table has been registered again; prepare it again. Version 0.7 and later need DataFusion 55.
 
 Docs: https://xqlsystems.github.io/xarray-sql/latest/

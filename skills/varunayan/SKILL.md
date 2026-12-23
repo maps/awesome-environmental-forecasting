@@ -9,7 +9,7 @@ metadata:
   example: read
 ---
 
-With 0.4.0 from CRAN, avoid `frequency = "daily"` for ERA5 rainfall: daily precipitation there is the 12:00 UTC hour alone. Request `"hourly"` and sum, or install 0.5.0 from GitHub, which uses all 24 hours and also corrects monthly pressure-level data and several rate and radiation variables.
+With 0.4.0 from CRAN, avoid `frequency = "daily"` for ERA5: every variable, rainfall and temperature included, is the 12:00 UTC value alone. Request `"hourly"` and combine the hours yourself, or install 0.5.0 (GitHub for R, `pip install varunayan` for Python), which uses all 24 hours and also corrects monthly pressure-level data and several rate and radiation variables.
 
 ERA5 calls need a free Climate Data Store key, set with `setup_cds_credentials()`. `era5ify_geojson()` returns one row per grid cell by default; `level = "feature"` gives one area mean per polygon with a `feature_id`. With `convert_units = TRUE` (the default) temperature is in °C and precipitation in mm. The heat functions such as `heat_index()` and `wet_bulb_temperature()` take °C and percent and need no key.
 

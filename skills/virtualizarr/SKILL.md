@@ -28,6 +28,6 @@ session.commit("add references")
 
 A virtual dataset only supports combining and renaming, so write it out before computing. The Icechunk repository needs a `VirtualChunkContainer` for the source prefix in its config, and `authorize_virtual_chunk_access` when opened. All files must share chunking, codecs and scale factors. A `scale_factor` that differs between files raises no error and gives wrong values.
 
-For GRIB, install `virtualizarr[grib]` and import `GribberishParser` from `gribberish.virtualizarr`. Since 2.7 `ManifestArray` has no `.chunks`. Since 2.8 the netCDF3 and FITS parsers take no `reader_options`.
+For GRIB, install `virtualizarr[grib]` and import `GribberishParser` from `gribberish.virtualizarr`. It puts variables in groups by level and step type, so open the file with `open_virtual_datatree`. Since 2.7 `ManifestArray` has no `.chunks`. Since 2.8 the netCDF3 and FITS parsers take no `reader_options`.
 
 Docs: https://virtualizarr.readthedocs.io/en/stable/

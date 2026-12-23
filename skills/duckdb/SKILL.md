@@ -26,7 +26,7 @@ rel.to_arrow_table()                      # needs pyarrow
 
 Set `geometry_always_xy`, or pass `always_xy := true`. Without one, `ST_Transform` now stops with an error about axis order. With `true`, points are longitude then latitude.
 
-Results of `con.execute()` stream and lose `fetch_arrow_table`, `fetch_record_batch` and `pl`, so use `con.sql(...)` for Arrow and Polars. An unread result blocks the connection until you fetch it all or call `con.complete()` or `con.abort()`. In relation expressions a plain string is a value and `col("name")` is a column.
+Results of `con.execute()` stream and lose `arrow`, `fetch_arrow_table`, `fetch_record_batch` and `pl`. Their `to_arrow_table()` still works but copies the rows and warns, so use `con.sql(...)` for Arrow and Polars. After `con.execute()`, an unread result makes `con.sql()` fail until you fetch it all or call `con.complete()` or `con.abort()`; another `con.execute()` still runs. In relation expressions a plain string is a value and `col("name")` is a column.
 
 `COPY ... TO 'f.parquet' (FORMAT PARQUET, GEOPARQUET_VERSION 'V2')` writes GeoParquet 2.0. The default writes version 1.
 

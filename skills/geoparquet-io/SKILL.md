@@ -21,7 +21,7 @@ print(gpio.check_all("sorted.parquet").passed())
 
 The shell version is `gpio convert places.geojson out.parquet --geoparquet-version 2.0 --compression-level 9 --overwrite`, then `gpio check all out.parquet`.
 
-Since 1.8.0 every write uses ZSTD level 15, which takes 2 to 9 times longer than before, so pass level 9 or 3 for intermediate files. The same release refuses to replace an existing file without `--overwrite` and reads bare sizes as decimal megabytes. Since 1.7.0 a failed check returns exit status 1, which suits CI.
+Since 1.8.0 writes use ZSTD level 15 (`gpio process` uses 9). Commands that wrote at level 3 before, such as `convert` and `sort`, take about 2 to 9 times longer, so pass level 9 or 3 for intermediate files. The `gpio` command now refuses to replace an existing file without `--overwrite`, but `table.write()` in Python still replaces a Parquet file silently. Bare sizes are decimal megabytes. Since 1.7.0 a failed check returns exit status 1, which suits CI. Files with fewer than 8 row groups pass without their spatial order being judged.
 
 It needs Python 3.11 and pins `duckdb<1.6`. Install it in its own environment, apart from anything that uses DuckDB 2.0.
 

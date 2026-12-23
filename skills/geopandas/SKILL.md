@@ -24,8 +24,8 @@ gdf.to_parquet("sites.parquet", schema_version="2.0.0")
 
 Project to a metric system before buffering, as distances are in the units of the CRS. `quad_segs` replaces `resolution`, which gives a deprecation warning since 1.2.0.
 
-New in 1.2.0: `make_grid` (squares or hexagons, returning centres, corners or polygons) and `read_file_info`, which reads a file's summary without loading it. Static plotting was rewritten, so legends and axis labels change; `plot()` now takes `tiles=` for a basemap. `sample_points` takes `rng=` in place of `seed`. Python 3.11 is the minimum and PyGEOS support has gone.
+New in 1.2.0: `make_grid` (squares or hexagons, returning centres, corners or polygons, and only those that touch the geometries unless you pass `intersect=False`) and `read_file_info`, which reads a file's summary without loading it. Static plotting was rewritten, so legends and axis labels change; `plot()` now takes `tiles=` for a basemap, which needs contextily. Pass `rng=` to `sample_points` for repeatable points: the old `seed=` is ignored without a warning. Python 3.11 is the minimum.
 
-`to_parquet` writes GeoParquet 1.1.0 unless you pass `schema_version`.
+`to_parquet` needs pyarrow, which pip does not install with GeoPandas, and writes GeoParquet 1.1.0 unless you pass `schema_version`.
 
 Docs: https://geopandas.org/en/stable/

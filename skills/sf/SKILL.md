@@ -9,7 +9,7 @@ metadata:
   example: ran
 ---
 
-Since 1.1-1 the two-layer functions take `by_element = TRUE`, which compares row 1 with row 1, row 2 with row 2 and so on. `st_intersects(a, b, by_element = TRUE)` returns a plain logical vector, so a loop or `mapply()` is no longer needed.
+Since 1.1-1 most two-layer functions, such as `st_intersects()`, `st_distance()` and `st_intersection()`, take `by_element = TRUE`, which compares row 1 with row 1, row 2 with row 2 and so on. `st_intersects(a, b, by_element = TRUE)` returns a plain logical vector, so a loop or `mapply()` is no longer needed. In 1.1-4 `st_union()` rejects the argument and `st_disjoint()` still returns a list, so use `!st_intersects(a, b, by_element = TRUE)` for that one.
 
 `st_interpolate_aw()` does more. `weights` names a column in the target layer, such as addresses per cell, and shares counts by it instead of by area (experimental, `extensive = TRUE` only). With `extensive = FALSE`, `include_non_intersected = TRUE` divides by the whole target area. The method for stars rasters moved here from the stars package in 1.1-3, so update both together.
 

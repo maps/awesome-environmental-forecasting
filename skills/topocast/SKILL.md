@@ -9,9 +9,9 @@ metadata:
   example: ran
 ---
 
-`topocast()` takes a formula of layer names. The response comes from `data` (coarse) and the predictors from `onto` (fine); a predictor missing from `data` is averaged from `onto`. Name the layers first, and add derived layers such as `log(elev)` yourself, because the formula accepts bare names joined by `+` only.
+`topocast()` takes a formula of layer names. The response comes from `data` (coarse) and the predictors from `onto` (fine); a predictor missing from `data` is averaged from `onto` when `onto` is a raster. With points in `onto`, put every predictor in `data`. Name the layers first, and add derived layers such as `log(elev)` yourself, because the formula accepts bare names joined by `+` only.
 
-`radius` counts coarse cells and has no default. For a time series, fit the baseline and pass the periods as `anomaly`, with `type = "ratio"` for precipitation or `"additive"` for temperature. Results can exceed the coarse range on high terrain; `clamp = TRUE` limits them. `diagnostics = TRUE` adds local `r.squared`, `residual.sd` and `n.valid`, which show where terrain explains the field. Set `threads = 1` inside parallel workers.
+`radius` counts coarse cells and has no default. For a time series, fit the baseline and pass the periods as `anomaly`, with `type = "ratio"` for precipitation or `"additive"` for temperature. Results can exceed the coarse range on high terrain; `clamp = TRUE` limits them, though with `anomaly` it limits only the baseline, so single periods can still go beyond it. `diagnostics = TRUE` adds local `r.squared`, `residual.sd` and `n.valid`, which show where terrain explains the field. Set `threads = 1` inside parallel workers.
 
 ```r
 # install.packages("topocast")

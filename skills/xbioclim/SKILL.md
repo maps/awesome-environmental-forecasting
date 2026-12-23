@@ -11,7 +11,7 @@ metadata:
 
 `bioclim_raster()` takes four `terra` rasters of 12 layers each, in the order mean, maximum and minimum temperature, then precipitation. The result has layers `bio01` to `bio19`. Pass `filename` to write large rasters to disk. `bioclim()` does the same for one pixel from vectors of 12.
 
-BIO04 uses the population standard deviation, so it comes out about 4% below tools that use R's `sd()`. Compute training and projection layers with the same package. Temperatures keep the unit you give them, and a missing month makes the variables that use it `NA`.
+BIO04 uses the population standard deviation, so it comes out about 4% below tools that use R's `sd()`. Compute training and projection layers with the same package. Temperatures keep the unit you give them. In `bioclim_raster()` a cell with any missing month is `NA` in every layer. `bioclim()` still returns the quarter variables (such as BIO08 and BIO16) from the months that remain, with no warning, so check its input for gaps.
 
 For ERA5-Land, `era5_to_monthly()` turns hourly temperature in kelvin and precipitation in metres into the four monthly inputs. It returns kelvin unless `to_celsius = TRUE`. It sums the precipitation it is given, so convert ERA5-Land running totals to hourly amounts first.
 

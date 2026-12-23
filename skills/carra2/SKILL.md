@@ -9,7 +9,7 @@ metadata:
   example: read
 ---
 
-CARRA2 covers the whole Arctic, where the first CARRA covered two smaller domains from 1991. The complete 1986 to 2025 record arrived on 27 May 2026. Earlier downloads had three-year blocks with gaps between them.
+CARRA2 covers the whole Arctic, where the first CARRA covered two smaller domains from 1991. The complete 1986 to 2025 record arrived on 27 May 2026. The first batch, published on 10 December 2025, held only 24 of those years, with gaps between them.
 
 Two Climate Data Store entries hold it. `reanalysis-pan-carra` has 3-hourly analyses and hourly forecasts to 18 hours. `reanalysis-pan-carra-means` has daily and monthly values, which is the smaller pull. The grid is polar stereographic, so select by projected coordinates or use the `area` box. Known gaps in the means: wind gust is absent, surface runoff and fog are missing for long periods, and minimum and maximum temperature have holes. Check for missing days before computing extremes. A free Climate Data Store token is needed, and you accept the licence on the dataset page once.
 

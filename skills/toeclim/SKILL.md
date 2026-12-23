@@ -13,7 +13,7 @@ Input is one value per year, evenly spaced; `toe_annual()` and `toe_anomaly()` p
 
 State the threshold with every result, since it moves the answer by decades: in the packaged example `k = 1` gives 1997, `k = 2` gives 2013 and `k = 3` gives 2026. `toe_sensitivity()` prints that table. Keep the default quadratic signal, or use `"loess"`; in the author's simulations a straight line emerged before the change began in 35% of series.
 
-The default `sustain = "window"` accepts the first run of `persist` years above the threshold. Use `"end"` to require that it stays there to the end of the record. `toe` is `NA` when the signal never emerges. The bootstrap interval covers only replicates that emerged, so report `prob_emerged` beside it.
+The default `sustain = "window"` accepts the first run of `persist` years above the threshold. Use `"end"` to require that it stays there to the end of the record. `toe` is `NA` when the signal never emerges. The bootstrap interval (90% by default) covers only replicates that emerged, so report `prob_emerged` beside it.
 
 ```r
 # install.packages("toeclim")

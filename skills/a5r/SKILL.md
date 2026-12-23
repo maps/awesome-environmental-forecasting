@@ -23,7 +23,7 @@ cover <- a5_polygon_to_cells(nc, resolution = 7, containment = "overlapping")
 a5_cell_to_parent(cell, parent_resolution = 5)
 ```
 
-Arguments go longitude first, in degrees. `a5_polygon_to_cells()` returns one compacted covering per feature; call `a5_uncompact()` to bring it to a single resolution before joining or counting.
+Arguments go longitude first, in degrees. `a5_polygon_to_cells()` returns one compacted covering per feature. Call `a5_uncompact(cover, simplify = FALSE)` to get a list with each feature's cells at one resolution. The default joins them into one vector, which loses the feature and repeats cells that features share.
 
 Version 1.0.0 changed every cell id. Run `a5_migrate()` once on ids saved by 0.x, or index the data again, and never join old ids to new ones. The same release renamed functions and arguments, among them `a5_line_string_to_cells()`, `a5_threads()` and `parent_resolution`. Building from source needs a Rust toolchain.
 

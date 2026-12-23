@@ -9,7 +9,7 @@ metadata:
   example: ran
 ---
 
-Use the GHCN functions: `import_ghcn_stations()` to find a site and `import_ghcn_hourly()` to load it. NOAA has replaced the ISD with GHCN-hourly, so the ISD functions suit older years only. Station codes differ between the two: GHCN uses ids such as `UKI0000EGLL`, ISD uses `037720-99999`.
+Use the GHCN functions: `import_ghcn_stations()` to find a site and `import_ghcn_hourly()` to load it. The station list includes closed sites, for which a recent year returns `NULL` with a warning, so try the next nearest. NOAA has replaced the ISD with GHCN-hourly, so the ISD functions suit older years only. Station codes differ between the two: GHCN uses ids such as `UKI0000EGLL`, ISD uses `037720-99999`.
 
 The 1.0 names replace `getMeta()` with `import_isd_stations()`, `importNOAA()` with `import_isd_hourly()` and `exportADMS()` with `write_adms()`; the old ones warn in 1.2.0. Search arguments are `lat` and `lng`. Results are hourly means padded to a full year with `NA`; `hourly = FALSE` gives the raw reports. Columns are `ws` (m/s), `wd`, `air_temp` (°C), `rh` and `precip`. Set `year`, or every year is downloaded.
 
