@@ -24,7 +24,7 @@ LIMIT 3;
 
 Pass `STAC_Search` the full `/search` endpoint. `STAC_Collections` takes the API root and `STAC_Read` takes a static catalogue, a local JSON file or an API URL. Quote property names that contain a colon.
 
-`max_items` is the page size, with a default of 10 and usually a maximum of 1000. Raise it for speed and use `LIMIT` to cap the total. `datetime` comes back as text, so cast it before date arithmetic. `geometry` is typed EPSG:4326, and `assets` is a map holding the file links.
+`max_items` is the page size, with a default of 10 and usually a maximum of 1000. Raise it for speed and use `LIMIT` to cap the total. If the server answers with a 502 error, lower it: Earth Search managed 200 Sentinel-2 items a page and failed at 500. `datetime` comes back as text, so cast it before date arithmetic. `geometry` is typed EPSG:4326, and `assets` is a map holding the file links.
 
 For a private API, store the login with `CREATE SECRET` of type `http`. The extension reads only.
 

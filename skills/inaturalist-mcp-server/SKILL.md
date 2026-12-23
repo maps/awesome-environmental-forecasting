@@ -19,7 +19,7 @@ Searches, species counts and histograms keep only wild, research-grade records u
 claude mcp add inaturalist -- npx -y @cyanheads/inaturalist-mcp-server@latest
 # then call:
 # inaturalist_resolve_name        {"q": "monarch butterfly", "limit": 2}
-# inaturalist_find_places         {"q": "North Devon", "per_page": 3}
+# inaturalist_find_places         {"q": "California", "per_page": 3}   (the US state is id 14, listed third)
 # inaturalist_get_histogram       {"taxon_id": 48662, "place_id": 14, "interval": "month_of_year"}
 # inaturalist_search_observations {"taxon_id": 48662, "place_id": 14, "d1": "2026-10-01", "per_page": 2}
 ```

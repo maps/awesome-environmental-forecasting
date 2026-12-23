@@ -11,7 +11,7 @@ metadata:
 
 `timesat` is a thin binding to the Fortran core with long positional calls. Drive it with the authors' companion `timesat-cli`, which reads a JSON file and writes GeoTIFFs. The core is free for non-commercial research, teaching and personal use; commercial use needs a written agreement. Wheels cover Python 3.10 to 3.12 on Windows, Linux x86-64 and Apple silicon, with no Linux arm64 build.
 
-List files hold one path per line. `tv_list` holds one date per line, such as `2021001` (year and day of year). Supply a quality list and map its values to weights in `p_a`: when both are left empty, every weight becomes 0 and all outputs are -9999 with no error. Dates (`SOSD`, `EOSD`, `MAXD`) come back as day of year.
+List files hold one path per line. `tv_list` holds one date per line, such as `2021001` (year and day of year). Supply a quality list and map its values to weights in `p_a`: when both are left empty, every weight becomes 0 and all outputs are -9999 with no error. Dates (`SOSD`, `EOSD`, `MAXD`) come back as days counted from the start of the layer's year, so a season that runs into the next year ends above 365 and one that began in the year before starts at or below 0.
 
 ```bash
 pip install timesat timesat-cli
