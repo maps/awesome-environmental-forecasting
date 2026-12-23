@@ -11,7 +11,7 @@ metadata:
 
 PEcAn is about fifty R packages driven by one settings file, `pecan.xml`. Install from R-universe with CRAN listed as well; the PEcAn repository alone lacks most of the CRAN dependencies. `PEcAn.all` brings no model packages, so add the one for your model, such as `PEcAn.SIPNET` or `PEcAn.ED2`; the model binary is a separate download. R-universe serves the development build (1.10.0.9000 on this date), so check out tag `v1.10.0` or use the Docker image `pecan/base:1.10.0` for the release. Some packages, such as `PEcAn.data.land`, carry the NCSA licence in place of BSD-3-Clause.
 
-Set `settings$database <- NULL` to run without the BETYdb database. Since 1.10.0 the `met2model.*` functions write no `.nc.var` lists; take variable names from the netCDF file, or call `PEcAn.utils::nc_write_vars()`. `download.ERA5_cds` now goes through the R package ecmwfr.
+Set `settings$database <- NULL` to run without the BETYdb database. Since 1.10.0 the `met2model.*` functions write no `.nc.var` lists; take variable names from the netCDF file, or call `PEcAn.utils::nc_write_varfiles(nc_dir)`. The 1.10.0 changelog names this function `nc_write_vars()`, which the package does not export. `download.ERA5_cds` now goes through the R package ecmwfr.
 
 ```r
 options(repos = c(pecanproject = "https://pecanproject.r-universe.dev",
