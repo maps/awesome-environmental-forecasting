@@ -1,6 +1,7 @@
 ---
 name: gbif-biodiversity-mcp-server
 description: gbif-biodiversity-mcp-server, an MCP server for GBIF species names, occurrence records and datasets. Use when an agent should match a taxon, count or map records, or trace who published them.
+license: CC0-1.0
 metadata:
   package: npm:@cyanheads/gbif-biodiversity-mcp-server
   version: "0.8.4"

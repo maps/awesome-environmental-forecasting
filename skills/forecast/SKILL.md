@@ -1,6 +1,7 @@
 ---
 name: forecast
 description: forecast, the R package for ARIMA, ETS and related models. Use when a ts object has gaps, when you want fitted benchmark models to reuse, or when choosing between forecast and fable.
+license: CC0-1.0
 metadata:
   package: cran:forecast
   version: "9.1.0"

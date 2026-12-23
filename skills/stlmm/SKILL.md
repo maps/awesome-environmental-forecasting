@@ -1,6 +1,7 @@
 ---
 name: stlmm
 description: stLMM, an R package for Bayesian spatial and space-time mixed models. Use when fitting NNGP, CAR, DAGAR or AR(1) effects by MCMC, or doing small-area estimation from plots or areal direct estimates.
+license: CC0-1.0
 metadata:
   package: cran:stLMM
   version: "0.0.5"

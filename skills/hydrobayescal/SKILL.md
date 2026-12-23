@@ -1,6 +1,7 @@
 ---
 name: hydrobayescal
 description: HydroBayesCal, Bayesian calibration of TELEMAC, OpenFOAM and Delft3D models with a Gaussian process surrogate. Use when calibrating roughness or sediment parameters of a slow hydrodynamic model.
+license: CC0-1.0
 metadata:
   package: pypi:hydrobayescal
   version: "1.16.0"

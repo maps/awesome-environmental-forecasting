@@ -1,6 +1,7 @@
 ---
 name: errortracer
 description: ErrorTracer, R package that splits ecological forecast variance into parameter, driver and residual parts through brms. Use when budgeting forecast uncertainty or asking how far ahead a forecast stays informative.
+license: CC0-1.0
 metadata:
   package: cran:ErrorTracer
   version: "1.4.3"

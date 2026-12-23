@@ -1,6 +1,7 @@
 ---
 name: aquaview-mcp
 description: AQUAVIEW, a hosted MCP server that searches 68 ocean and atmosphere data sources and returns rows and file links. Use when looking for NOAA, IOOS, Argo or World Ocean Database data without knowing which server holds it.
+license: CC0-1.0
 metadata:
   package: github:AQUAVIEW-DAH/mcp
   version: "none"

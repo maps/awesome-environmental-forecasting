@@ -1,6 +1,7 @@
 ---
 name: foehn
 description: foehn, a Python package, command line and MCP server for MeteoSwiss open data. Use when loading Swiss station records, climate grids, ICON forecasts or radar, or giving an agent Swiss weather tools.
+license: CC0-1.0
 metadata:
   package: pypi:foehn
   version: "0.5.1"

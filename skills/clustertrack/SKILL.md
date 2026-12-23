@@ -1,6 +1,7 @@
 ---
 name: clustertrack
 description: clusterTrack, an R package that finds use sites in animal telemetry tracks. Use when locating stopovers, nests or staging sites in ARGOS or GPS tracks with irregular timing and repeat visits.
+license: CC0-1.0
 metadata:
   package: cran:clusterTrack
   version: "0.1.5"

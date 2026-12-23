@@ -1,6 +1,7 @@
 ---
 name: tidycreel
 description: tidycreel, an R package for angler creel surveys. Use when designing a creel survey or estimating fishing effort, catch rate or total catch from counts and interviews, including bus-route, camera and aerial designs.
+license: CC0-1.0
 metadata:
   package: cran:tidycreel
   version: "9.0.0"

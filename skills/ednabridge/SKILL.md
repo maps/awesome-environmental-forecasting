@@ -1,6 +1,7 @@
 ---
 name: ednabridge
 description: eDNAbridge, R package that turns eDNA tables into Darwin Core Archives and uploads them to a GBIF IPT. Use when publishing metabarcoding results to GBIF from R, or working with Wilderlab data.
+license: CC0-1.0
 metadata:
   package: github:gbif/eDNAbridge
   version: "0.3.2"

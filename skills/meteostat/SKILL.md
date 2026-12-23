@@ -1,6 +1,7 @@
 ---
 name: meteostat
 description: Meteostat, a Python client for historical weather station data and climate normals. Use when getting hourly, daily or monthly station observations for a place, or porting Meteostat 1.x code.
+license: CC0-1.0
 metadata:
   package: pypi:meteostat
   version: "2.4.0"

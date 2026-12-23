@@ -1,6 +1,7 @@
 ---
 name: geozarr
 description: geozarr for R, adds coordinates and a CRS to Zarr arrays with the GeoZarr conventions. Use when writing or subsetting georeferenced Zarr stores in R.
+license: CC0-1.0
 metadata:
   package: cran:geozarr
   version: "0.4.0"

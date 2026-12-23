@@ -1,6 +1,7 @@
 ---
 name: pypomp
 description: pypomp, the pomp method for partially observed Markov process models in Python and JAX. Use when you fit a mechanistic simulator, such as an epidemic or population model, to a time series by iterated filtering.
+license: CC0-1.0
 metadata:
   package: pypi:pypomp
   version: "1.5.0"

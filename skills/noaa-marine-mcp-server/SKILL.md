@@ -1,6 +1,7 @@
 ---
 name: noaa-marine-mcp-server
 description: noaa-marine-mcp-server, an MCP server for NOAA tide stations and data buoys. Use when an agent needs US tide or current predictions, observed water levels, storm surge, or the latest buoy reading.
+license: CC0-1.0
 metadata:
   package: npm:@cyanheads/noaa-marine-mcp-server
   version: "0.7.3"

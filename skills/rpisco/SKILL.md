@@ -1,6 +1,7 @@
 ---
 name: rpisco
 description: rpisco, an R package that downloads and reads PISCO, the Peruvian weather service's gridded rainfall, temperature, evapotranspiration, erosivity and streamflow. Use when you need climate or river data for Peru.
+license: CC0-1.0
 metadata:
   package: cran:rpisco
   version: "0.1.1"

@@ -1,6 +1,7 @@
 ---
 name: sits
 description: sits, an R package that classifies satellite image time series on data cubes. Use when mapping land cover or land use from Sentinel, Landsat or MODIS series, or porting sits 1.x code.
+license: CC0-1.0
 metadata:
   package: cran:sits
   version: "2.0.0"

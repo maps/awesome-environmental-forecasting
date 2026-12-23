@@ -1,6 +1,7 @@
 ---
 name: era5-time-series-on-zarr
 description: ERA5 Zarr stores in the Copernicus Climate Data Store (beta), read directly with xarray. Use when you need decades of ERA5 at a point or small area, or short global maps, without queued cdsapi requests.
+license: CC0-1.0
 metadata:
   package: url:https://cds.climate.copernicus.eu/datasets/reanalysis-era5-pressure-levels-timeseries
   version: "none"

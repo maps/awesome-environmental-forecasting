@@ -1,6 +1,7 @@
 ---
 name: statespace-toolkit
 description: statespace-toolkit, Bayesian state-space models with precision samplers in Python. Use when you need fast joint draws of a latent path, stochastic volatility, unobserved components or mixed-frequency nowcasts.
+license: CC0-1.0
 metadata:
   package: pypi:statespace-toolkit
   version: "1.0.0"

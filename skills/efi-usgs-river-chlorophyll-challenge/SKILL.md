@@ -1,6 +1,7 @@
 ---
 name: efi-usgs-river-chlorophyll-challenge
 description: EFI-USGS River Chlorophyll Challenge, daily river chlorophyll-a forecasts. Use when getting its targets, or formatting, validating or submitting a 30-day forecast for USGS or Sacramento Delta sites.
+license: CC0-1.0
 metadata:
   package: github:eco4cast/usgsrc4cast-ci
   version: "none"

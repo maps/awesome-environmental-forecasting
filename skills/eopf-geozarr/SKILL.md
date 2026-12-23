@@ -1,6 +1,7 @@
 ---
 name: eopf-geozarr
 description: eopf-geozarr, converts Sentinel-1, 2 and 3 products to GeoZarr with overviews. Use when turning EOPF Zarr or SAFE products into cloud-ready multiscale stores, or validating one.
+license: CC0-1.0
 metadata:
   package: pypi:eopf-geozarr
   version: "0.14.0"

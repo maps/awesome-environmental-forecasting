@@ -1,6 +1,7 @@
 ---
 name: roms-tools
 description: ROMS-Tools, builds grids, forcing, boundary and initial files for ROMS regional ocean models. Use when setting up a UCLA-ROMS or Rutgers ROMS domain, or porting ROMS-Tools 4 scripts to version 5.
+license: CC0-1.0
 metadata:
   package: pypi:roms-tools
   version: "5.6.0"

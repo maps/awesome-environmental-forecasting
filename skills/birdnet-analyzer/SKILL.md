@@ -1,6 +1,7 @@
 ---
 name: birdnet-analyzer
 description: BirdNET-Analyzer, desktop app and command line for finding birds and other animals in recordings. Use when batch-analysing folders, training or evaluating a custom classifier, or upgrading a BirdNET 2.4 project.
+license: CC0-1.0
 metadata:
   package: pypi:birdnet-analyzer
   version: "3.0.0"

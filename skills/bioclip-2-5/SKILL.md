@@ -1,6 +1,7 @@
 ---
 name: bioclip-2-5
 description: BioCLIP 2.5 Huge, vision-language model for identifying plants, animals and fungi in images. Use when classifying organisms against your own species list, or embedding biological images.
+license: CC0-1.0
 metadata:
   package: hf:imageomics/bioclip-2.5-vith14
   version: "2.5"

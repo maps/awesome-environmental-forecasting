@@ -1,6 +1,7 @@
 ---
 name: synforecast
 description: SynForecast, Nixtla's generator of synthetic time-series panels. Use when testing a forecasting pipeline without real data, augmenting short training series, or building a pretraining set.
+license: CC0-1.0
 metadata:
   package: pypi:synforecast
   version: "0.2.0"

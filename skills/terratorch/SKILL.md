@@ -1,6 +1,7 @@
 ---
 name: terratorch
 description: TerraTorch, a toolkit for fine-tuning geospatial foundation models such as Prithvi, TerraMind and OlmoEarth. Use when attaching a segmentation, regression or classification head to a pretrained backbone.
+license: CC0-1.0
 metadata:
   package: pypi:terratorch
   version: "1.2.17"

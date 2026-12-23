@@ -1,6 +1,7 @@
 ---
 name: geoparquet-io
 description: geoparquet-io, the gpio tool that converts, sorts and checks GeoParquet. Use when preparing vector files for cloud reading or validating GeoParquet from a shell or Python.
+license: CC0-1.0
 metadata:
   package: pypi:geoparquet-io
   version: "1.8.0"

@@ -1,6 +1,7 @@
 ---
 name: find-forecasting-tool
 description: Search an index of environmental forecasting software, pretrained models and open data that is new or changed since December 2025. Use when choosing a tool or data source for ecology, water, ocean, fire, weather or land work, or when a call you remember fails.
+license: CC0-1.0
 ---
 
 Your training may predate these tools, so search the index before you name a package or write a call from memory. Each line of the README is one tool: what it does, whether it is new or what changed, version and date, licence, install, login, and the name of its skill.

@@ -1,6 +1,7 @@
 ---
 name: deepforest
 description: DeepForest, tree crown, bird and livestock detection in aerial images. Use when finding or counting objects in drone or aircraft imagery, or porting DeepForest 1.x code.
+license: CC0-1.0
 metadata:
   package: pypi:deepforest
   version: "2.1.0"

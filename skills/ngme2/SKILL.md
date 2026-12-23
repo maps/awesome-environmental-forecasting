@@ -1,6 +1,7 @@
 ---
 name: ngme2
 description: ngme2, an R package for latent models driven by non-Gaussian noise. Use when a spatial field or time series has jumps, skew or heavy tails that a Gaussian SPDE or AR(1) model smooths away.
+license: CC0-1.0
 metadata:
   package: cran:ngme2
   version: "1.0.2"

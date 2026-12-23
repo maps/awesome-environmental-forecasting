@@ -1,6 +1,7 @@
 ---
 name: cuthbert
 description: cuthbert, JAX filters and smoothers for state-space models. Use when you need Kalman, ensemble Kalman, particle or discrete filtering that works with jit, grad and vmap, or a parallel-in-time smoother.
+license: CC0-1.0
 metadata:
   package: pypi:cuthbert
   version: "0.1.3"

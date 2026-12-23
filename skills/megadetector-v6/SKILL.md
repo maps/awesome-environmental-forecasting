@@ -1,6 +1,7 @@
 ---
 name: megadetector-v6
 description: MegaDetector V6, animal, person and vehicle detector for camera-trap images. Use when filtering empty camera-trap frames, choosing a V6 variant by size or licence, or replacing a V5 workflow.
+license: CC0-1.0
 metadata:
   package: github:microsoft/MegaDetector
   version: "6.0"

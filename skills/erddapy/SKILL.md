@@ -1,6 +1,7 @@
 ---
 name: erddapy
 description: erddapy, a Python client that builds ERDDAP requests and opens the result in pandas or xarray. Use when pulling buoy, glider, satellite or model data from any ERDDAP server in Python.
+license: CC0-1.0
 metadata:
   package: pypi:erddapy
   version: "3.3.3"

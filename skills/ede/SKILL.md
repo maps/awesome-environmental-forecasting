@@ -1,6 +1,7 @@
 ---
 name: ede
 description: EDE, an R package that estimates extinction dates from sighting records. Use when inferring when a species died out, or the chance it survives, from dated sightings, uncertain records or surveys.
+license: CC0-1.0
 metadata:
   package: cran:EDE
   version: "0.5.0"

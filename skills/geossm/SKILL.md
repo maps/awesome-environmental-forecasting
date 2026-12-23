@@ -1,6 +1,7 @@
 ---
 name: geossm
 description: geossm, a Python package for geostatistical state-space models on GeoDataFrames. Use when modelling daily air quality or similar station data over space and time with a low-rank SPDE field and Kalman filtering in JAX.
+license: CC0-1.0
 metadata:
   package: pypi:geossm
   version: "3.0.2"

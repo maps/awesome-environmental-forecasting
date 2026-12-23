@@ -1,6 +1,7 @@
 ---
 name: bayesets
 description: BayesETS, Bayesian exponential smoothing in R. Use when a short monthly, quarterly or yearly series needs intervals that include doubt about parameters and about which ETS model is right.
+license: CC0-1.0
 metadata:
   package: cran:BayesETS
   version: "0.1.1"

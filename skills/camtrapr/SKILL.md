@@ -1,6 +1,7 @@
 ---
 name: camtrapr
 description: camtrapR, R package for camera-trap records, detection histories and occupancy models. Use when building occupancy input from camera traps, reading Camtrap DP into R, or simulating camera-trap data.
+license: CC0-1.0
 metadata:
   package: cran:camtrapR
   version: "3.1.1"

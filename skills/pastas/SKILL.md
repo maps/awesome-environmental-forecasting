@@ -1,6 +1,7 @@
 ---
 name: pastas
 description: Pastas, Python time-series models of groundwater heads. Use when explaining or simulating a well hydrograph from rain, evaporation or pumping, or when moving a pastas 1.x script to 2.0.
+license: CC0-1.0
 metadata:
   package: pypi:pastas
   version: "2.0.1"

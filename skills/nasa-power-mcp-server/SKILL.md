@@ -1,6 +1,7 @@
 ---
 name: nasa-power-mcp-server
 description: nasa-power-mcp-server, an MCP server for NASA POWER solar, wind, temperature and rainfall history. Use when an agent needs daily or typical-month weather at a point for solar sizing, crops or buildings.
+license: CC0-1.0
 metadata:
   package: npm:@cyanheads/nasa-power-mcp-server
   version: "0.5.0"

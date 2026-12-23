@@ -1,6 +1,7 @@
 ---
 name: mixtime
 description: mixtime, R time vectors that can mix months, quarters, weeks and calendars. Use when one series changes reporting frequency, or a tsibble needs time zones, fortnights or fractional months.
+license: CC0-1.0
 metadata:
   package: cran:mixtime
   version: "0.5.2"

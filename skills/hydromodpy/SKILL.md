@@ -1,6 +1,7 @@
 ---
 name: hydromodpy
 description: HydroModPy, catchment-scale shallow groundwater models on MODFLOW from one TOML file. Use when building a catchment water-table model, or moving a HydroModPy 1.x script to 2.
+license: CC0-1.0
 metadata:
   package: pypi:hydromodpy
   version: "2.0.2"

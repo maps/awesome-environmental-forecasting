@@ -1,6 +1,7 @@
 ---
 name: terralink
 description: terralink, an R package that places habitat corridors under an area budget. Use when choosing which patches to link, comparing corridor scenarios, or scripting the TerraLink QGIS plugin.
+license: CC0-1.0
 metadata:
   package: cran:terralink
   version: "1.8.2"

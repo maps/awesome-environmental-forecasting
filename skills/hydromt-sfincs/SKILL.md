@@ -1,6 +1,7 @@
 ---
 name: hydromt-sfincs
 description: HydroMT-SFINCS, a Python builder for SFINCS compound-flood models. Use when setting up or editing a SFINCS model from elevation, tide, river or rain data, or porting a 1.x build file to 2.0.
+license: CC0-1.0
 metadata:
   package: pypi:hydromt-sfincs
   version: "2.0.1"

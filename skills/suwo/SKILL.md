@@ -1,6 +1,7 @@
 ---
 name: suwo
 description: suwo, one R interface to wildlife photos, sounds and video in GBIF, iNaturalist, Macaulay Library, WikiAves and Xeno-canto. Use when collecting labelled media of a species to train or test a classifier.
+license: CC0-1.0
 metadata:
   package: cran:suwo
   version: "0.2.2"

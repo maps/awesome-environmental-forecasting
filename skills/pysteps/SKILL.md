@@ -1,6 +1,7 @@
 ---
 name: pysteps
 description: pysteps, ensemble rainfall nowcasting from radar. Use when extrapolating radar rain for the next few hours, blending it with a weather model, or moving version 1 code to version 2.
+license: CC0-1.0
 metadata:
   package: pypi:pysteps
   version: "2.1.0"

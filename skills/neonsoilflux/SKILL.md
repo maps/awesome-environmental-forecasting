@@ -1,6 +1,7 @@
 ---
 name: neonsoilflux
 description: neonSoilFlux, an R package that computes soil carbon dioxide flux at NEON sites from buried sensors by the gradient method. Use when you need half-hourly soil respiration at a NEON terrestrial site.
+license: CC0-1.0
 metadata:
   package: cran:neonSoilFlux
   version: "4.0.1"

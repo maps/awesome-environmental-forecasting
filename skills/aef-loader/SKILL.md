@@ -1,6 +1,7 @@
 ---
 name: aef-loader
 description: aef-loader, a Python reader that opens AlphaEarth embeddings as a lazy data cube. Use when stacking several years or UTM zones of AlphaEarth tiles in xarray without Earth Engine.
+license: CC0-1.0
 metadata:
   package: pypi:aef-loader
   version: "0.3.1"

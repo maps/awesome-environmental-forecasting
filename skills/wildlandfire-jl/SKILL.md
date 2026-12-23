@@ -1,6 +1,7 @@
 ---
 name: wildlandfire-jl
 description: WildlandFire.jl, fire behaviour equations in Julia (Rothermel spread, NFDRS, FSim, level-set) on ModelingToolkit. Use when computing fire spread rate or danger indices, or coupling a fire model to other equations.
+license: CC0-1.0
 metadata:
   package: julia:WildlandFire
   version: "0.1.3"

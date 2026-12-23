@@ -1,6 +1,7 @@
 ---
 name: autogluon-timeseries
 description: AutoGluon-TimeSeries, which fits, scores and combines statistical and pretrained forecasters in one call. Use when you want a strong probabilistic baseline for many related series without choosing a model.
+license: CC0-1.0
 metadata:
   package: pypi:autogluon.timeseries
   version: "1.6.4"

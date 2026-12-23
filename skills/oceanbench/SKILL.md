@@ -1,6 +1,7 @@
 ---
 name: oceanbench
 description: OceanBench, Mercator Ocean's benchmark for global ocean forecasts against reanalysis, analysis and observations. Use when scoring an ocean model or comparing it with published systems.
+license: CC0-1.0
 metadata:
   package: pypi:oceanbench
   version: "0.7.0"

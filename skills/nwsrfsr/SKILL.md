@@ -1,6 +1,7 @@
 ---
 name: nwsrfsr
 description: nwsrfsr, R wrappers for the US river forecast models SAC-SMA, SNOW-17, unit hydrograph and Lag-K. Use when running or calibrating the National Weather Service models from R.
+license: CC0-1.0
 metadata:
   package: cran:nwsrfsr
   version: "1.0.3"

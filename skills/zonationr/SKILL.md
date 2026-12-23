@@ -1,6 +1,7 @@
 ---
 name: zonationr
 description: ZonationR, an R package that writes, runs and reads Zonation 5 analyses. Use when ranking landscapes for conservation with Zonation from a script instead of its graphical interface.
+license: CC0-1.0
 metadata:
   package: cran:ZonationR
   version: "1.0.1"

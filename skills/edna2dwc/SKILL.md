@@ -1,6 +1,7 @@
 ---
 name: edna2dwc
 description: edna2dwc, command line tool that converts eDNA results into a Darwin Core Archive for GBIF and OBIS. Use when publishing metabarcoding data from Excel, QIIME 2, BIOM, phyloseq or CSV files.
+license: CC0-1.0
 metadata:
   package: github:intertidalagency/edna2dwc
   version: "0.1.0"

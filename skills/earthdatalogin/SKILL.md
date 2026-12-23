@@ -1,6 +1,7 @@
 ---
 name: earthdatalogin
 description: earthdatalogin, an R package that signs in to NASA Earthdata so terra, sf and stars can read NASA files by URL. Use when an R script needs NASA data or stops for missing Earthdata credentials.
+license: CC0-1.0
 metadata:
   package: cran:earthdatalogin
   version: "0.0.7"

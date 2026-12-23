@@ -1,6 +1,7 @@
 ---
 name: seqcomp
 description: seqcomp, R tests of whether one probabilistic forecaster beats another that stay valid under continuous monitoring. Use when comparing live forecasts repeatedly, or choosing among three or more models over time.
+license: CC0-1.0
 metadata:
   package: cran:seqcomp
   version: "0.3.0"

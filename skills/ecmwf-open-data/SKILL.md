@@ -1,6 +1,7 @@
 ---
 name: ecmwf-open-data
 description: ECMWF open data, the free real-time IFS and AIFS forecasts as GRIB2. Use when choosing a free global forecast source, or when building ECMWF file URLs, schedules or archives.
+license: CC0-1.0
 metadata:
   package: url:https://data.ecmwf.int/forecasts/
   version: "none"

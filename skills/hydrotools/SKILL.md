@@ -1,6 +1,7 @@
 ---
 name: hydrotools
 description: hydrotools, NOAA tools for USGS water data and National Water Model evaluation. Use when fetching USGS streamflow into pandas, scoring a forecast, or replacing hydrotools.nwis_client.
+license: CC0-1.0
 metadata:
   package: pypi:hydrotools
   version: "4.0.0"

@@ -1,6 +1,7 @@
 ---
 name: hydrogeofetch
 description: hydrogeofetch, the USGS R package for NHDPlus and 3DHP river network data, successor to nhdplusTools. Use when fetching US flowlines, catchments or basins, or updating nhdplusTools code.
+license: CC0-1.0
 metadata:
   package: cran:hydrogeofetch
   version: "2.0.5"

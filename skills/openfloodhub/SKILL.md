@@ -1,6 +1,7 @@
 ---
 name: openfloodhub
 description: OpenFloodHub, a small neural network per USGS river gauge with a self-hosted 12-hour flood forecast map. Use when setting up local flood forecasts for a few US gauges with a long record.
+license: CC0-1.0
 metadata:
   package: github:abhiramm7/openfloodhub
   version: "0.2.1"

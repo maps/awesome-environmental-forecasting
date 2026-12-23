@@ -1,6 +1,7 @@
 ---
 name: geo-eval-harness
 description: geo-eval-harness (formerly torchgeo-bench), which tests satellite-image foundation models on shared classification and segmentation datasets. Use when comparing pretrained Earth observation backbones.
+license: CC0-1.0
 metadata:
   package: pypi:geo-eval-harness
   version: "0.5.0"

@@ -1,6 +1,7 @@
 ---
 name: t0
 description: T0, The Forecasting Company's open forecasting models. Use when making zero-shot forecasts with known-future covariates in PyTorch or MLX, or fixing T0 code that broke at 0.4 to 0.6.
+license: CC0-1.0
 metadata:
   package: pypi:tfc-t0
   version: "0.6.1"

@@ -1,6 +1,7 @@
 ---
 name: mrangr
 description: mrangr, an R package that simulates communities of interacting species on real maps. Use when generating virtual metacommunities, invasions or changing habitat, or survey data with known detection error.
+license: CC0-1.0
 metadata:
   package: cran:mrangr
   version: "1.0.2"

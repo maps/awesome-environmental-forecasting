@@ -1,6 +1,7 @@
 ---
 name: tidysdm
 description: tidysdm, an R package for species distribution models in tidymodels. Use when building SDM ensembles with spatial cross-validation, or when thresholds, Boyce or niche overlap differ from tidysdm 1.0.
+license: CC0-1.0
 metadata:
   package: cran:tidysdm
   version: "1.1.0"

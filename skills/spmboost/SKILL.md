@@ -1,6 +1,7 @@
 ---
 name: spmboost
 description: spmboost, an R package for boosting with a Gaussian-process spatial effect. Use when selecting nonlinear covariate effects by mboost on point data with spatially correlated residuals.
+license: CC0-1.0
 metadata:
   package: cran:spmboost
   version: "0.2.0"

@@ -1,6 +1,7 @@
 ---
 name: timer-s1
 description: Timer-S1, Tsinghua's 8.3B-parameter univariate forecaster on Hugging Face. Use when you have a GPU with 40 GB or more and want zero-shot quantile forecasts from long histories.
+license: CC0-1.0
 metadata:
   package: hf:thuml/Timer-S1
   version: "none"

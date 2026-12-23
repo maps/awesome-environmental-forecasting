@@ -1,6 +1,7 @@
 ---
 name: alphaearth-satellite-embeddings
 description: AlphaEarth Foundations annual satellite embeddings, 64 bands at 10 m. Use when reading them without Earth Engine, needing the 2025 year, or decoding the stored 8-bit values.
+license: CC0-1.0
 metadata:
   package: url:https://source.coop/tge-labs/aef
   version: "1"

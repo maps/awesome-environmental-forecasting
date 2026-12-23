@@ -1,6 +1,7 @@
 ---
 name: open-meteo-mcp
 description: open-meteo-mcp, MCP server for the Open-Meteo weather APIs. Use when an agent needs forecasts, ensemble members, ERA5 history, waves, air quality or river discharge for a point without a key.
+license: CC0-1.0
 metadata:
   package: npm:open-meteo-mcp-server
   version: "2.5.8"

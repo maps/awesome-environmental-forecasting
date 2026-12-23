@@ -1,6 +1,7 @@
 ---
 name: openaq
 description: openaq, the official R client for OpenAQ air-quality measurements worldwide. Use when fetching PM2.5, ozone or other pollutant readings from monitoring stations in R through version 3 of the API.
+license: CC0-1.0
 metadata:
   package: cran:openaq
   version: "1.1.0"

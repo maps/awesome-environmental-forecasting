@@ -1,6 +1,7 @@
 ---
 name: nwaa
 description: nwaa, an R client for the USGS National Water Availability Assessment. Use when pulling modelled water use, streamflow components, soil moisture or water availability for US HUC12 watersheds.
+license: CC0-1.0
 metadata:
   package: cran:nwaa
   version: "0.1.4"

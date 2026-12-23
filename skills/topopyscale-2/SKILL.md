@@ -1,6 +1,7 @@
 ---
 name: topopyscale-2
 description: TopoPyScale 2, a command-line tool that downscales ERA5 to mountain terrain for an area or named points. Use when a snow, glacier or permafrost model needs hourly forcing at elevations that ERA5 smooths out.
+license: CC0-1.0
 metadata:
   package: github:joelfiddes/topopyscale2
   version: "0.1.4"

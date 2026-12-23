@@ -1,6 +1,7 @@
 ---
 name: dataretrieval-r
 description: dataRetrieval for R, which downloads USGS streamflow, groundwater and water-quality data. Use when fetching gauge records in R or replacing readNWISdv, readNWISuv and other readNWIS calls.
+license: CC0-1.0
 metadata:
   package: cran:dataRetrieval
   version: "2.7.29"

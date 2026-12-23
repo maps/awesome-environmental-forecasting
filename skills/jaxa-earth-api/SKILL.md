@@ -1,6 +1,7 @@
 ---
 name: jaxa-earth-api
 description: JAXA Earth API, Japanese satellite data from Python. Use when fetching GSMaP rainfall, AMSR2 or GCOM-C sea temperature, soil moisture, NDVI or AW3D30 elevation for an area, or giving an agent those tools.
+license: CC0-1.0
 metadata:
   package: pypi:jaxa-earth
   version: "0.1.6"

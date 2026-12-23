@@ -1,6 +1,7 @@
 ---
 name: asf-search
 description: asf_search, a Python client for the Alaska Satellite Facility radar archive. Use when finding or downloading Sentinel-1, NISAR, ALOS, OPERA or UAVSAR products, or when UAVSAR searches stop matching.
+license: CC0-1.0
 metadata:
   package: pypi:asf-search
   version: "14.1.3"

@@ -1,6 +1,7 @@
 ---
 name: multisa
 description: multiSA, an R package for age-structured assessment of several fish stocks caught together, fitted with RTMB. Use when catches mix stocks and you have stock composition, tag or close-kin data to separate them.
+license: CC0-1.0
 metadata:
   package: cran:multiSA
   version: "0.5.0"

@@ -1,6 +1,7 @@
 ---
 name: statsforecast
 description: StatsForecast, Nixtla's fast ARIMA, ETS, Theta and related models. Use when forecasting many series with statistical models, or when old code imports Numba settings or the environment has pandas 3.
+license: CC0-1.0
 metadata:
   package: pypi:statsforecast
   version: "2.1.1"

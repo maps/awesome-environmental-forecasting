@@ -1,6 +1,7 @@
 ---
 name: usgs-mcp
 description: usgs-mcp, an MCP server for USGS river gauges. Use when an agent needs current streamflow, flood stage, annual peaks or flow statistics for a US river. Check the shutdown note first.
+license: CC0-1.0
 metadata:
   package: pypi:usgs-mcp
   version: "0.1.2"

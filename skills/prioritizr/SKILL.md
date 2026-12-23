@@ -1,6 +1,7 @@
 ---
 name: prioritizr
 description: prioritizr, an R package for reserve design by integer programming. Use when selecting planning units to meet conservation targets at least cost, or updating prioritizr 8 code to version 9.
+license: CC0-1.0
 metadata:
   package: cran:prioritizr
   version: "9.0.2"

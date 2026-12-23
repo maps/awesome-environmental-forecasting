@@ -1,6 +1,7 @@
 ---
 name: rcamelspe
 description: rcamelspe, an R package for CAMELS-PE, daily weather, streamflow and catchment attributes for 136 basins in Peru. Use when doing large-sample hydrology or regionalisation with Peruvian catchments.
+license: CC0-1.0
 metadata:
   package: cran:rcamelspe
   version: "0.1.0"

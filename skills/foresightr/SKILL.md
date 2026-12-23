@@ -1,6 +1,7 @@
 ---
 name: foresightr
 description: foresightr, R forecasting that picks its model by rolling backtest. Use when you want intervals from errors observed in the past, or an interval for the total of the next k periods.
+license: CC0-1.0
 metadata:
   package: cran:foresightr
   version: "0.1.1"

@@ -1,6 +1,7 @@
 ---
 name: bioacoustics-model-zoo
 description: bioacoustics-model-zoo, pretrained sound models with one predict and embed interface. Use when applying BirdNET, Perch, HawkEars, BirdSet or BatDetect2 through OpenSoundscape, or when scores moved after an upgrade.
+license: CC0-1.0
 metadata:
   package: pypi:bioacoustics-model-zoo
   version: "0.14.2"

@@ -1,6 +1,7 @@
 ---
 name: weatheroz
 description: weatherOz, an R client for Australian weather from SILO, Western Australia's DPIRD network, the Bureau of Meteorology and MET Norway forecasts. Use when getting Australian station, gridded or forecast weather in R.
+license: CC0-1.0
 metadata:
   package: cran:weatherOz
   version: "3.0.1"

@@ -1,6 +1,7 @@
 ---
 name: scoringutils
 description: scoringutils, R package to score and compare probabilistic forecasts. Use when scoring quantile, sample or binary forecasts in R, when models have missing forecasts, or when older scoringutils code errors.
+license: CC0-1.0
 metadata:
   package: cran:scoringutils
   version: "2.3.0"

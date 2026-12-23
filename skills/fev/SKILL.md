@@ -1,6 +1,7 @@
 ---
 name: fev
 description: fev, forecast evaluation from the AutoGluon team. Use when scoring a time-series model on fixed rolling windows, comparing with the fev-bench or fev-text leaderboards, or reading scores made before 0.11.
+license: CC0-1.0
 metadata:
   package: pypi:fev
   version: "0.11.1"

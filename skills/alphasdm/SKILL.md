@@ -1,6 +1,7 @@
 ---
 name: alphasdm
 description: AlphaSDM, an R package that fits species distribution models on AlphaEarth satellite embeddings in Earth Engine. Use when mapping habitat at 10 to 30 m from occurrence points without gathering environmental layers.
+license: CC0-1.0
 metadata:
   package: cran:AlphaSDM
   version: "0.2.0"

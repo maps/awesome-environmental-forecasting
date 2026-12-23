@@ -1,6 +1,7 @@
 ---
 name: fishdiver
 description: FishDiveR, an R package that groups days of depth-tag data into diving behaviours. Use when classifying vertical movement from archival depth records with wavelets, PCA and k-means.
+license: CC0-1.0
 metadata:
   package: cran:FishDiveR
   version: "1.3.0"

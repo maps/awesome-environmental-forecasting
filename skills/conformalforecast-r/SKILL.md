@@ -1,6 +1,7 @@
 ---
 name: conformalforecast-r
 description: conformalForecast, R conformal intervals for multi-step time-series forecasts. Use when calibrating forecast intervals from the forecast package, updating them as data arrive, or fixing code that reads model$alpha.
+license: CC0-1.0
 metadata:
   package: cran:conformalForecast
   version: "0.2.1"

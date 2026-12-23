@@ -1,6 +1,7 @@
 ---
 name: adelm
 description: ADELM, a differentiable land surface model of water, energy and carbon in PyTorch. Use when learning ecohydrological parameters from flux or runoff data by gradient descent, at sites or on a grid.
+license: CC0-1.0
 metadata:
   package: github:hydroshub/adelm
   version: "1.0-rc.1"

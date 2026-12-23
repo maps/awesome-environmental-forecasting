@@ -1,6 +1,7 @@
 ---
 name: topocast
 description: topocast, an R package that downscales coarse climate rasters onto a fine elevation model by moving-window regression. Use when sharpening gridded precipitation or temperature with terrain, or predicting it at station points.
+license: CC0-1.0
 metadata:
   package: cran:topocast
   version: "0.0.5"

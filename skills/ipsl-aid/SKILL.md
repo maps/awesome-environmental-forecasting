@@ -1,6 +1,7 @@
 ---
 name: ipsl-aid
 description: IPSL-AID, PyTorch diffusion models that downscale ERA5-type climate fields, with a companion bias-correction command. Use when you have GPUs and want to train a generative downscaling model on your own fields.
+license: CC0-1.0
 metadata:
   package: github:kardaneh/IPSL-AID
   version: "0.1.0"

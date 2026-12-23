@@ -1,6 +1,7 @@
 ---
 name: ts-icl
 description: TS-ICL, EDF's in-context model for time series. Use when filling gaps in a sensor record, forecasting from a history with missing values, or classifying series without training, for non-commercial work.
+license: CC0-1.0
 metadata:
   package: pypi:tsicl
   version: "0.3.1"

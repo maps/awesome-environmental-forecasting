@@ -1,6 +1,7 @@
 ---
 name: earthkit-data
 description: earthkit-data, ECMWF's Python reader for GRIB, NetCDF and other weather data from files, URLs, the CDS and MARS. Use when converting GRIB to xarray, or when code written before version 1.0 fails or selects nothing.
+license: CC0-1.0
 metadata:
   package: pypi:earthkit-data
   version: "1.4.0"

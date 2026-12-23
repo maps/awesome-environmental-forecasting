@@ -1,6 +1,7 @@
 ---
 name: snma
 description: SNMA, an R package for animal movement along stream networks. Use when measuring in-stream distance, linear home range or movement over time for tagged fish, turtles or other animals in branching streams.
+license: CC0-1.0
 metadata:
   package: cran:SNMA
   version: "0.1.8"

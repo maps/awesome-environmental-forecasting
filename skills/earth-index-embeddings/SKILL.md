@@ -1,6 +1,7 @@
 ---
 name: earth-index-embeddings
 description: Earth Index embeddings V7, one 384-number vector per 320 m Sentinel-2 patch, as open GeoParquet. Use when searching land for places that look alike, or mapping a feature from a few labelled points without Earth Engine.
+license: CC0-1.0
 metadata:
   package: url:https://source.coop/earthgenome/earthindex-embeddings-v7
   version: "7"

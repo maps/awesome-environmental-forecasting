@@ -1,6 +1,7 @@
 ---
 name: climatekit
 description: climatekit, an R package computing ETCCDI, heatwave, drought, growing-season and comfort indices from daily station vectors. Use when you need climate indices in R as tidy data frames, for example in place of climdex.pcic.
+license: CC0-1.0
 metadata:
   package: cran:climatekit
   version: "0.2.4"

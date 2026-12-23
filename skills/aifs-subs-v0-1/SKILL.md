@@ -1,6 +1,7 @@
 ---
 name: aifs-subs-v0-1
 description: AIFS-SUBS v0.1, ECMWF's open beta AI ensemble for sub-seasonal forecasts. Use when making global daily forecasts for weeks 2 to 6, or anomalies against the model's own hindcasts.
+license: CC0-1.0
 metadata:
   package: hf:ecmwf/aifs-subs-0.1
   version: "0.1"

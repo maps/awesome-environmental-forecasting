@@ -1,6 +1,7 @@
 ---
 name: xhydro
 description: "xHydro, hydrological analysis on xarray: watersheds, flood frequency, hydrological model runs. Use when fitting return periods to streamflow, or running Hydrotel or Raven from Python."
+license: CC0-1.0
 metadata:
   package: pypi:xhydro
   version: "0.9.1"

@@ -1,6 +1,7 @@
 ---
 name: zarr
 description: zarr for R, a native reader and writer of Zarr stores. Use when opening or creating Zarr arrays in R from disk, HTTP or S3 without Python.
+license: CC0-1.0
 metadata:
   package: cran:zarr
   version: "1.0.2"

@@ -1,6 +1,7 @@
 ---
 name: avex
 description: avex, Earth Species Project library for animal sound encoders (AVES2, BEATs, EfficientNet). Use when you need embeddings or species logits for animal sounds, or a probe trained on a frozen encoder.
+license: CC0-1.0
 metadata:
   package: pypi:avex
   version: "1.4.0"

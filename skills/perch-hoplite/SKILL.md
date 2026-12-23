@@ -1,6 +1,7 @@
 ---
 name: perch-hoplite
 description: perch-hoplite, a database of sound embeddings with vector search and active learning. Use when searching recordings for similar sounds, training a classifier from few examples, or opening a pre-1.0 database.
+license: CC0-1.0
 metadata:
   package: pypi:perch-hoplite
   version: "1.0.2"

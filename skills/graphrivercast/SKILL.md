@@ -1,6 +1,7 @@
 ---
 name: graphrivercast
 description: GraphRiverCast, a small pretrained graph model of discharge, depth and storage on a river network. Use when you have runoff for connected reaches, including ungauged ones, and want a fast routing model.
+license: CC0-1.0
 metadata:
   package: github:HanchengRen/GraphRiverCast
   version: "2.0.0"

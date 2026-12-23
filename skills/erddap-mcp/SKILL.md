@@ -1,6 +1,7 @@
 ---
 name: erddap-mcp
 description: erddap-mcp, an MCP server that searches and reads any ERDDAP data server. Use when an agent needs buoy, glider, ship or satellite ocean data from NOAA, IOOS or another ERDDAP.
+license: CC0-1.0
 metadata:
   package: pypi:erddap-mcp
   version: "0.1.3"

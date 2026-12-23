@@ -1,6 +1,7 @@
 ---
 name: mvgam
 description: mvgam 2, Bayesian dynamic GAMs for ecological time series in R. Use when you model counts or other series with smooths plus a latent trend, or port mvgam 1.x code with trend_model, use_lv or nb().
+license: CC0-1.0
 metadata:
   package: cran:mvgam
   version: "2.0.0"

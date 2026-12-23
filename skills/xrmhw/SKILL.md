@@ -1,6 +1,7 @@
 ---
 name: xrmhw
 description: xrMHW, marine heatwave and cold-spell detection on xarray grids, at the surface and at depth. Use when detecting events in satellite or model temperature, or applying a fixed climatology to new data.
+license: CC0-1.0
 metadata:
   package: github:Gabo2000s/xarray_MHW-xrMHW-
   version: "3.1.0"

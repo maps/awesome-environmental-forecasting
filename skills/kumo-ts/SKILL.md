@@ -1,6 +1,7 @@
 ---
 name: kumo-ts
 description: Kumo-TS (formerly NV-Tesseract), NVIDIA's pretrained models for time series. Use when forecasting several channels with retrieval from history, or finding anomalies in multivariate sensor data.
+license: CC0-1.0
 metadata:
   package: github:NVIDIA/Kumo-TS
   version: "1.0.1"

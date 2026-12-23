@@ -1,6 +1,7 @@
 ---
 name: wavespectra
 description: wavespectra, ocean wave spectra in xarray. Use when computing wave height, period or direction from spectra, splitting wind sea from swell, or tracking swell systems through time.
+license: CC0-1.0
 metadata:
   package: pypi:wavespectra
   version: "4.10.1"

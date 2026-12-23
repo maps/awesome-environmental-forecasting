@@ -1,6 +1,7 @@
 ---
 name: spatialcvr
 description: spatialcvR, an R package for spatial block and cluster cross-validation folds. Use when splitting point data for any R model or checking how close test points sit to training points.
+license: CC0-1.0
 metadata:
   package: cran:spatialcvR
   version: "0.1.0"

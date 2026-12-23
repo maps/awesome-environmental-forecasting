@@ -1,6 +1,7 @@
 ---
 name: conformalforecast-python
 description: conformalforecast, Nixtla's Python package for conformal intervals on forecasts. Use when a point forecaster needs calibrated or self-updating prediction intervals. The R package conformalForecast is separate.
+license: CC0-1.0
 metadata:
   package: pypi:conformalforecast
   version: "0.1.0"

@@ -1,6 +1,7 @@
 ---
 name: bambi
 description: Bambi, formula models on PyMC. Use when you fit a regression or mixed model with an R-style formula in Python, or port Bambi code written for PyMC 5, InferenceData or the pps argument.
+license: CC0-1.0
 metadata:
   package: pypi:bambi
   version: "0.22.0"

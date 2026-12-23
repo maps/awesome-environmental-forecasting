@@ -1,6 +1,7 @@
 ---
 name: duckh3
 description: duckh3, H3 grid functions for DuckDB tables in R. Use when indexing or counting large point tables by H3 hexagon with dplyr, without loading them into memory.
+license: CC0-1.0
 metadata:
   package: cran:duckh3
   version: "0.3.0"

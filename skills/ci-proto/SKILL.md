@@ -1,6 +1,7 @@
 ---
 name: ci-proto
 description: ci-proto, Continuous Intelligence's 167M-parameter zero-shot forecaster. Use when forecasting related series jointly from very long histories, or checking whether ci-proto may go into a product.
+license: CC0-1.0
 metadata:
   package: pypi:continuousintelligence
   version: "0.4.1"

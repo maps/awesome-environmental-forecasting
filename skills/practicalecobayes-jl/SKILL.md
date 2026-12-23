@@ -1,6 +1,7 @@
 ---
 name: practicalecobayes-jl
 description: PracticalEcoBayes.jl, Gibbs kernels for ecological models in Julia. Use when you fit occupancy, N-mixture, autologistic or Potts models with discrete latent states that NUTS cannot sample.
+license: CC0-1.0
 metadata:
   package: julia:PracticalEcoBayes
   version: "0.1.0"

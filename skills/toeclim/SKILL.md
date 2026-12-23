@@ -1,6 +1,7 @@
 ---
 name: toeclim
 description: toeclim, an R package that finds the year a climate change signal emerges from natural variability, with bootstrap uncertainty. Use when an annual series or ensemble needs a time of emergence.
+license: CC0-1.0
 metadata:
   package: cran:toeclim
   version: "0.1.0"

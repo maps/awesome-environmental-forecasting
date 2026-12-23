@@ -1,6 +1,7 @@
 ---
 name: rlandfire
 description: rlandfire, R client for the LANDFIRE Product Service. Use when ordering LANDFIRE fuel, canopy or vegetation rasters for an area, or when an older script fails on layer names or landfireAPI().
+license: CC0-1.0
 metadata:
   package: cran:rlandfire
   version: "2.0.2"

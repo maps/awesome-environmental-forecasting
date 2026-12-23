@@ -1,6 +1,7 @@
 ---
 name: agribound
 description: agribound, farm field boundaries from satellite imagery through one call. Use when a region lacks a field map, when comparing boundary models, or when scoring boundaries against reference polygons.
+license: CC0-1.0
 metadata:
   package: pypi:agribound
   version: "1.0.1"

@@ -1,6 +1,7 @@
 ---
 name: turing-jl
 description: Turing.jl, probabilistic programming in Julia. Use when you write or sample a Turing model, or port code that expects MCMCChains output, SGLD, per-variable MH proposals or NamedDist.
+license: CC0-1.0
 metadata:
   package: julia:Turing
   version: "0.49.1"

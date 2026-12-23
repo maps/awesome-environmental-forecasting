@@ -1,6 +1,7 @@
 ---
 name: svcgev
 description: svcGEV, an R package for spatial extremes that respond to climate indices. Use when mapping return levels or risk ratios of annual maxima by ENSO or IOD phase across many stations.
+license: CC0-1.0
 metadata:
   package: cran:svcGEV
   version: "0.1.0"

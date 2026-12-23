@@ -1,6 +1,7 @@
 ---
 name: pystac
 description: PySTAC, the Python library for creating and reading STAC catalogues. Use when building items, adding extension fields, or validating STAC metadata.
+license: CC0-1.0
 metadata:
   package: pypi:pystac
   version: "1.16.1"

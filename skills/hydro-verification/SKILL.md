@@ -1,6 +1,7 @@
 ---
 name: hydro-verification
 description: hydro-verification (hyve), ECMWF command-line tools to verify river discharge forecasts. Use when computing CRPS and skill of reforecasts or medium-range ensembles, or extracting station series from grids.
+license: CC0-1.0
 metadata:
   package: pypi:hydro-verification
   version: "0.1.0"

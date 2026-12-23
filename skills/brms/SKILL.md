@@ -1,6 +1,7 @@
 ---
 name: brms
 description: brms, Bayesian multilevel regression with Stan from R formulas. Use when you fit a brm model, especially on a machine with no C++ toolchain, or need PIT values, densities or quantiles from predictions.
+license: CC0-1.0
 metadata:
   package: cran:brms
   version: "2.24.1"

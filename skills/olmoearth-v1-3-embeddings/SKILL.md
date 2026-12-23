@@ -1,6 +1,7 @@
 ---
 name: olmoearth-v1-3-embeddings
 description: OlmoEarth v1.3 annual embeddings, 128 bands at 10 m for 2017 to 2025. Use when you need ready-made OlmoEarth features for mapping or change work without running the model.
+license: CC0-1.0
 metadata:
   package: url:https://source.coop/olmoearth/olmoearth-v1-3-embeddings
   version: "1.3"

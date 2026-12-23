@@ -1,6 +1,7 @@
 ---
 name: zamba
 description: Zamba, command line tool that names species in camera-trap images and videos. Use when classifying African, European or worldwide camera-trap footage, running SpeciesNet, or fine-tuning on your own labels.
+license: CC0-1.0
 metadata:
   package: pypi:zamba
   version: "2.7.2"

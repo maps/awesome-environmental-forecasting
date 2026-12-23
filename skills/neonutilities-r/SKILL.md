@@ -1,6 +1,7 @@
 ---
 name: neonutilities-r
 description: neonUtilities, the R package for National Ecological Observatory Network (NEON) data. Use when downloading NEON field, sensor, eddy covariance or airborne data in R.
+license: CC0-1.0
 metadata:
   package: cran:neonUtilities
   version: "4.1.1"

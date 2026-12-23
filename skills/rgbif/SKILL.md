@@ -1,6 +1,7 @@
 ---
 name: rgbif
 description: rgbif, the R client for GBIF species occurrences and names. Use when matching taxon names, searching or downloading GBIF records from R, or when old code passes numeric GBIF taxon keys.
+license: CC0-1.0
 metadata:
   package: cran:rgbif
   version: "3.9.0"

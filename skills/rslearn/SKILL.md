@@ -1,6 +1,7 @@
 ---
 name: rslearn
 description: rslearn, Ai2's tool for building remote-sensing training sets and fine-tuning models on them. Use when labels need matching imagery from several sources, or when fine-tuning OlmoEarth.
+license: CC0-1.0
 metadata:
   package: pypi:rslearn
   version: "0.1.20"

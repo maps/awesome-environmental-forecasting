@@ -1,6 +1,7 @@
 ---
 name: neoniso
 description: NEONiso, an R package that calibrates NEON atmospheric carbon and water isotope data from the eddy covariance bundle. Use when working with isoCo2 or isoH2o files from NEON product DP4.00200.001.
+license: CC0-1.0
 metadata:
   package: cran:NEONiso
   version: "0.9.0"

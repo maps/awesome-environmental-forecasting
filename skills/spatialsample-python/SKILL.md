@@ -1,6 +1,7 @@
 ---
 name: spatialsample-python
 description: spatialsample for Python, spatially balanced survey design (GRTS, BAS, LPM) and estimation. Use when choosing field sites, sizing a map accuracy sample, or computing Olofsson area estimates.
+license: CC0-1.0
 metadata:
   package: pypi:spatialsample
   version: "0.2.0"

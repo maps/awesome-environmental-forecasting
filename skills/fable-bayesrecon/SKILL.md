@@ -1,6 +1,7 @@
 ---
 name: fable-bayesrecon
 description: fable.bayesRecon, Bayesian forecast reconciliation for fable in R. Use when reconciling a tsibble hierarchy inside a fable workflow, above all count series or short training data.
+license: CC0-1.0
 metadata:
   package: cran:fable.bayesRecon
   version: "0.2.2"

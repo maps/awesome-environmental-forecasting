@@ -1,6 +1,7 @@
 ---
 name: metaweave
 description: metaweave, an R package that builds local species interaction networks from range maps. Use when predicting who interacts with whom in each grid cell from distributions plus a regional interaction model.
+license: CC0-1.0
 metadata:
   package: cran:metaweave
   version: "1.0.0"

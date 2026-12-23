@@ -1,6 +1,7 @@
 ---
 name: rtmb
 description: RTMB, automatic differentiation and the Laplace approximation for models in plain R. Use when you fit state-space or random-effects models by maximum likelihood without writing TMB C++, or port code that calls dsn.
+license: CC0-1.0
 metadata:
   package: cran:RTMB
   version: "3.0"

@@ -1,6 +1,7 @@
 ---
 name: lisflood
 description: LISFLOOD, the JRC distributed rainfall-runoff model behind EFAS and GloFAS. Use when running or configuring LISFLOOD catchments, or moving 4.x or 5.0 settings to 5.1.
+license: CC0-1.0
 metadata:
   package: pypi:lisflood-model
   version: "5.1.0"

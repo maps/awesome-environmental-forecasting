@@ -1,6 +1,7 @@
 ---
 name: spatialdownscaling
 description: SpatialDownscaling, an R package that trains UNet, SRDRN and BCSD models to refine gridded data. Use when learning a fine grid from paired coarse and fine arrays in R.
+license: CC0-1.0
 metadata:
   package: cran:SpatialDownscaling
   version: "0.1.2"

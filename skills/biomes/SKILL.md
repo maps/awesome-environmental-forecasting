@@ -1,6 +1,7 @@
 ---
 name: biomes
 description: biomes, an R package that assigns occurrence points to biomes under 31 published global schemes. Use when classifying species records by biome, or when choosing which biome map suits a dataset.
+license: CC0-1.0
 metadata:
   package: cran:biomes
   version: "0.9.5"

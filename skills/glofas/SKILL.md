@@ -1,6 +1,7 @@
 ---
 name: glofas
 description: GloFAS, global daily river discharge reanalysis and forecasts at 0.05 degrees from the CEMS Early Warning Data Store. Use when you need river flow or runoff where gauges are missing, or must repair an old GloFAS request.
+license: CC0-1.0
 metadata:
   package: url:https://ewds.climate.copernicus.eu/datasets/cems-glofas-historical
   version: "5.0"

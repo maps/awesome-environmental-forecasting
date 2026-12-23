@@ -1,6 +1,7 @@
 ---
 name: spcf
 description: spCF, an R package for fast multiscale spatial and space-time regression. Use when kriging is too slow for tens of thousands of points, or when downscaling aggregate data or separating coarse and fine spatial pattern.
+license: CC0-1.0
 metadata:
   package: cran:spCF
   version: "0.2.2.1"

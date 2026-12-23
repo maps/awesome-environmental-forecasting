@@ -1,6 +1,7 @@
 ---
 name: climniche
 description: climniche, an R package that measures how far future climate moves from a species' current climatic niche. Use when ranking sites or periods by climate exposure for one species, without fitting an SDM.
+license: CC0-1.0
 metadata:
   package: cran:climniche
   version: "0.3.8"

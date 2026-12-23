@@ -1,6 +1,7 @@
 ---
 name: aifs-ens-v2
 description: AIFS ENS v2, ECMWF's operational AI ensemble weather model. Use when running your own 15-day ensemble members, or updating code written for AIFS ENS 1.0.
+license: CC0-1.0
 metadata:
   package: hf:ecmwf/aifs-ens-2.0
   version: "2.0"

@@ -1,6 +1,7 @@
 ---
 name: sabinambm
 description: sabinaMBM, an R package for Bayesian species distribution models that join global and regional data with INLA. Use when a regional SDM would miss part of the niche and broad-scale records can inform it.
+license: CC0-1.0
 metadata:
   package: github:JMoralBa/sabinaMBM
   version: "1.0.0"

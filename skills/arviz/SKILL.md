@@ -1,6 +1,7 @@
 ---
 name: arviz
 description: ArviZ 1.x, diagnostics, summaries and plots for Bayesian models. Use when you summarise posterior draws, compare models with LOO, or port code that uses InferenceData, hdi_prob, plot_posterior or waic.
+license: CC0-1.0
 metadata:
   package: pypi:arviz
   version: "1.4.0"

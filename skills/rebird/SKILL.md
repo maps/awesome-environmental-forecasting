@@ -1,6 +1,7 @@
 ---
 name: rebird
 description: rebird, the R client for the eBird API. Use when you need recent or single-day bird sightings, hotspots, species lists or checklists for a region or point in R.
+license: CC0-1.0
 metadata:
   package: cran:rebird
   version: "1.4.0"

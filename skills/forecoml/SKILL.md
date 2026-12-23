@@ -1,6 +1,7 @@
 ---
 name: forecoml
 description: FoRecoML, R forecast reconciliation with random forest, xgboost, lightgbm or mlr3. Use when linear reconciliation such as MinT is not enough for a hierarchy across series, time scales or both.
+license: CC0-1.0
 metadata:
   package: cran:FoRecoML
   version: "1.1.1"

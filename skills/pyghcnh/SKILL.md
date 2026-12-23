@@ -1,6 +1,7 @@
 ---
 name: pyghcnh
 description: pyghcnh, a small Python client that loads NOAA GHCN-hourly station weather into pandas and computes degree days. Use when you need sub-daily station temperature, wind or rain in Python, or a replacement for ISD readers.
+license: CC0-1.0
 metadata:
   package: pypi:pyghcnh
   version: "0.2.0"

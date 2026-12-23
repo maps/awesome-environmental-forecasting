@@ -1,6 +1,7 @@
 ---
 name: geoconformal
 description: geoconformal, conformal prediction intervals for spatial models in Python. Use when adding location-specific uncertainty to a map, or when sample sites were chosen with unequal probability or in clusters.
+license: CC0-1.0
 metadata:
   package: pypi:geoconformal
   version: "0.4.0"

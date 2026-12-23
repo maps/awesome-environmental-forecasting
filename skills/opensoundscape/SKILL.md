@@ -1,6 +1,7 @@
 ---
 name: opensoundscape
 description: OpenSoundscape, Python toolkit for bioacoustic classifiers, spectrograms and sound localisation. Use when training or running a CNN on recordings, locating calls with recorder arrays, or upgrading from 0.12.
+license: CC0-1.0
 metadata:
   package: pypi:opensoundscape
   version: "0.13.5"

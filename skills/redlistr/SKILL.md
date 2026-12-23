@@ -1,6 +1,7 @@
 ---
 name: redlistr
 description: redlistr, an R package for IUCN Red List of Ecosystems range and decline metrics. Use when computing AOO, EOO or area decline from ecosystem maps, or when porting redlistr 1.x code that used raster or sp.
+license: CC0-1.0
 metadata:
   package: cran:redlistr
   version: "2.1.0"

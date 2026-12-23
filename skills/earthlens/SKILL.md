@@ -1,6 +1,7 @@
 ---
 name: earthlens
 description: earthlens, a Python package that fetches climate, satellite, ocean and hazard data from about 60 providers through one call. Use when a script needs clipped GeoTIFFs or tables from several sources.
+license: CC0-1.0
 metadata:
   package: pypi:earthlens
   version: "0.35.1"

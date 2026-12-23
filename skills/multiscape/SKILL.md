@@ -1,6 +1,7 @@
 ---
 name: multiscape
 description: multiscape, an R package for exact spatial planning with several management actions and objectives. Use when deciding which action goes where, or tracing trade-offs between cost, benefit and fragmentation.
+license: CC0-1.0
 metadata:
   package: cran:multiscape
   version: "1.4.2"

@@ -1,6 +1,7 @@
 ---
 name: gliderpy
 description: gliderpy, underwater glider data from the US IOOS Glider DAC. Use when finding glider deployments in a region and time window, or loading their temperature and salinity profiles into pandas.
+license: CC0-1.0
 metadata:
   package: pypi:gliderpy
   version: "2.0.0"

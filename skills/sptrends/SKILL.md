@@ -1,6 +1,7 @@
 ---
 name: sptrends
 description: sptrends, an R package for pixelwise trend tests on raster time series. Use when mapping greening, warming or other trends and correcting for autocorrelation and false discoveries across pixels.
+license: CC0-1.0
 metadata:
   package: cran:sptrends
   version: "1.6.3"

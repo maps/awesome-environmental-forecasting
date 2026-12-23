@@ -1,6 +1,7 @@
 ---
 name: lidr
 description: lidR, airborne and terrestrial lidar processing for forestry in R. Use when turning point clouds into ground models, canopy height, tree crowns or structure metrics.
+license: CC0-1.0
 metadata:
   package: cran:lidR
   version: "4.3.4"

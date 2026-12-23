@@ -1,6 +1,7 @@
 ---
 name: statsmodels
 description: statsmodels, statistical models and tests for Python. Use when code passes seed or random_state, unpacks adfuller, kpss or acf, or warns about result_object after upgrading to 0.15.
+license: CC0-1.0
 metadata:
   package: pypi:statsmodels
   version: "0.15.0"

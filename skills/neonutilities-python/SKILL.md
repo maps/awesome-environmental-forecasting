@@ -1,6 +1,7 @@
 ---
 name: neonutilities-python
 description: neonutilities, the Python package for National Ecological Observatory Network (NEON) data. Use when downloading NEON field, sensor, eddy covariance or airborne data in Python.
+license: CC0-1.0
 metadata:
   package: pypi:neonutilities
   version: "2.0.2"

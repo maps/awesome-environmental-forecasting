@@ -1,6 +1,7 @@
 ---
 name: kuenm2
 description: kuenm2, an R package that calibrates, selects and projects Maxent-style and GLM niche models. Use when tuning features and regularisation, projecting to climate scenarios, or replacing kuenm and its Java Maxent.
+license: CC0-1.0
 metadata:
   package: cran:kuenm2
   version: "0.1.5"

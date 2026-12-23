@@ -1,6 +1,7 @@
 ---
 name: parcels
 description: Parcels, Lagrangian particle tracking in ocean currents. Use when simulating drift of plastic, larvae or floats through model currents, or porting Parcels 3 code to version 4.
+license: CC0-1.0
 metadata:
   package: pypi:parcels
   version: "4.0.5"

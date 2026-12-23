@@ -1,6 +1,7 @@
 ---
 name: numericalearth-jl
 description: NumericalEarth.jl, coupled ocean, sea-ice, land and atmosphere simulation in Julia. Use when running realistic or idealised ocean models on Oceananigans, or replacing ClimaOcean.jl.
+license: CC0-1.0
 metadata:
   package: julia:NumericalEarth
   version: "0.10.0"

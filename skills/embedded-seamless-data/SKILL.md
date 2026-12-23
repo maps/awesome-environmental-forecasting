@@ -1,6 +1,7 @@
 ---
 name: embedded-seamless-data
 description: Embedded Seamless Data (ESD), yearly 30 m land embeddings from Landsat and MODIS for 2000 to 2024. Use when tracking land change from before 2017, where the 10 m embedding products start.
+license: CC0-1.0
 metadata:
   package: github:shuangchencc/ESD
   version: "none"

@@ -1,6 +1,7 @@
 ---
 name: h3sdm
 description: h3sdm, an R package for species distribution models on H3 hexagons with tidymodels. Use when occurrences and predictors should be summarised per hexagon, or when refitting h3sdm models made before 0.1.9.
+license: CC0-1.0
 metadata:
   package: cran:h3sdm
   version: "0.1.9"

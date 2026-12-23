@@ -1,6 +1,7 @@
 ---
 name: neural-lam
 description: neural-lam, graph neural weather models for a limited area. Use when training Graph-LAM, Hi-LAM or Graph-EFM on regional data, or updating code that uses `create_graph` or `ARModel`.
+license: CC0-1.0
 metadata:
   package: pypi:neural-lam
   version: "0.7.0"

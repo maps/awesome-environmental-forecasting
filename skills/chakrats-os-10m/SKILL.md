@@ -1,6 +1,7 @@
 ---
 name: chakrats-os-10m
 description: ChakraTS-OS-10M, YHat Labs' small zero-shot forecaster with covariates. Use when forecasting on a CPU with known-future drivers for research, or when yhatmodels asks for a licence sign-in.
+license: CC0-1.0
 metadata:
   package: pypi:yhatmodels
   version: "0.1.4"

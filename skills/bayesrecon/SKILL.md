@@ -1,6 +1,7 @@
 ---
 name: bayesrecon
 description: bayesRecon, R probabilistic reconciliation of hierarchical forecasts. Use when making count or Gaussian forecasts add up across sites, regions or time, or when code written for bayesRecon 0.3 fails.
+license: CC0-1.0
 metadata:
   package: cran:bayesRecon
   version: "1.0.2"

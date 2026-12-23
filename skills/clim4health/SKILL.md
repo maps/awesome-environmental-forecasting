@@ -1,6 +1,7 @@
 ---
 name: clim4health
 description: clim4health, an R package that turns reanalysis, seasonal forecast and station data into area-level climate series for health models. Use when joining climate or seasonal forecasts to districts or case data in R.
+license: CC0-1.0
 metadata:
   package: cran:clim4health
   version: "0.1.2"

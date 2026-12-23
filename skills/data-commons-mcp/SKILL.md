@@ -1,6 +1,7 @@
 ---
 name: data-commons-mcp
 description: Data Commons MCP, Google server for public statistics. Use when an agent needs population, health, economic or climate figures by country, state or county, or when datacommons-mcp stops working.
+license: CC0-1.0
 metadata:
   package: url:https://api.datacommons.org/mcp
   version: "none"

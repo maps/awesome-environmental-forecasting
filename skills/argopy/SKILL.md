@@ -1,6 +1,7 @@
 ---
 name: argopy
 description: argopy, Argo float data as xarray. Use when fetching ocean temperature, salinity or BGC profiles by region, float or profile, or estimating nutrients and carbonate chemistry from float oxygen.
+license: CC0-1.0
 metadata:
   package: pypi:argopy
   version: "1.5.0"

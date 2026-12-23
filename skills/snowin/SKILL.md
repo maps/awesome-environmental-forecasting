@@ -1,6 +1,7 @@
 ---
 name: snowin
 description: SnowIn, a Python package that turns repeat-pass radar phase into dry-snow water equivalent change. Use when estimating snow accumulation from NISAR or other InSAR pairs with xarray.
+license: CC0-1.0
 metadata:
   package: pypi:snowin
   version: "0.1.0"

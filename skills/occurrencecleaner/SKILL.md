@@ -1,6 +1,7 @@
 ---
 name: occurrencecleaner
 description: OccurrenceCleaner, an R package that flags doubtful species occurrence records at any scale. Use when cleaning millions of GBIF records, or when CoordinateCleaner is too slow or runs out of memory.
+license: CC0-1.0
 metadata:
   package: cran:OccurrenceCleaner
   version: "0.4.0"

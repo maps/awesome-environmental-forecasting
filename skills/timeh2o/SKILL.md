@@ -1,6 +1,7 @@
 ---
 name: timeh2o
 description: TimeH2O, H2O.ai's zero-shot forecaster with known-future covariates. Use when evaluating TimeH2O for research, or when loading it fails because the weights are gated on Hugging Face.
+license: CC0-1.0
 metadata:
   package: pypi:h2ofm
   version: "0.43.1"

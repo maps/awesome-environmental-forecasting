@@ -1,6 +1,7 @@
 ---
 name: finn
 description: FINN, an R forest gap model whose processes can be neural networks, fitted by gradient descent in torch. Use when simulating stand dynamics or calibrating a forest model on inventory data.
+license: CC0-1.0
 metadata:
   package: cran:FINN
   version: "0.2.0"

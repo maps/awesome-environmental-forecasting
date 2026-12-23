@@ -1,6 +1,7 @@
 ---
 name: birp
 description: birp, an R package for Bayesian trend tests on ecological counts. Use when testing whether a population is rising or falling, or whether an intervention changed its trend (BA, CI or BACI designs).
+license: CC0-1.0
 metadata:
   package: cran:birp
   version: "0.9.3"

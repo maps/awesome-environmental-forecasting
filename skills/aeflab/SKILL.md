@@ -1,6 +1,7 @@
 ---
 name: aeflab
 description: aeflab, base R analysis of satellite embeddings. Use when decoding AlphaEarth values in R, finding similar places from a few examples, measuring change between years, or estimating class areas.
+license: CC0-1.0
 metadata:
   package: cran:aeflab
   version: "0.1.1"

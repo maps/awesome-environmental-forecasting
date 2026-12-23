@@ -1,6 +1,7 @@
 ---
 name: climate-indices
 description: climate_indices, a Python library for SPI, SPEI, PDSI, EDDI, fire-weather and flood-potential indices. Use when computing drought or fire indices from NumPy or xarray data, or porting scripts that ran the `spi` command.
+license: CC0-1.0
 metadata:
   package: pypi:climate-indices
   version: "3.4.0"

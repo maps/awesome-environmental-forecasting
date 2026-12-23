@@ -1,6 +1,7 @@
 ---
 name: weathernext
 description: WeatherNext, Google DeepMind's open global weather models. Use when running WeatherNext 2, WeatherNext Cyclones, GenCast or GraphCast yourself, or porting code that imports `graphcast`.
+license: CC0-1.0
 metadata:
   package: github:google-deepmind/weathernext
   version: "0.3.0"

@@ -1,6 +1,7 @@
 ---
 name: neuralhydrology
 description: NeuralHydrology, config-driven PyTorch training of rainfall-runoff networks. Use when training or evaluating LSTM streamflow models on CAMELS, Caravan or your own basins.
+license: CC0-1.0
 metadata:
   package: pypi:neuralhydrology
   version: "1.13.0"

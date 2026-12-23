@@ -1,6 +1,7 @@
 ---
 name: corridor
 description: corridoR, an R package that models gene flow along migration corridors and its shift under climate change. Use when relating pairwise FST or migration direction to landscape rasters between sampled sites.
+license: CC0-1.0
 metadata:
   package: cran:corridoR
   version: "0.2.0"

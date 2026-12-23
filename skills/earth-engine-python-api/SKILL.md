@@ -1,6 +1,7 @@
 ---
 name: earth-engine-python-api
 description: The Earth Engine Python API, for running satellite and climate analysis on Google's servers. Use when writing ee code, when a gs:// export or load fails on credentials, or when loading Zarr arrays into Earth Engine.
+license: CC0-1.0
 metadata:
   package: pypi:earthengine-api
   version: "1.7.57"

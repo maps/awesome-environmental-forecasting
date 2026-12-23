@@ -1,6 +1,7 @@
 ---
 name: xclim
 description: xclim, a Python library of climate indicators on xarray with unit checks and CF metadata. Use when computing heat, cold, rain, snow or drought indicators from daily data, or porting xclim 0.x code to 1.0.
+license: CC0-1.0
 metadata:
   package: pypi:xclim
   version: "1.0.2"

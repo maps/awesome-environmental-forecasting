@@ -1,6 +1,7 @@
 ---
 name: finbif
 description: finbif, the R client for the Finnish Biodiversity Information Facility (laji.fi). Use when downloading species records from Finland or opening a FinBIF download file in R.
+license: CC0-1.0
 metadata:
   package: cran:finbif
   version: "0.10.1"

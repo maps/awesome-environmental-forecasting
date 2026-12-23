@@ -1,6 +1,7 @@
 ---
 name: windscape
 description: windscape, an R package for landscape connectivity by wind. Use when mapping where wind carries pollen, seeds, spores or insects from a site, or measuring directional wind connectivity between sites.
+license: CC0-1.0
 metadata:
   package: cran:windscape
   version: "2.0.0"

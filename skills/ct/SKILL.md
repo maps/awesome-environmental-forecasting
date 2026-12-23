@@ -1,6 +1,7 @@
 ---
 name: ct
 description: ct, R package for camera-trap data from metadata to activity and density. Use when estimating density of unmarked animals (REM, distance sampling, REST, TTE, STE) or activity patterns in R.
+license: CC0-1.0
 metadata:
   package: cran:ct
   version: "0.5.0"

@@ -1,6 +1,7 @@
 ---
 name: planktonzilla-17m
 description: Planktonzilla-17M, 17.4 million labelled plankton images from 15 datasets with harmonised WoRMS taxonomy. Use when training or testing plankton classifiers across instruments, or looking for labelled plankton images.
+license: CC0-1.0
 metadata:
   package: hf-dataset:project-oceania/planktonzilla-17M
   version: "none"

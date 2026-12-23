@@ -1,6 +1,7 @@
 ---
 name: duckdb-raster
 description: duckdb-raster, a DuckDB extension that reads and writes GeoTIFF and other rasters in SQL. Use when computing band maths, zonal statistics or point samples from rasters inside DuckDB.
+license: CC0-1.0
 metadata:
   package: duckdb:raster
   version: "1.8.1"

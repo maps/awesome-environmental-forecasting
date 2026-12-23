@@ -1,6 +1,7 @@
 ---
 name: tulpa
 description: tulpa, an R engine for Bayesian hierarchical models with spatial and temporal effects. Use when fitting ICAR, BYM2, NNGP, SPDE or AR(1) terms and choosing between nested Laplace and MCMC without INLA or Stan.
+license: CC0-1.0
 metadata:
   package: cran:tulpa
   version: "0.7.5"

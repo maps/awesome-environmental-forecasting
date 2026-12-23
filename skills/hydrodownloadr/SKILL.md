@@ -1,6 +1,7 @@
 ---
 name: hydrodownloadr
 description: hydrodownloadR, an R package from the Global Runoff Data Centre for daily river data from 38 national services. Use when listing gauges or downloading discharge, level or water temperature in R.
+license: CC0-1.0
 metadata:
   package: cran:hydrodownloadR
   version: "0.1.5"

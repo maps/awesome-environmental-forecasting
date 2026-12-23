@@ -1,6 +1,7 @@
 ---
 name: score4cast
 description: score4cast, scoring for forecasts in the EFI long format. Use when scoring NEON, VERA or river chlorophyll challenge forecasts locally, or turning ensemble, parametric or quantile rows into CRPS.
+license: CC0-1.0
 metadata:
   package: github:eco4cast/score4cast
   version: "0.0.0.9000"

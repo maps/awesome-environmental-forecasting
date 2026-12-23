@@ -1,6 +1,7 @@
 ---
 name: eodag
 description: EODAG, a Python library and command line that searches and downloads satellite products from many providers through one interface. Use when finding Sentinel or Landsat scenes, or porting EODAG 2.x or 3.x code.
+license: CC0-1.0
 metadata:
   package: pypi:eodag
   version: "4.12.1"

@@ -1,6 +1,7 @@
 ---
 name: estar
 description: estar, an R package of ecological stability metrics. Use when measuring resistance, recovery or invariability of a disturbed time series, or resilience and reactivity from a community interaction matrix.
+license: CC0-1.0
 metadata:
   package: cran:estar
   version: "2.0-0"

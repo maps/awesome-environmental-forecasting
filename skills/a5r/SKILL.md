@@ -1,6 +1,7 @@
 ---
 name: a5r
 description: a5R, the A5 equal-area pentagonal grid in R. Use when binning points or polygons into equal-area global cells, or migrating A5 cell ids stored before version 1.0.
+license: CC0-1.0
 metadata:
   package: cran:a5R
   version: "1.0.0"

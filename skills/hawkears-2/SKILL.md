@@ -1,6 +1,7 @@
 ---
 name: hawkears-2
 description: HawkEars 2, sound classifier for birds, amphibians and other animals of Canada and the northern USA. Use when analysing recordings from that region, or when HawkEars 1 instructions no longer fit.
+license: CC0-1.0
 metadata:
   package: pypi:hawkears
   version: "2.3.0"

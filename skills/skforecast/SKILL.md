@@ -1,6 +1,7 @@
 ---
 name: skforecast
 description: skforecast, forecasting with scikit-learn-compatible models. Use when turning a regressor into a forecaster, backtesting it, running pretrained models beside it, or fixing code that passes regressor=.
+license: CC0-1.0
 metadata:
   package: pypi:skforecast
   version: "0.28.0"

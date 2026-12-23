@@ -1,6 +1,7 @@
 ---
 name: predictset
 description: predictset, conformal intervals and prediction sets for any R model. Use when adding calibrated intervals or class sets to a regression or classifier in R, or re-running predictset results from before 0.4.0.
+license: CC0-1.0
 metadata:
   package: cran:predictset
   version: "0.4.0"

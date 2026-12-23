@@ -1,6 +1,7 @@
 ---
 name: readnoaa
 description: readnoaa, an R client for NOAA GHCN-Daily station records and 1991-2020 climate normals without an API key. Use when getting daily, monthly or annual station weather in R, or replacing the archived rnoaa package.
+license: CC0-1.0
 metadata:
   package: cran:readnoaa
   version: "0.2.2"

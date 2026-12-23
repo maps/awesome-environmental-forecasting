@@ -1,6 +1,7 @@
 ---
 name: rrfs-and-refs
 description: RRFS and REFS, NOAA's hourly 3 km North American forecast and its ensemble. Use when you need US convection-scale forecasts, or when a script requests NAM, HREF, SREF or HiResW.
+license: CC0-1.0
 metadata:
   package: url:https://nomads.ncep.noaa.gov/pub/data/nccf/com/rrfs/prod/
   version: "1.0"

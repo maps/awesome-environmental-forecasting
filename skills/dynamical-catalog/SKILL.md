@@ -1,6 +1,7 @@
 ---
 name: dynamical-catalog
 description: dynamical-catalog, a Python package that opens dynamical.org forecast and analysis archives (GFS, GEFS, HRRR, IFS ENS, AIFS and more) as xarray. Use when you need a long forecast archive at a point or area without GRIB files.
+license: CC0-1.0
 metadata:
   package: pypi:dynamical-catalog
   version: "1.1.1"

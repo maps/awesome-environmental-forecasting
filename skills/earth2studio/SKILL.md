@@ -1,6 +1,7 @@
 ---
 name: earth2studio
 description: Earth2Studio, NVIDIA's toolkit for AI weather models. Use when running or comparing pretrained global, regional or downscaling models with shared data sources, or moving pre-1.0 code to 1.0.
+license: CC0-1.0
 metadata:
   package: pypi:earth2studio
   version: "1.0.0"

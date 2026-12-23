@@ -1,6 +1,7 @@
 ---
 name: olmoearth
 description: OlmoEarth, Ai2's foundation models for Sentinel-1, Sentinel-2 and Landsat. Use when computing or fine-tuning features from your own image time series, or picking between its v1 to v1.3 weights.
+license: CC0-1.0
 metadata:
   package: pypi:olmoearth-pretrain
   version: "0.1.3"

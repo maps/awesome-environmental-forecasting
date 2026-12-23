@@ -1,6 +1,7 @@
 ---
 name: spdbl
 description: spDBL, an R emulator for gridded space-time simulator output. Use when replacing an expensive PDE or process model with a fast surrogate, or calibrating its parameters to noisy field data.
+license: CC0-1.0
 metadata:
   package: cran:spDBL
   version: "1.3.0"

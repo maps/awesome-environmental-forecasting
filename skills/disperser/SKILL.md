@@ -1,6 +1,7 @@
 ---
 name: disperser
 description: disperseR, an R package that labels phases in animal tracks. Use when separating settled periods from dispersal, exploratory loops and transits in GPS tracks spanning weeks or months.
+license: CC0-1.0
 metadata:
   package: cran:disperseR
   version: "0.1.0"

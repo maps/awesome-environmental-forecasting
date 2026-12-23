@@ -1,6 +1,7 @@
 ---
 name: pecan
 description: PEcAn, an R workflow that runs ecosystem models such as SIPNET and ED2 with parameter and input ensembles. Use when you run those models from pecan.xml, analyse uncertainty or assimilate data.
+license: CC0-1.0
 metadata:
   package: github:PecanProject/pecan
   version: "1.10.0"

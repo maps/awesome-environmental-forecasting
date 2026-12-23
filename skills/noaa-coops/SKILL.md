@@ -1,6 +1,7 @@
 ---
 name: noaa-coops
 description: noaa-coops, NOAA tide gauge, current and coastal weather station data in pandas. Use when fetching US water levels, tide predictions, datums, sea level trends or high-tide flooding counts.
+license: CC0-1.0
 metadata:
   package: pypi:noaa-coops
   version: "1.0.0"

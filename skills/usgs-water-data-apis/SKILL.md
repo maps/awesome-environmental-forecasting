@@ -1,6 +1,7 @@
 ---
 name: usgs-water-data-apis
 description: USGS Water Data APIs, version 1. Use when requesting USGS streamflow, groundwater or water-quality data over HTTP, or replacing waterservices.usgs.gov or ogcapi/v0 calls.
+license: CC0-1.0
 metadata:
   package: url:https://api.waterdata.usgs.gov/ogcapi/v1/
   version: "1"

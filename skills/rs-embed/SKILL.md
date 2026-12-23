@@ -1,6 +1,7 @@
 ---
 name: rs-embed
 description: rs-embed, one call for embeddings from about 20 remote-sensing models. Use when comparing foundation models on the same places, or embedding your own Sentinel-2 arrays or GeoTIFFs.
+license: CC0-1.0
 metadata:
   package: pypi:rs-embed
   version: "0.5.0"

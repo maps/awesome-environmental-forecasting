@@ -1,6 +1,7 @@
 ---
 name: planktonkernels-jl
 description: PlanktonKernels.jl, shared grids, fields and tracer kernels for plankton ecosystem models in Julia. Use when building a plankton model on CPU or GPU, or working on PlanktonIndividuals.jl internals.
+license: CC0-1.0
 metadata:
   package: julia:PlanktonKernels
   version: "0.1.5"

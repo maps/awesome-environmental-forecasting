@@ -1,6 +1,7 @@
 ---
 name: scenfire
 description: scenfire, R selection of simulated fire perimeters that match a target fire-size distribution. Use when turning a large set of fire-spread simulations into burned-area scenarios or annual burn probability.
+license: CC0-1.0
 metadata:
   package: cran:scenfire
   version: "0.1.0"

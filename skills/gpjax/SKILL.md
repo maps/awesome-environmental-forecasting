@@ -1,6 +1,7 @@
 ---
 name: gpjax
 description: GPJax, Gaussian processes in JAX. Use when writing GP regression, sparse or multi-output GPs in JAX, modelling gridded xarray data, or porting GPJax code written before 1.0.
+license: CC0-1.0
 metadata:
   package: pypi:gpjax
   version: "1.5.0"

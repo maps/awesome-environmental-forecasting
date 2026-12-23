@@ -1,6 +1,7 @@
 ---
 name: chirps
 description: chirps, an R client for CHIRPS rainfall and CHIRTS temperature grids from the Climate Hazards Center. Use when getting daily rainfall or temperature for points, polygons or rasters in R, or updating chirps 1.x scripts.
+license: CC0-1.0
 metadata:
   package: cran:chirps
   version: "2.0.0"

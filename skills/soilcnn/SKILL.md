@@ -1,6 +1,7 @@
 ---
 name: soilcnn
 description: soilcnn, an R package that maps soil properties with convolutional networks over raster windows. Use when predicting a soil property from profiles and aligned rasters with spatial validation and intervals.
+license: CC0-1.0
 metadata:
   package: cran:soilcnn
   version: "0.1.0"

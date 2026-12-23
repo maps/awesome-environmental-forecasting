@@ -1,6 +1,7 @@
 ---
 name: echopype
 description: echopype, Python processing of scientific echosounder data to calibrated backscatter. Use when converting EK60, EK80, AZFP or BI500 raw files to Sv or MVBS, or when an install gives a version older than 0.12.
+license: CC0-1.0
 metadata:
   package: pypi:echopype
   version: "0.12.0"

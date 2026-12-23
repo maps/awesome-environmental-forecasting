@@ -1,6 +1,7 @@
 ---
 name: deepreefmap
 description: DeepReefMap, 3D maps and benthic cover of coral reefs from handheld video. Use when turning GoPro dive footage into a labelled point cloud, orthomosaic or cover percentages.
+license: CC0-1.0
 metadata:
   package: github:eceo-epfl/deepreefmap
   version: "1.2.0"

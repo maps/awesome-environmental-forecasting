@@ -1,6 +1,7 @@
 ---
 name: bayesflow
 description: BayesFlow 2.1, amortised Bayesian inference with neural networks on Keras. Use when you need posteriors for many data sets from one trained network, or port BayesFlow 1.x or 2.0 code.
+license: CC0-1.0
 metadata:
   package: pypi:bayesflow
   version: "2.1.1"

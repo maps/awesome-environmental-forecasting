@@ -1,6 +1,7 @@
 ---
 name: fme
 description: fme, Ai2's package for the ACE climate emulators. Use when training, evaluating or running ACE, Samudra, SamudrACE or FloeNet checkpoints, or updating a 2025 YAML configuration.
+license: CC0-1.0
 metadata:
   package: pypi:fme
   version: "2026.12.0"

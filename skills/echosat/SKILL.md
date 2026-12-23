@@ -1,6 +1,7 @@
 ---
 name: echosat
 description: ECHOSAT, global 10 m tree-height maps for each year from 2018 to 2024. Use when measuring canopy height change, forest growth or loss over several years at one place.
+license: CC0-1.0
 metadata:
   package: github:AI4Forest/ECHOSAT
   version: "none"

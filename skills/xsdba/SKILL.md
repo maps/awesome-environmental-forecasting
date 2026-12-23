@@ -1,6 +1,7 @@
 ---
 name: xsdba
 description: xsdba, a Python library for bias adjustment and statistical downscaling of climate series on xarray. Use when quantile-mapping model output to observations, or porting code that used `xclim.sdba`.
+license: CC0-1.0
 metadata:
   package: pypi:xsdba
   version: "0.9.0"

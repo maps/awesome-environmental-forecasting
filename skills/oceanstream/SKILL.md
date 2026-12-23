@@ -1,6 +1,7 @@
 ---
 name: oceanstream
 description: oceanstream, a command-line tool that turns ship, uncrewed-vessel and mooring data into GeoParquet, Zarr and STAC. Use when converting cruise tracks, echosounder, multibeam or ADCP files for cloud use.
+license: CC0-1.0
 metadata:
   package: pypi:oceanstream
   version: "1.0.0"

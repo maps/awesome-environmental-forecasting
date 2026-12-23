@@ -1,6 +1,7 @@
 ---
 name: sensorleak
 description: sensorLeak, R audit for train/test leakage in environmental sensor data. Use when checking whether a split shares sensors, nearby sites or overlapping time between training and test rows.
+license: CC0-1.0
 metadata:
   package: cran:sensorLeak
   version: "0.1.0"

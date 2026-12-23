@@ -1,6 +1,7 @@
 ---
 name: hubevals
 description: hubEvals, R scoring for hubverse forecast hubs. Use when evaluating model-output files from a forecasting hub, or computing WIS, coverage or relative skill per model.
+license: CC0-1.0
 metadata:
   package: cran:hubEvals
   version: "0.6.0"

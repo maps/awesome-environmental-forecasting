@@ -1,6 +1,7 @@
 ---
 name: roda-mcp-server
 description: roda-mcp-server, MCP server for the Registry of Open Data on AWS. Use when looking for an open dataset on S3, its bucket layout, licence or STAC endpoint, before writing code to read it.
+license: CC0-1.0
 metadata:
   package: pypi:awslabs.roda-mcp-server
   version: "0.1.9"

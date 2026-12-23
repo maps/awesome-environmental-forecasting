@@ -1,6 +1,7 @@
 ---
 name: varunayan
 description: varunayan, an R and Python package that fetches ERA5, CRU TS, HadEX3 and Indian (IMD) climate data for a box, GeoJSON area or point, with heat-stress indices. Use when extracting climate series for regions, above all in India.
+license: CC0-1.0
 metadata:
   package: cran:varunayan
   version: "0.4.0"

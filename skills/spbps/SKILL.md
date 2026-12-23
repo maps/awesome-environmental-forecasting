@@ -1,6 +1,7 @@
 ---
 name: spbps
 description: spBPS, an R package for Bayesian spatial regression on large point data by predictive stacking. Use when MCMC kriging is too slow, or when older code calls BPS_weights() or BPS_combine().
+license: CC0-1.0
 metadata:
   package: cran:spBPS
   version: "2.0-1"

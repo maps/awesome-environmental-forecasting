@@ -1,6 +1,7 @@
 ---
 name: aquascope
 description: AquaScope, a Python package, command line tool and MCP server for river records and flood statistics. Use when finding gauges worldwide, fetching flow or estimating return periods, also from an agent.
+license: CC0-1.0
 metadata:
   package: pypi:aquascope
   version: "1.7.0"

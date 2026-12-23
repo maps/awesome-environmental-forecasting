@@ -1,6 +1,7 @@
 ---
 name: openhydronet
 description: OpenHydroNet, Google's open code and weights for the river model behind Flood Hub. Use when training, fine-tuning or running daily streamflow forecasts up to 7 days ahead on Caravan-style basins.
+license: CC0-1.0
 metadata:
   package: github:google-research/flood-forecasting
   version: "1.14.0"

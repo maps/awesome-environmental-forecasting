@@ -1,6 +1,7 @@
 ---
 name: occumb
 description: occumb, an R package for site occupancy models of eDNA metabarcoding read counts. Use when estimating species detection and occupancy from replicated sequence reads, or when occumb is slow and NIMBLE could replace JAGS.
+license: CC0-1.0
 metadata:
   package: cran:occumb
   version: "1.3.0"

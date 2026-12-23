@@ -1,6 +1,7 @@
 ---
 name: wildfiredata-jl
 description: WildfireData.jl, Julia access to US, Canadian and global wildfire data. Use when fetching fire perimeters, incidents, burn severity, hotspots or smoke from WFIGS, MTBS, FIRMS, LANDFIRE, CWFIS or HMS in Julia.
+license: CC0-1.0
 metadata:
   package: julia:WildfireData
   version: "0.1.1"

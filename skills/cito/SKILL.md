@@ -1,6 +1,7 @@
 ---
 name: cito
 description: cito, neural networks with R formula syntax for ecological data. Use when fitting a dnn(), an image cnn() or a mixed-data mmn() in R, or when old cito models fail to load after an upgrade.
+license: CC0-1.0
 metadata:
   package: cran:cito
   version: "1.2.1"

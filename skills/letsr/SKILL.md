@@ -1,6 +1,7 @@
 ---
 name: letsr
 description: letsR, an R package for presence-absence matrices and macroecology maps. Use when mapping species richness in geographic, climate or trait space, or when drawing ranges from occurrence points.
+license: CC0-1.0
 metadata:
   package: cran:letsR
   version: "6.1"

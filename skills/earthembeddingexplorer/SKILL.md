@@ -1,6 +1,7 @@
 ---
 name: earthembeddingexplorer
 description: EarthEmbeddingExplorer, a web app that searches 249,000 Sentinel-2 images by text, picture or place. Use when hunting for example sites worldwide, or comparing how embedding models retrieve scenes.
+license: CC0-1.0
 metadata:
   package: github:OpenGeoScope/EarthEmbeddingExplorer
   version: "none"

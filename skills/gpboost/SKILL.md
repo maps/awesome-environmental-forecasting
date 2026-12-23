@@ -1,6 +1,7 @@
 ---
 name: gpboost
 description: GPBoost, tree boosting combined with Gaussian processes and random effects. Use when tabular data has spatial, space-time or grouped correlation, or when modelling zero-heavy rainfall or catch data.
+license: CC0-1.0
 metadata:
   package: pypi:gpboost
   version: "1.9.0"

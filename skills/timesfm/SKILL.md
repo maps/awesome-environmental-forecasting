@@ -1,6 +1,7 @@
 ---
 name: timesfm
 description: TimesFM, Google's pretrained forecaster. Use when running TimesFM 3.0 with covariates or several targets, choosing a checkpoint you may use commercially, or updating TimesFmHparams code.
+license: CC0-1.0
 metadata:
   package: pypi:timesfm
   version: "3.0.2"

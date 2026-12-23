@@ -1,6 +1,7 @@
 ---
 name: sparrow-engine
 description: SPARROW Engine, ONNX runtime for MegaDetector, species classifiers and bioacoustic models. Use when detecting or classifying wildlife in camera-trap images, video or audio, or when porting PytorchWildlife code.
+license: CC0-1.0
 metadata:
   package: pypi:sparrow-engine
   version: "0.1.34"

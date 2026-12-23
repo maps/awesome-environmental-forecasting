@@ -1,6 +1,7 @@
 ---
 name: flexsdm
 description: flexsdm, an R package for full species distribution workflows. Use when you need spatial or environmental partitions, ensembles of small models or extrapolation checks, or when updating GitHub-era flexsdm scripts.
+license: CC0-1.0
 metadata:
   package: cran:flexsdm
   version: "1.4.2"

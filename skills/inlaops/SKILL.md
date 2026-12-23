@@ -1,6 +1,7 @@
 ---
 name: inlaops
 description: inlaops, versioning and serving of inlabru models in R. Use when you put an inlabru or INLA fit behind a REST endpoint with credible intervals, pin model versions, or score one on held-out data.
+license: CC0-1.0
 metadata:
   package: cran:inlaops
   version: "0.1.2"

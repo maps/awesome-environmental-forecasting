@@ -1,6 +1,7 @@
 ---
 name: treeoflife-200m-embeddings
 description: TreeOfLife-200M Embeddings, BioCLIP vectors for 233 million organism images. Use when training a species classifier, building a similarity index or pulling reference vectors for a taxon without embedding images.
+license: CC0-1.0
 metadata:
   package: hf-dataset:imageomics/TreeOfLife-200M-Embeddings
   version: "none"

@@ -1,6 +1,7 @@
 ---
 name: tabpfn
 description: TabPFN, a pretrained model for tabular classification and regression. Use when fitting small or mid-sized tables without tuning, or when TabPFN asks for a licence, a token or a refit after an upgrade.
+license: CC0-1.0
 metadata:
   package: pypi:tabpfn
   version: "10.5.0"

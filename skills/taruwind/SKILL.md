@@ -1,6 +1,7 @@
 ---
 name: taruwind
 description: taruwind, an R package that adjusts ERA5 wind to a site for terrain and surface roughness. Use when you need hourly 10 m or 100 m wind speed at a point in hills or near a change in land cover.
+license: CC0-1.0
 metadata:
   package: cran:taruwind
   version: "0.1.1"

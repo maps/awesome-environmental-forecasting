@@ -1,6 +1,7 @@
 ---
 name: open-meteo
 description: Open-Meteo, a keyless weather API with ensemble, seasonal, marine and flood forecasts. Use when you need forecast drivers for a point, ensemble members or spread, or an archive of past ensemble means.
+license: CC0-1.0
 metadata:
   package: pypi:openmeteo-requests
   version: "1.7.6"

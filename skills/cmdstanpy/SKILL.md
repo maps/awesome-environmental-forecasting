@@ -1,6 +1,7 @@
 ---
 name: cmdstanpy
 description: CmdStanPy 2, the Python interface to CmdStan. Use when you compile and sample a Stan program from Python, reload saved Stan output, or port CmdStanPy 1.x code that uses compile, positional arguments or from_csv.
+license: CC0-1.0
 metadata:
   package: pypi:cmdstanpy
   version: "2.0.0"

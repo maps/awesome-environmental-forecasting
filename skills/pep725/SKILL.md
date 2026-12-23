@@ -1,6 +1,7 @@
 ---
 name: pep725
 description: pep725, an R package for checking and analysing Pan-European Phenology (PEP725) records. Use when computing phenological normals, anomalies, trends or outliers from station observations of plant phases.
+license: CC0-1.0
 metadata:
   package: cran:pep725
   version: "1.1.0"

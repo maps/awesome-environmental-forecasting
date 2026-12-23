@@ -1,6 +1,7 @@
 ---
 name: icesat2vegr
 description: ICESat2VegR, an R package that finds, reads and grids ICESat-2 ATL03 and ATL08 data for terrain and canopy height. Use when you need satellite lidar canopy heights in R, tabular or gridded.
+license: CC0-1.0
 metadata:
   package: cran:ICESat2VegR
   version: "0.0.6"

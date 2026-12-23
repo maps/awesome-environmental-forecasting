@@ -1,6 +1,7 @@
 ---
 name: earthaccess
 description: earthaccess, the Python client that searches, streams and downloads NASA Earthdata collections. Use when getting NASA data such as MODIS, HLS, GEDI or ICESat-2, or when porting pre-1.0 earthaccess code.
+license: CC0-1.0
 metadata:
   package: pypi:earthaccess
   version: "1.0.0"

@@ -1,6 +1,7 @@
 ---
 name: scores
 description: scores, forecast verification metrics for xarray and pandas. Use when verifying gridded, station or ensemble forecasts with labelled dimensions, or computing threshold-weighted CRPS or KGE.
+license: CC0-1.0
 metadata:
   package: pypi:scores
   version: "2.7.0"

@@ -1,6 +1,7 @@
 ---
 name: spoccupancy
 description: spOccupancy, an R package for Bayesian occupancy models with spatial effects. Use when fitting single or multi-species spatial occupancy, or when rechecking predictions or AR(1) results from earlier versions.
+license: CC0-1.0
 metadata:
   package: cran:spOccupancy
   version: "0.8.2"

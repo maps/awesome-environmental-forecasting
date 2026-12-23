@@ -1,6 +1,7 @@
 ---
 name: segment-geospatial
 description: segment-geospatial (imported as samgeo), Segment Anything models for GeoTIFFs. Use when outlining objects in imagery by text, points, boxes or automatically, and saving them as georeferenced vectors.
+license: CC0-1.0
 metadata:
   package: pypi:segment-geospatial
   version: "1.6.0"

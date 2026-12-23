@@ -1,6 +1,7 @@
 ---
 name: dsem
 description: dsem, dynamic structural equation models in R. Use when you estimate lagged causal paths among several time series with missing values, or port dsem 2.x code that passes family as character strings.
+license: CC0-1.0
 metadata:
   package: cran:dsem
   version: "3.0.0"

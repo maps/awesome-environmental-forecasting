@@ -1,6 +1,7 @@
 ---
 name: duckdb
 description: DuckDB 2.0, an in-process SQL database with a spatial extension. Use when querying Parquet, CSV or GeoParquet from Python, or when 1.x DuckDB code or extensions break.
+license: CC0-1.0
 metadata:
   package: pypi:duckdb
   version: "2.0.1"

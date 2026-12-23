@@ -1,6 +1,7 @@
 ---
 name: xscen
 description: xscen, a Python framework that builds climate scenarios from model ensembles with xclim, xsdba and intake-esm catalogues. Use when chaining extraction, regridding, bias adjustment, indicators and deltas.
+license: CC0-1.0
 metadata:
   package: conda-forge:xscen
   version: "0.16.0"

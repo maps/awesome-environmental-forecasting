@@ -1,6 +1,7 @@
 ---
 name: flux-data-qaqc
 description: flux-data-qaqc, Python quality control and energy-balance closure for eddy covariance towers. Use when correcting latent heat or ET, or partitioning carbon flux, from AmeriFlux or FLUXNET files.
+license: CC0-1.0
 metadata:
   package: pypi:fluxdataqaqc
   version: "0.7.0"

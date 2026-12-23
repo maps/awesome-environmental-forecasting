@@ -1,6 +1,7 @@
 ---
 name: aae-pop
 description: aae.pop, an R package for simulating matrix population models. Use when projecting a Leslie or Lefkovitch matrix with covariates, density dependence, stochasticity, linked populations or interacting species.
+license: CC0-1.0
 metadata:
   package: cran:aae.pop
   version: "0.2.0"

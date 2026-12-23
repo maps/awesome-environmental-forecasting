@@ -1,6 +1,7 @@
 ---
 name: copernicusclimatedatastore-jl
 description: CopernicusClimateDataStore.jl, a Julia client that downloads ERA5 and ERA5-Land from the Climate Data Store. Use when Julia code needs reanalysis files by hour, month or year, or any other CDS dataset by request.
+license: CC0-1.0
 metadata:
   package: julia:CopernicusClimateDataStore
   version: "0.2.3"

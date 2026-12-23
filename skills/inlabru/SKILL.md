@@ -1,6 +1,7 @@
 ---
 name: inlabru
 description: inlabru, an R interface to INLA for spatial latent Gaussian models. Use when fitting SPDE fields, point processes or distance-sampling data, or when older inlabru code fails on mesh functions or allow_combine.
+license: CC0-1.0
 metadata:
   package: cran:inlabru
   version: "2.15.0"

@@ -1,6 +1,7 @@
 ---
 name: mlr3forecast
 description: mlr3forecast, forecasting tasks, learners and resampling for mlr3 in R. Use when benchmarking ARIMA or ETS against machine-learning forecasters, or turning a regr learner into a forecaster.
+license: CC0-1.0
 metadata:
   package: cran:mlr3forecast
   version: "0.2.0"

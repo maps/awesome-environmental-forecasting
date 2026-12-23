@@ -1,6 +1,7 @@
 ---
 name: duckdb-zarr
 description: duckdb-zarr, a DuckDB extension that reads Zarr stores as SQL tables. Use when aggregating or joining gridded Zarr data in DuckDB without loading xarray.
+license: CC0-1.0
 metadata:
   package: duckdb:zarr
   version: "0.2.2"

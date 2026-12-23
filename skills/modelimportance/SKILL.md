@@ -1,6 +1,7 @@
 ---
 name: modelimportance
 description: modelimportance, R measure of how much each model adds to an ensemble forecast. Use when deciding which models to keep or weight in a hubverse ensemble.
+license: CC0-1.0
 metadata:
   package: cran:modelimportance
   version: "0.1.0"

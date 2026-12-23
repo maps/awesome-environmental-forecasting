@@ -1,6 +1,7 @@
 ---
 name: hydrotrixi-jl
 description: HydroTrixi.jl, high-order adaptive solvers for the one-dimensional Richards equation in Julia. Use when simulating infiltration in unsaturated soil and mass conservation or adaptive meshes matter.
+license: CC0-1.0
 metadata:
   package: julia:HydroTrixi
   version: "0.1.4"

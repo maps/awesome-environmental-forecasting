@@ -1,6 +1,7 @@
 ---
 name: scoringrules
 description: scoringrules, proper scoring rules (CRPS, energy, variogram, log, Brier) for NumPy, JAX and PyTorch. Use when scoring ensemble or parametric forecasts in Python, or when a backend= argument or energy_score warns.
+license: CC0-1.0
 metadata:
   package: pypi:scoringrules
   version: "0.12.0"

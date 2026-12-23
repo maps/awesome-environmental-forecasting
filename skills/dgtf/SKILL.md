@@ -1,6 +1,7 @@
 ---
 name: dgtf
 description: dgtf, Bayesian state-space models for count series in R. Use when you model case or event counts with lagged self-excitation, estimate a reproduction number, or want variational and MCMC fits from one call.
+license: CC0-1.0
 metadata:
   package: cran:dgtf
   version: "0.1.1"

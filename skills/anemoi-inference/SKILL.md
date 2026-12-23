@@ -1,6 +1,7 @@
 ---
 name: anemoi-inference
 description: anemoi-inference, ECMWF's runner for Anemoi weather checkpoints. Use when running AIFS or your own Anemoi-trained model, or when older inference code breaks on dates, runners or `input_state`.
+license: CC0-1.0
 metadata:
   package: pypi:anemoi-inference
   version: "0.14.4"

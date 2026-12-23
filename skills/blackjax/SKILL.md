@@ -1,6 +1,7 @@
 ---
 name: blackjax
 description: BlackJAX, samplers and variational inference for log densities written in JAX. Use when you have a JAX log density and want NUTS, MCLMC, SMC or Pathfinder without a modelling language.
+license: CC0-1.0
 metadata:
   package: pypi:blackjax
   version: "1.7.1"

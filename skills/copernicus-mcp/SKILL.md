@@ -1,6 +1,7 @@
 ---
 name: copernicus-mcp
 description: copernicus-mcp, a local MCP server for the Copernicus Climate Data Store and Copernicus Marine. Use when an agent should find, size, download and log ERA5, CAMS, GloFAS or ocean model data itself.
+license: CC0-1.0
 metadata:
   package: pypi:copernicus-mcp
   version: "0.7.2"

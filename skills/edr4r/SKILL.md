@@ -1,6 +1,7 @@
 ---
 name: edr4r
 description: edr4r, an R client for OGC Environmental Data Retrieval servers, returning tibbles and sf. Use when querying stations, points, areas or grids from an EDR endpoint such as the Western Water Datahub.
+license: CC0-1.0
 metadata:
   package: cran:edr4r
   version: "0.1.1"

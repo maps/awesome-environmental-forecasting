@@ -1,6 +1,7 @@
 ---
 name: smooth
 description: smooth, the ADAM family of state-space forecasting models in R. Use when forecasting intermittent counts or demand, or when code calls is.oes() or stores oes objects.
+license: CC0-1.0
 metadata:
   package: cran:smooth
   version: "4.5.2"

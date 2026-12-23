@@ -1,6 +1,7 @@
 ---
 name: vera-forecasting-challenge
 description: VERA Forecasting Challenge, reservoir water-quality forecasts scored daily. Use when getting its targets, or formatting, validating or submitting a forecast for Falling Creek or Beaverdam Reservoir.
+license: CC0-1.0
 metadata:
   package: github:LTREB-reservoirs/vera4castHelpers
   version: "0.1"

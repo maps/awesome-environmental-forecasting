@@ -1,6 +1,7 @@
 ---
 name: mizer
 description: mizer, an R package for size-spectrum models of fish communities. Use when building, calibrating or projecting a multispecies size-spectrum model, or when older mizer code breaks or gives new numbers.
+license: CC0-1.0
 metadata:
   package: cran:mizer
   version: "3.4.0"

@@ -1,6 +1,7 @@
 ---
 name: xbioclim
 description: xbioclim, an R package that computes the 19 bioclimatic variables from monthly temperature and precipitation. Use when a species distribution model needs BIO01 to BIO19 from your own climate rasters or ERA5-Land.
+license: CC0-1.0
 metadata:
   package: cran:xbioclim
   version: "1.0.3"

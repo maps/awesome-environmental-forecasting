@@ -1,6 +1,7 @@
 ---
 name: oceanval
 description: OceanVal, matches ocean model output to observations and writes a validation report. Use when checking NEMO or other NetCDF ocean model runs against gridded or point data.
+license: CC0-1.0
 metadata:
   package: conda-forge:oceanval
   version: "0.7.3"

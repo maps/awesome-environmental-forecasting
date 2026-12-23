@@ -1,6 +1,7 @@
 ---
 name: sktime
 description: sktime, a common Python interface for time-series models. Use when calling update() on a forecaster, pretraining a global model, or fixing sktime code written before 1.0 or 1.3.
+license: CC0-1.0
 metadata:
   package: pypi:sktime
   version: "1.3.0"

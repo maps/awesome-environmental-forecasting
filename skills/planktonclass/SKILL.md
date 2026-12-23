@@ -1,6 +1,7 @@
 ---
 name: planktonclass
 description: planktonclass, a command-line toolkit that trains and serves phytoplankton image classifiers. Use when classifying FlowCam, FlowCyto, ZooScan or PI10 images, or training on your own labelled plankton.
+license: CC0-1.0
 metadata:
   package: pypi:planktonclass
   version: "0.1.5"

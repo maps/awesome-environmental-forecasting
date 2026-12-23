@@ -1,6 +1,7 @@
 ---
 name: toto-2-0
 description: Toto 2.0, Datadog's multivariate zero-shot forecasters. Use when forecasting many related sensor series jointly, or when moving from toto-ts (Toto 1.0) to version 2.
+license: CC0-1.0
 metadata:
   package: pypi:toto-2
   version: "2.0.0"

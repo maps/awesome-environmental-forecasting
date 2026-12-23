@@ -1,6 +1,7 @@
 ---
 name: tsgenerator
 description: TSGenerator, an R package that downloads Copernicus HR-VPP phenology and productivity rasters and extracts polygon time series. Use when you need 10 m vegetation series or season dates in Europe.
+license: CC0-1.0
 metadata:
   package: cran:TSGenerator
   version: "2.0.1"

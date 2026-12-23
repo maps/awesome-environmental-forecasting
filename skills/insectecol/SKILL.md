@@ -1,6 +1,7 @@
 ---
 name: insectecol
 description: insectecol, an R package for insect life tables, bioassays and thermal development. Use when computing two-sex life-table parameters, LC50 values, degree-day constants or emergence dates.
+license: CC0-1.0
 metadata:
   package: cran:insectecol
   version: "1.1.2"

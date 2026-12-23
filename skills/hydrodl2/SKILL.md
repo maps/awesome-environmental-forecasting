@@ -1,6 +1,7 @@
 ---
 name: hydrodl2
 description: hydrodl2, differentiable HBV models as PyTorch modules. Use when training a network to predict HBV parameters or backpropagating through a rainfall-runoff model, for non-commercial work.
+license: CC0-1.0
 metadata:
   package: pypi:hydrodl2
   version: "1.4.1"

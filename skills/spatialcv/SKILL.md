@@ -1,6 +1,7 @@
 ---
 name: spatialcv
 description: spatialcv, scikit-learn splitters for spatial cross-validation in Python. Use when scoring a map model on clustered field samples with block, buffered, environmental, NNDM or kNNDM folds.
+license: CC0-1.0
 metadata:
   package: pypi:spatialcv
   version: "0.2.0"

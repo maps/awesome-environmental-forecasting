@@ -1,6 +1,7 @@
 ---
 name: yug
 description: Yug, Birla AI Labs' 272M-parameter zero-shot forecaster. Use when making probabilistic forecasts of evenly spaced series for non-commercial work, or when Yug forecasts look wrong for the sampling frequency.
+license: CC0-1.0
 metadata:
   package: pypi:yug
   version: "0.1.2"

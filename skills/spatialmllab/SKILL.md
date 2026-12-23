@@ -1,6 +1,7 @@
 ---
 name: spatialmllab
 description: spatialmllab, base R tools for validating prediction maps. Use when making block, buffered or kNNDM folds, mapping the area of applicability, or fitting GWR and multiscale GWR without heavy dependencies.
+license: CC0-1.0
 metadata:
   package: cran:spatialmllab
   version: "0.1.1"

@@ -1,6 +1,7 @@
 ---
 name: timflow
 description: timflow, analytic element groundwater models, steady and transient, for layered aquifers. Use when modelling wells, rivers or pumping tests without a grid, or porting TimML or TTim code.
+license: CC0-1.0
 metadata:
   package: pypi:timflow
   version: "0.5.0"

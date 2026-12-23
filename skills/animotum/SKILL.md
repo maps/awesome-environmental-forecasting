@@ -1,6 +1,7 @@
 ---
 name: animotum
 description: aniMotum, state-space models that clean and regularise animal tracks from Argos, GPS or light loggers. Use when filtering error-prone tracks, estimating move persistence, or fitting several animals together.
+license: CC0-1.0
 metadata:
   package: r-universe:ianjonsen/aniMotum
   version: "1.3-0"

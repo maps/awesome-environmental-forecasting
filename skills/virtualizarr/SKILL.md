@@ -1,6 +1,7 @@
 ---
 name: virtualizarr
 description: VirtualiZarr, opens NetCDF, HDF5 and GRIB archives as one virtual Zarr store without copying data. Use when combining many archive files into a cloud-readable cube or replacing kerchunk scripts.
+license: CC0-1.0
 metadata:
   package: pypi:virtualizarr
   version: "2.8.0"

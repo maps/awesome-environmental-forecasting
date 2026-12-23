@@ -1,6 +1,7 @@
 ---
 name: integratedpopulationmodels-jl
 description: IntegratedPopulationModels.jl, joint models of territory occupancy and capture-recapture data in Julia. Use when you estimate survival from marked animals plus territory surveys, or want a worked population model.
+license: CC0-1.0
 metadata:
   package: julia:IntegratedPopulationModels
   version: "0.1.0"

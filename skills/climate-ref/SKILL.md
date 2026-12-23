@@ -1,6 +1,7 @@
 ---
 name: climate-ref
 description: Climate-REF, the CMIP Rapid Evaluation Framework, which runs ESMValTool, PMP and ILAMB diagnostics over CMIP6 and CMIP7 output. Use when you need to evaluate climate model runs with the `ref` command.
+license: CC0-1.0
 metadata:
   package: pypi:climate-ref
   version: "0.21.0"

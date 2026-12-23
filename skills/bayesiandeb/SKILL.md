@@ -1,6 +1,7 @@
 ---
 name: bayesiandeb
 description: BayesianDEB, an R package that fits dynamic energy budget models in Stan. Use when estimating growth, reproduction or toxicity (DEBtox) parameters with uncertainty from lab data on animals such as earthworms or Daphnia.
+license: CC0-1.0
 metadata:
   package: cran:BayesianDEB
   version: "0.2.1"

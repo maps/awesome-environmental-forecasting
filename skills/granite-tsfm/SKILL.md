@@ -1,6 +1,7 @@
 ---
 name: granite-tsfm
 description: Granite TSFM, IBM's small pretrained time-series models (TTM, PatchTST-FM, FlowState). Use when forecasting quickly on a CPU, fine-tuning a tiny model, or choosing a current Granite checkpoint.
+license: CC0-1.0
 metadata:
   package: pypi:granite-tsfm
   version: "0.3.12"

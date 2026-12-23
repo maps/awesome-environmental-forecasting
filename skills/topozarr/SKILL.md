@@ -1,6 +1,7 @@
 ---
 name: topozarr
 description: topozarr, writes multiscale Zarr pyramids from xarray for web maps. Use when a gridded dataset must display at several zoom levels in a browser, or when appending time steps to such a store.
+license: CC0-1.0
 metadata:
   package: pypi:topozarr
   version: "0.4.4"

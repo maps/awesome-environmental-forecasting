@@ -1,6 +1,7 @@
 ---
 name: nicher
 description: nicheR, an R package that builds virtual species from ellipsoid niches. Use when simulating occurrences with a known niche or sampling bias to test an SDM, or when code from the nicheR website fails on the CRAN version.
+license: CC0-1.0
 metadata:
   package: cran:nicheR
   version: "0.1.0"

@@ -1,6 +1,7 @@
 ---
 name: caretsdm
 description: caretSDM, an R package for species distribution models with caret. Use when fitting SDMs on a grid or river network with caretSDM, or when old scripts pass crs, expect ensembles from predict_sdm, or used MaxEnt.
+license: CC0-1.0
 metadata:
   package: cran:caretSDM
   version: "1.9.7"

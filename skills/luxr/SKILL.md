@@ -1,6 +1,7 @@
 ---
 name: luxr
 description: luxR, underwater light spectra and animal colour vision in R. Use when estimating light, PAR or lux at depth for a water type, or testing whether a fish can tell two colours apart underwater.
+license: CC0-1.0
 metadata:
   package: cran:luxR
   version: "0.2.0"

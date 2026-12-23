@@ -1,6 +1,7 @@
 ---
 name: marginaleffects
 description: marginaleffects, predictions, contrasts and slopes from fitted models in R. Use when you interpret a regression, GAM or Bayesian fit on the response scale, average effects over data, or port code that uses byfun.
+license: CC0-1.0
 metadata:
   package: cran:marginaleffects
   version: "1.0.0"

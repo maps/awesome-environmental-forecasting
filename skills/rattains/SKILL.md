@@ -1,6 +1,7 @@
 ---
 name: rattains
 description: rATTAINS, an R client for EPA's ATTAINS records of assessed, impaired and restored waters. Use when you need Clean Water Act listings, causes of impairment or pollution plans (TMDLs) for US waters.
+license: CC0-1.0
 metadata:
   package: cran:rATTAINS
   version: "1.2.0"

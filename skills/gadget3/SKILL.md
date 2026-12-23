@@ -1,6 +1,7 @@
 ---
 name: gadget3
 description: gadget3, an R package that builds age-length fish population models and compiles them with TMB. Use when writing or fitting a gadget model, or when gadget3 fails to compile or old projection code breaks.
+license: CC0-1.0
 metadata:
   package: cran:gadget3
   version: "1.1-0"

@@ -1,6 +1,7 @@
 ---
 name: ace2-5-era5
 description: ACE2.5-ERA5, Ai2's stochastic climate emulator weights. Use when running calibrated atmosphere ensembles over days to centuries from prescribed sea surface temperature, or replacing ACE2-ERA5.
+license: CC0-1.0
 metadata:
   package: hf:allenai/ACE2.5-ERA5
   version: "2.5"

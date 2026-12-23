@@ -1,6 +1,7 @@
 ---
 name: lightson
 description: lightson, an R package that downloads night-time lights from NASA Black Marble and ISRO Bhuvan and averages them by region. Use when tracking light emissions, electrification or outages by district or country.
+license: CC0-1.0
 metadata:
   package: cran:lightson
   version: "0.2.0"

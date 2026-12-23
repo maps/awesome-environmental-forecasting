@@ -1,6 +1,7 @@
 ---
 name: numpyro
 description: NumPyro, probabilistic programming on JAX. Use when you write or predict from a NumPyro model, especially with deterministic sites in Predictive or the variance of truncated distributions.
+license: CC0-1.0
 metadata:
   package: pypi:numpyro
   version: "0.23.0"

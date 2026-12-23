@@ -1,6 +1,7 @@
 ---
 name: galah
 description: galah, an R package that queries GBIF and the national living atlases with dplyr verbs. Use when counting or downloading species records from the Atlas of Living Australia, NBN, GBIF or another atlas in R.
+license: CC0-1.0
 metadata:
   package: cran:galah
   version: "2.4-1"

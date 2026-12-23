@@ -1,6 +1,7 @@
 ---
 name: inaturalist-api-v2
 description: iNaturalist API v2, the JSON API for iNaturalist observations and taxa. Use when fetching community species observations over HTTP, or moving code from the v1 API.
+license: CC0-1.0
 metadata:
   package: url:https://api.inaturalist.org/v2/docs/
   version: "2"

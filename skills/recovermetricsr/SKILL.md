@@ -1,6 +1,7 @@
 ---
 name: recovermetricsr
 description: RecoverMetricsR, an R package that computes vegetation recovery metrics after fire from yearly spectral-index rasters. Use when mapping recovery time, recovery rate or disturbance size from annual NBR or NDVI.
+license: CC0-1.0
 metadata:
   package: cran:RecoverMetricsR
   version: "0.1.0"

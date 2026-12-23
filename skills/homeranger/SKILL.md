@@ -1,6 +1,7 @@
 ---
 name: homeranger
 description: HomeRangeR, an R package that predicts vertebrate home-range size from body mass. Use when a species has no tracking data and you need a first estimate for a bird, mammal, fish, reptile or turtle.
+license: CC0-1.0
 metadata:
   package: cran:HomeRangeR
   version: "0.1.0"

@@ -1,6 +1,7 @@
 ---
 name: xnc-drought
 description: xnc-drought, Python code for SPI, SPEI, soil-moisture and streamflow drought indices, PET and return levels on large xarray grids. Use when computing standardised drought indices over a gridded record.
+license: CC0-1.0
 metadata:
   package: github:artessen/xnc-drought
   version: "1.0.1"

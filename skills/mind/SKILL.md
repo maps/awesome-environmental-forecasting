@@ -1,6 +1,7 @@
 ---
 name: mind
 description: MIND, a location encoder that turns latitude and longitude into an embedding. Use when a model needs a geographic prior and you have coordinates but no imagery, or need a strong location baseline.
+license: CC0-1.0
 metadata:
   package: github:taylor-geospatial/mind
   version: "0.1.0"

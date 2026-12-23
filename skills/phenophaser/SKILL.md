@@ -1,6 +1,7 @@
 ---
 name: phenophaser
 description: PhenoPhaseR, R scripts that map crop phase dates across Germany at 1 km from weather-service observations and growing degree days. Use when you need gridded sowing, heading or harvest dates for a German crop.
+license: CC0-1.0
 metadata:
   package: github:JKI-GDM/PhenoPhaseR
   version: "1.9.1"

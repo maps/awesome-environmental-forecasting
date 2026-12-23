@@ -1,6 +1,7 @@
 ---
 name: pytmd
 description: pyTMD, ocean, load, solid Earth and pole tide prediction. Use when predicting tide height or currents at points or along a track, removing tides from altimetry, or porting pyTMD 2 code.
+license: CC0-1.0
 metadata:
   package: pypi:pyTMD
   version: "3.1.0"

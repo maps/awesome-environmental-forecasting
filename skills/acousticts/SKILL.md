@@ -1,6 +1,7 @@
 ---
 name: acousticts
 description: acousticTS, an R package of acoustic target-strength models. Use when predicting the echo of a fish, krill or calibration sphere across frequency or tilt with DWBA, KRM, modal-series or T-matrix models.
+license: CC0-1.0
 metadata:
   package: cran:acousticTS
   version: "2.1.0"

@@ -1,6 +1,7 @@
 ---
 name: us-drought-monitor-mcp-server
 description: us-drought-monitor-mcp-server, an MCP server for weekly U.S. Drought Monitor statistics. Use when an agent needs drought severity, history or rankings for a US state, county, watershed or tribal area.
+license: CC0-1.0
 metadata:
   package: npm:@cyanheads/us-drought-monitor-mcp-server
   version: "0.3.1"

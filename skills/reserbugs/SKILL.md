@@ -1,6 +1,7 @@
 ---
 name: reserbugs
 description: reserBUGS, reservoir computing for forecasts of species counts. Use when forecasting insect or other abundance series from climate or vegetation covariates in Python.
+license: CC0-1.0
 metadata:
   package: pypi:reserbugs
   version: "0.1.0"

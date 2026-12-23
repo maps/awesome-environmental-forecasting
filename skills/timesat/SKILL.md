@@ -1,6 +1,7 @@
 ---
 name: timesat
 description: TIMESAT 4 for Python, which fits seasonal curves to satellite time series and returns season start, end and length. Use when extracting phenology from vegetation-index rasters without MATLAB.
+license: CC0-1.0
 metadata:
   package: pypi:timesat
   version: "4.4.1"

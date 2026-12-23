@@ -1,6 +1,7 @@
 ---
 name: stac-mcp
 description: stac-mcp, MCP server for STAC catalogues. Use when an agent should search Planetary Computer, Earth Search or another STAC API for scenes by place, date and cloud cover, or estimate download size.
+license: CC0-1.0
 metadata:
   package: pypi:stac-mcp
   version: "6.5.0"

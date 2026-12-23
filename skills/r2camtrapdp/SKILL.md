@@ -1,6 +1,7 @@
 ---
 name: r2camtrapdp
 description: R2camtrapdp, R package that turns spreadsheets into Camtrap DP packages. Use when publishing camera-trap or acoustic tables as Camtrap DP, or checking a package against its schema in R.
+license: CC0-1.0
 metadata:
   package: cran:R2camtrapdp
   version: "2.1.0"

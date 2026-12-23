@@ -1,6 +1,7 @@
 ---
 name: gedidb
 description: gediDB, a Python client for a public cloud database of GEDI canopy height, cover and biomass footprints. Use when you need GEDI shots for an area without downloading HDF5 granules.
+license: CC0-1.0
 metadata:
   package: pypi:gedidb
   version: "2026.11.19"

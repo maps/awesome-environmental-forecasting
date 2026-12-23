@@ -1,6 +1,7 @@
 ---
 name: bantham
 description: Bantham, digiLab's small pretrained forecasters for physical series, run through ONNX on a CPU. Use when you need the probability that a level, flow or temperature crosses a threshold.
+license: CC0-1.0
 metadata:
   package: pypi:bantham
   version: "0.1.0"

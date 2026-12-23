@@ -1,6 +1,7 @@
 ---
 name: copernicus-land-monitoring-service
 description: Copernicus Land Monitoring Service (CLMS) vegetation, snow, water and land cover layers, now in the Copernicus Data Space catalogue. Use when you need NDVI, LAI, phenology, tree cover, mowing or snow layers for a site.
+license: CC0-1.0
 metadata:
   package: pypi:pystac-client
   version: "none"

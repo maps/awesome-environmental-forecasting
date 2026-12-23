@@ -1,6 +1,7 @@
 ---
 name: icechunk
 description: Icechunk, versioned and transactional storage for Zarr. Use when writing Zarr stores that need commits, branches, time travel or safe appends, or when opening an existing Icechunk repository.
+license: CC0-1.0
 metadata:
   package: pypi:icechunk
   version: "2.6.0"

@@ -1,6 +1,7 @@
 ---
 name: darts
 description: Darts, a Python forecasting library with local, neural and pretrained models. Use when installing Darts, loading saved Darts models, or fixing code written for u8darts or versions before 0.41.
+license: CC0-1.0
 metadata:
   package: pypi:darts
   version: "0.48.1"

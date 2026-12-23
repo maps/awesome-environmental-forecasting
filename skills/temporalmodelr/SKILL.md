@@ -1,6 +1,7 @@
 ---
 name: temporalmodelr
 description: TemporalModelR, an R package for niche models that match each record to the predictors of its own year or season. Use when fitting time-explicit SDMs or finding where suitability rose or fell over time.
+license: CC0-1.0
 metadata:
   package: cran:TemporalModelR
   version: "0.3.0"

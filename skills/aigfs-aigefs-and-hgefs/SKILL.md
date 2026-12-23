@@ -1,6 +1,7 @@
 ---
 name: aigfs-aigefs-and-hgefs
 description: NOAA's operational AI global forecasts, AIGFS (single), AIGEFS (31 members) and HGEFS (62-member hybrid). Use when you need a free 0.25 degree forecast to 16 days or its ensemble mean and spread.
+license: CC0-1.0
 metadata:
   package: url:https://nomads.ncep.noaa.gov/pub/data/nccf/com/aigfs/prod/
   version: "1.1"

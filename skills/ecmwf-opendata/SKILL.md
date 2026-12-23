@@ -1,6 +1,7 @@
 ---
 name: ecmwf-opendata
 description: ecmwf-opendata, ECMWF's Python client for its free IFS and AIFS forecast files. Use when downloading chosen fields, steps or ensemble members from ECMWF open data to GRIB.
+license: CC0-1.0
 metadata:
   package: pypi:ecmwf-opendata
   version: "0.3.35"

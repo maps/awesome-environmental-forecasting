@@ -1,6 +1,7 @@
 ---
 name: biolith
 description: Biolith, a Python package for Bayesian occupancy and abundance models on NumPyro. Use when fitting occupancy, Royle-Nichols or N-mixture models in Python or on a GPU, or when arrays shaped for 0.0.x fail.
+license: CC0-1.0
 metadata:
   package: pypi:biolith
   version: "0.1.0"

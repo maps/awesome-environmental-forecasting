@@ -1,6 +1,7 @@
 ---
 name: ccva
 description: ccva, an R package for climate change vulnerability assessment from species traits. Use when combining exposure, sensitivity and adaptive capacity into scores or classes, including species with missing data.
+license: CC0-1.0
 metadata:
   package: cran:ccva
   version: "0.1.1"

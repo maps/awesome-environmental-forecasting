@@ -1,6 +1,7 @@
 ---
 name: b3gbi
 description: b3gbi, an R package that computes biodiversity indicators from GBIF occurrence cubes. Use when turning a GBIF species occurrence cube into richness, evenness or turnover maps and time series.
+license: CC0-1.0
 metadata:
   package: cran:b3gbi
   version: "1.1.3"

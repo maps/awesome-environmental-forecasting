@@ -1,6 +1,7 @@
 ---
 name: ai-hydro
 description: AI-Hydro (aihydro-tools), an MCP server of hydrology research tools. Use when an agent should delineate a basin from a US river gauge, fetch flow and climate, compute flow signatures or train a runoff model.
+license: CC0-1.0
 metadata:
   package: pypi:aihydro-tools
   version: "2.12.0"

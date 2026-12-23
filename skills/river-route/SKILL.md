@@ -1,6 +1,7 @@
 ---
 name: river-route
 description: river-route, Muskingum routing of runoff through large river networks in Python. Use when turning catchment or gridded runoff into discharge, or moving a river-route 1.x or 2.x config to 3.0.
+license: CC0-1.0
 metadata:
   package: pypi:river-route
   version: "3.0.2"

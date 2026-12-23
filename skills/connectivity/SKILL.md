@@ -1,6 +1,7 @@
 ---
 name: connectivity
 description: connectivity, a CSIRO R package for least-cost habitat connectivity over large rasters. Use when mapping connected habitat, protected-area connectedness (PARC) or climate resilience (BERI) from a condition raster.
+license: CC0-1.0
 metadata:
   package: cran:connectivity
   version: "0.2.0"

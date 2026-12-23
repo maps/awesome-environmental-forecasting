@@ -1,6 +1,7 @@
 ---
 name: async-geotiff
 description: async-geotiff, an asynchronous cloud GeoTIFF reader. Use when fetching many windows or tiles from COGs on S3, GCS, Azure or HTTP concurrently in Python.
+license: CC0-1.0
 metadata:
   package: pypi:async-geotiff
   version: "0.6.0"

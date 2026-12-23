@@ -1,6 +1,7 @@
 ---
 name: inaturalist-mcp-server
 description: inaturalist-mcp-server, an MCP server for iNaturalist sightings, taxa and identifications. Use when an agent should list species seen in an area, chart a season, or check how a sighting was identified.
+license: CC0-1.0
 metadata:
   package: npm:@cyanheads/inaturalist-mcp-server
   version: "0.5.0"

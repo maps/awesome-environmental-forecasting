@@ -1,6 +1,7 @@
 ---
 name: fasster
 description: fasster, a fable model whose seasonal pattern switches between groups. Use when sub-daily series behave differently on weekdays, weekends, holidays or seasons, in R.
+license: CC0-1.0
 metadata:
   package: cran:fasster
   version: "0.2.0"

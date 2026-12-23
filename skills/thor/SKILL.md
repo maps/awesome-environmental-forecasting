@@ -1,6 +1,7 @@
 ---
 name: thor
 description: THOR, an ESA-funded Earth observation backbone for Sentinel-1, -2 and -3 from 10 m to 1 km. Use when fusing Sentinel-3 with finer sensors, or when labels are few and you want to choose the patch size.
+license: CC0-1.0
 metadata:
   package: github:FM4CS/thor_terratorch_ext
   version: "0.3.0"

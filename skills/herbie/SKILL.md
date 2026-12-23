@@ -1,6 +1,7 @@
 ---
 name: herbie
 description: Herbie, a Python package that finds NOAA, ECMWF and other forecast GRIB2 files in cloud archives and reads chosen fields into xarray. Use when pulling past or current HRRR, GFS, RRFS, IFS or AIFS fields.
+license: CC0-1.0
 metadata:
   package: pypi:herbie-data
   version: "2026.11.0"

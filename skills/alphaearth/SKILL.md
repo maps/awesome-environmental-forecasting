@@ -1,6 +1,7 @@
 ---
 name: alphaearth
 description: alphaearth, an R package that finds and fetches AlphaEarth satellite embeddings. Use when downloading or streaming the annual 10 m tiles in R, or passing them to sits or stars.
+license: CC0-1.0
 metadata:
   package: github:spatial-tools/alphaearth
   version: "0.1.1"

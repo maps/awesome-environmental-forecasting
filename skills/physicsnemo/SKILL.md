@@ -1,6 +1,7 @@
 ---
 name: physicsnemo
 description: PhysicsNeMo, NVIDIA's PyTorch framework for physics AI models. Use when training weather, downscaling or diffusion models with it, or fixing imports written for version 1 or for `modulus`.
+license: CC0-1.0
 metadata:
   package: pypi:nvidia-physicsnemo
   version: "2.3.0"

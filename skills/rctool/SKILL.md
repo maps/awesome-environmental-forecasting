@@ -1,6 +1,7 @@
 ---
 name: rctool
 description: rCTOOL, an R version of the C-TOOL model of soil organic carbon turnover in topsoil and subsoil. Use when simulating farm soil carbon stocks month by month from residue and manure inputs.
+license: CC0-1.0
 metadata:
   package: cran:rCTOOL
   version: "3.1.0"

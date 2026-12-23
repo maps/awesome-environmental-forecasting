@@ -1,6 +1,7 @@
 ---
 name: foundationforecast
 description: FoundationForecast, one Python API over about 20 pretrained forecasting models. Use when comparing Chronos, TimesFM, Toto, TiRex, T0, Timestral and others on your data, or cross-validating them together.
+license: CC0-1.0
 metadata:
   package: pypi:foundationforecast
   version: "0.1.26"

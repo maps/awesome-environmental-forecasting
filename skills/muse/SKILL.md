@@ -1,6 +1,7 @@
 ---
 name: muse
 description: muse, power, trend and seasonal state-space models with several error sources, in R. Use when a structural model should choose its own Box-Cox power, or handle gaps and outliers in one fit.
+license: CC0-1.0
 metadata:
   package: cran:muse
   version: "0.1.2"

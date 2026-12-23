@@ -1,6 +1,7 @@
 ---
 name: flocker
 description: flocker, an R package for occupancy models in Stan with brms formulas. Use when fitting occupancy with smooths or random effects, two-level occupancy, or augmented multi-species models written for flocker 1.0.
+license: CC0-1.0
 metadata:
   package: cran:flocker
   version: "1.1-0"

@@ -1,6 +1,7 @@
 ---
 name: duckdb-stac
 description: duckdb-stac, a DuckDB extension that searches STAC catalogues with SQL. Use when listing collections or finding satellite scenes by area, date and cloud cover from DuckDB.
+license: CC0-1.0
 metadata:
   package: duckdb:stac
   version: "0.5.0"

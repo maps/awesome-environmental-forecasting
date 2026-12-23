@@ -1,6 +1,7 @@
 ---
 name: msetool
 description: MSEtool, an R package for fisheries management strategy evaluation. Use when building an operating model, writing or testing a management procedure, or running older openMSE code on version 4.
+license: CC0-1.0
 metadata:
   package: cran:MSEtool
   version: "4.0.0"

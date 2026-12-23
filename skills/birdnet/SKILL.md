@@ -1,6 +1,7 @@
 ---
 name: birdnet
 description: birdnet, Python package that runs BirdNET 3.0, BirdNET 2.4 and Perch v2 on audio. Use when detecting species or extracting embeddings from recordings in code, or listing species expected at a place and week.
+license: CC0-1.0
 metadata:
   package: pypi:birdnet
   version: "1.8.0"

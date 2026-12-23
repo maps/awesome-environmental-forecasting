@@ -1,6 +1,7 @@
 ---
 name: pangeo-fish
 description: pangeo-fish, a Python package that locates fish from archival tags by matching temperature and depth to an ocean model. Use when geolocating a tagged fish, or when results from an earlier release need redoing.
+license: CC0-1.0
 metadata:
   package: pypi:pangeo-fish
   version: "2026.12.0"

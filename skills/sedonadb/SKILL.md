@@ -1,6 +1,7 @@
 ---
 name: sedonadb
 description: SedonaDB, a spatial SQL engine in one process. Use when running spatial joins or zonal statistics over GeoParquet and rasters in Python without a Spark cluster.
+license: CC0-1.0
 metadata:
   package: pypi:sedonadb
   version: "0.5.0"

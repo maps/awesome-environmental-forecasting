@@ -1,6 +1,7 @@
 ---
 name: worldmet
 description: worldmet, an R package that imports NOAA hourly and daily station weather (GHCN and the older ISD). Use when getting surface weather for a site in R, for openair or model input, or replacing `importNOAA()`.
+license: CC0-1.0
 metadata:
   package: cran:worldmet
   version: "1.2.0"

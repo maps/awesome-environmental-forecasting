@@ -1,6 +1,7 @@
 ---
 name: ediutils
 description: EDIutils, an R client for the Environmental Data Initiative repository, home of LTER data. Use when searching, downloading or publishing ecological data packages, or when EDI requests return a 403 error.
+license: CC0-1.0
 metadata:
   package: cran:EDIutils
   version: "3.0.1"

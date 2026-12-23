@@ -1,6 +1,7 @@
 ---
 name: bacpipe
 description: bacpipe, one interface to about 27 bioacoustic models with clustering, probing and a dashboard. Use when comparing embeddings from BirdNET, Perch, BirdMAE, bat or whale models on the same recordings.
+license: CC0-1.0
 metadata:
   package: pypi:bacpipe
   version: "1.3.6"

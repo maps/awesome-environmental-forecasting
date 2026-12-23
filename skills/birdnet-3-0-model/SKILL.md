@@ -1,6 +1,7 @@
 ---
 name: birdnet-3-0-model
 description: BirdNET 3.0 weights for sound recordings, 11,709 animal species and 16 other sounds. Use when choosing or upgrading a bird sound model, setting BirdNET thresholds, or checking whether BirdNET may be used commercially.
+license: CC0-1.0
 metadata:
   package: zenodo:24362980
   version: "3.0.1"

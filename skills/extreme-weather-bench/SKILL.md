@@ -1,6 +1,7 @@
 ---
 name: extreme-weather-bench
 description: Extreme Weather Bench (extremeweatherbench), which scores weather forecasts on 329 heat waves, freezes, cyclones, atmospheric rivers and storms. Use when testing a weather model on high-impact events.
+license: CC0-1.0
 metadata:
   package: pypi:extremeweatherbench
   version: "1.1.1"

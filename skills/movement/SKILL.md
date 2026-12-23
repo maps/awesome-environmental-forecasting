@@ -1,6 +1,7 @@
 ---
 name: movement
 description: movement, a Python package for animal pose and trajectory data on xarray. Use when loading DeepLabCut, SLEAP or similar tracks, cleaning them, computing speed or path metrics, or updating code written for 0.17 or earlier.
+license: CC0-1.0
 metadata:
   package: pypi:movement
   version: "0.18.0"

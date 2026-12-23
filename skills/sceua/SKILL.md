@@ -1,6 +1,7 @@
 ---
 name: sceua
 description: sceua, an R optimiser running Shuffled Complex Evolution (SCE-UA) in Rust. Use when calibrating a hydrological model in R by global search, or replacing a slow R SCE-UA.
+license: CC0-1.0
 metadata:
   package: cran:sceua
   version: "0.1.1"

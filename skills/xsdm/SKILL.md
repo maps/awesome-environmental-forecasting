@@ -1,6 +1,7 @@
 ---
 name: xsdm
 description: xsdm, an R package that fits a species niche from yearly climate series using stochastic demography. Use when year-to-year climate variability should shape the range model, or when simulating a virtual species.
+license: CC0-1.0
 metadata:
   package: cran:xsdm
   version: "1.0.2"

@@ -1,6 +1,7 @@
 ---
 name: cell2firer
 description: Cell2FireR, R wrapper and Shiny app for the Cell2Fire cellular fire-spread simulator. Use when running many ignition or weather scenarios over a fuel raster from R.
+license: CC0-1.0
 metadata:
   package: github:fpirotti/Cell2FireR
   version: "0.0.0.9820"

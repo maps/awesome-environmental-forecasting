@@ -1,6 +1,7 @@
 ---
 name: pywatershed
 description: pywatershed, the USGS PRMS/NHM hydrologic model in Python. Use when running PRMS processes from control and parameter files, simulating stream temperature, or moving 2.x code to 3.0.
+license: CC0-1.0
 metadata:
   package: pypi:pywatershed
   version: "3.0.0"

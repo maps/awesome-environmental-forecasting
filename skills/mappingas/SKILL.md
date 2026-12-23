@@ -1,6 +1,7 @@
 ---
 name: mappingas
 description: mappingAS, an R package that screens species against IUCN Criterion B from occurrence points. Use when estimating EOO, AOO, locations and habitat loss for a preliminary Red List category.
+license: CC0-1.0
 metadata:
   package: cran:mappingAS
   version: "1.13.2"

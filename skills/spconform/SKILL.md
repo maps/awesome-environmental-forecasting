@@ -1,6 +1,7 @@
 ---
 name: spconform
 description: spconform, R conformal prediction intervals for spatial and space-time data. Use when putting intervals on kriging, interpolation or areal predictions from sf, sp or coordinate data.
+license: CC0-1.0
 metadata:
   package: cran:spconform
   version: "0.2.0"

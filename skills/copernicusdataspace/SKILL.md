@@ -1,6 +1,7 @@
 ---
 name: copernicusdataspace
 description: CopernicusDataspace, an R package that searches and downloads Sentinel data from the Copernicus Data Space. Use when finding Sentinel scenes in R, downloading single bands, or calling Sentinel Hub.
+license: CC0-1.0
 metadata:
   package: cran:CopernicusDataspace
   version: "0.0.5"

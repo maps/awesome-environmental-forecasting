@@ -1,6 +1,7 @@
 ---
 name: geoparquet
 description: GeoParquet 2.0, the specification for vector data in Parquet. Use when writing or checking GeoParquet files, choosing a version, or meeting native GEOMETRY columns.
+license: CC0-1.0
 metadata:
   package: github:opengeospatial/geoparquet
   version: "2.0.0"

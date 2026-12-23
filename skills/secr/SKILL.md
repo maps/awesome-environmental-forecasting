@@ -1,6 +1,7 @@
 ---
 name: secr
 description: secr, an R package for spatially explicit capture-recapture. Use when estimating animal density from trap, camera or DNA detections at known locations, or when mask rasters stop working in secr 5.6.
+license: CC0-1.0
 metadata:
   package: cran:secr
   version: "5.6.1"

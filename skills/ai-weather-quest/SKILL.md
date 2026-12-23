@@ -1,6 +1,7 @@
 ---
 name: ai-weather-quest
 description: AI Weather Quest, ECMWF competition for sub-seasonal AI forecasts. Use when preparing, submitting or scoring forecasts for days 19 to 32, MJO phases or tropical storm days with AI-WQ-package.
+license: CC0-1.0
 metadata:
   package: pypi:AI-WQ-package
   version: "3.37"

@@ -1,6 +1,7 @@
 ---
 name: rcolapi
 description: rcolapi, an R client for the Catalogue of Life and ChecklistBank. Use when checking species names, synonyms, classification or distribution in R, or replacing deprecated rgbif name functions.
+license: CC0-1.0
 metadata:
   package: cran:rcolapi
   version: "0.0.2"

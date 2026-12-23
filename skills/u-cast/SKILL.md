@@ -1,6 +1,7 @@
 ---
 name: u-cast
 description: U-Cast, a probabilistic 1.5 degree global weather model with checkpoints and training code. Use when you need a cheap ensemble baseline to run or retrain on WeatherBench 2 data.
+license: CC0-1.0
 metadata:
   package: github:Rose-STL-Lab/u-cast
   version: "0.1.0"

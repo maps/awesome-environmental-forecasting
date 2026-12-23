@@ -1,6 +1,7 @@
 ---
 name: pygbif
 description: pygbif, the Python client for GBIF species occurrences and names. Use when matching taxon names, searching or downloading GBIF records from Python, or when old code passes numeric GBIF taxon keys.
+license: CC0-1.0
 metadata:
   package: pypi:pygbif
   version: "0.7.0"

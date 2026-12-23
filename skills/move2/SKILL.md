@@ -1,6 +1,7 @@
 ---
 name: move2
 description: move2, an R package for animal tracking data built on sf. Use when reading Movebank files, downloading Movebank or Zenodo tracks, computing speed and distance, or replacing the older move package.
+license: CC0-1.0
 metadata:
   package: cran:move2
   version: "0.6.0"

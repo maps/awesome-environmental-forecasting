@@ -1,6 +1,7 @@
 ---
 name: obisclient-jl
 description: OBISClient.jl, a Julia client for the Ocean Biodiversity Information System. Use when fetching marine species records, their licences and citations, or the OBIS bulk export from Julia.
+license: CC0-1.0
 metadata:
   package: julia:OBISClient
   version: "0.1.0"

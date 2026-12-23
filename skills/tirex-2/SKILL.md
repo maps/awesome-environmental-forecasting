@@ -1,6 +1,7 @@
 ---
 name: tirex-2
 description: TiRex-2, NXAI's 82M-parameter zero-shot forecaster for one or many targets. Use when forecasting with past and known-future covariates under an Apache-2.0 licence, or when TiRex-2 fails to compile on a CPU.
+license: CC0-1.0
 metadata:
   package: pypi:tirex-2
   version: "0.5.0"

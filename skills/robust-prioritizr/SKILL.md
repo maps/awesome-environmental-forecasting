@@ -1,6 +1,7 @@
 ---
 name: robust-prioritizr
 description: robust.prioritizr, an R add-on to prioritizr for uncertain inputs. Use when a reserve plan must meet its targets across several climate projections or species distribution models.
+license: CC0-1.0
 metadata:
   package: cran:robust.prioritizr
   version: "1.1.0"

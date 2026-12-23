@@ -1,6 +1,7 @@
 ---
 name: sf
 description: sf, vector geometry in R. Use when comparing two layers row by row, moving counts or densities between polygons and grids, or fixing sf code that broke after an update.
+license: CC0-1.0
 metadata:
   package: cran:sf
   version: "1.1-4"

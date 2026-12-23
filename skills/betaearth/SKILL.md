@@ -1,6 +1,7 @@
 ---
 name: betaearth
 description: BetaEarth, an open emulator of AlphaEarth embeddings for Sentinel scenes. Use when you need AlphaEarth-like features for a date range the annual product lacks, or without Earth Engine.
+license: CC0-1.0
 metadata:
   package: pypi:betaearth
   version: "0.2.5"

@@ -1,6 +1,7 @@
 ---
 name: bayesrtmb
 description: BayesRTMB, Stan-like Bayesian models written in R on top of RTMB. Use when you want NUTS, MAP or variational fits without a C++ compile step, or a quick mixed model, t test or factor analysis with posteriors.
+license: CC0-1.0
 metadata:
   package: cran:BayesRTMB
   version: "0.5.1"

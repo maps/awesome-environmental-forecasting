@@ -1,6 +1,7 @@
 ---
 name: rerddap
 description: rerddap, an R client that searches ERDDAP servers and downloads gridded or tabular ocean and climate data. Use when pulling satellite, buoy or model data from an ERDDAP server in R.
+license: CC0-1.0
 metadata:
   package: cran:rerddap
   version: "1.3.1"

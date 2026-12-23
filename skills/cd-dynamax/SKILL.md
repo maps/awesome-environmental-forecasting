@@ -1,6 +1,7 @@
 ---
 name: cd-dynamax
 description: cd-dynamax, state-space models with continuous-time dynamics and discrete observations in JAX. Use when observations arrive at irregular times and you need filtering, smoothing, forecasts or parameter fits.
+license: CC0-1.0
 metadata:
   package: pypi:cd-dynamax
   version: "0.6.0"

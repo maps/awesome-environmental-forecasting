@@ -1,6 +1,7 @@
 ---
 name: phylospatial
 description: phylospatial, an R package that maps phylogenetic diversity and endemism. Use when testing whether diversity or endemism is high or low against a null model, or when rechecking ps_rand results from before 1.7.0.
+license: CC0-1.0
 metadata:
   package: cran:phylospatial
   version: "1.7.0"

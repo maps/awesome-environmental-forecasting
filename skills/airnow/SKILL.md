@@ -1,6 +1,7 @@
 ---
 name: airnow
 description: airnow, an R client for US EPA AirNow air-quality readings and forecasts. Use when fetching current AQI, monitor readings or AQI forecasts in the United States, or when get_airnow_conditions warns or fails.
+license: CC0-1.0
 metadata:
   package: cran:airnow
   version: "0.2.0"

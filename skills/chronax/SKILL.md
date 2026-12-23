@@ -1,6 +1,7 @@
 ---
 name: chronax
 description: Chronax, statistical forecasting models in JAX. Use when a JAX workflow needs ARIMA, ETS, Theta, TBATS or GARCH forecasts on a GPU or TPU, or when a model from its README fails to import.
+license: CC0-1.0
 metadata:
   package: pypi:chronax
   version: "0.1.1"

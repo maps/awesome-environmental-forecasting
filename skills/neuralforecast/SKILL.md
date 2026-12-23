@@ -1,6 +1,7 @@
 ---
 name: neuralforecast
 description: NeuralForecast, Nixtla's neural forecasting models with one interface. Use when training NHITS, TFT or similar, tuning Auto models on GPUs, or loading checkpoints saved before 3.3.
+license: CC0-1.0
 metadata:
   package: pypi:neuralforecast
   version: "3.4.1"

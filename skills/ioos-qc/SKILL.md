@@ -1,6 +1,7 @@
 ---
 name: ioos-qc
 description: ioos_qc, QARTOD quality-control tests for ocean and coastal sensor data. Use when flagging spikes, flat lines or out-of-range values in buoy, mooring, glider or gauge time series.
+license: CC0-1.0
 metadata:
   package: pypi:ioos-qc
   version: "3.1.1"

@@ -1,6 +1,7 @@
 ---
 name: dynamic-world-pytorch
 description: Dynamic World in PyTorch, a port of Google's 10 m land-cover model. Use when classifying your own Sentinel-2 L1C scenes offline, or fine-tuning the model outside TensorFlow and Earth Engine.
+license: CC0-1.0
 metadata:
   package: github:calebrob6/dynamic_world_pytorch
   version: "none"

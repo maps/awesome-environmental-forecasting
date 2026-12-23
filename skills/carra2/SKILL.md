@@ -1,6 +1,7 @@
 ---
 name: carra2
 description: CARRA2, the Copernicus pan-Arctic reanalysis at 2.5 km for 1986 to 2025. Use when ERA5 is too coarse for Arctic or sub-Arctic weather, snow, sea ice or wind over a study area.
+license: CC0-1.0
 metadata:
   package: pypi:cdsapi
   version: "none"

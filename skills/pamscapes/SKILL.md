@@ -1,6 +1,7 @@
 ---
 name: pamscapes
 description: PAMscapes, R summaries and plots for passive acoustic monitoring soundscapes and detections. Use when plotting hybrid millidecade or octave levels, detection timelines with effort, or loading Makara exports.
+license: CC0-1.0
 metadata:
   package: cran:PAMscapes
   version: "0.17.2"

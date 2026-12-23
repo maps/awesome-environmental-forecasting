@@ -1,6 +1,7 @@
 ---
 name: healda
 description: HealDA, NVIDIA's neural data assimilation from raw weather observations to a global analysis. Use when making a 0.25 degree analysis without a numerical first guess, or training on NNJA observations.
+license: CC0-1.0
 metadata:
   package: github:NVlabs/HealDA
   version: "0.2.0"

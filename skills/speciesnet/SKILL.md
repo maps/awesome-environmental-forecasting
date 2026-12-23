@@ -1,6 +1,7 @@
 ---
 name: speciesnet
 description: SpeciesNet, Google's open camera-trap classifier for about 2,000 animal labels worldwide. Use when naming species in camera-trap images, or when code that reads SpeciesNet output stops working.
+license: CC0-1.0
 metadata:
   package: pypi:speciesnet
   version: "5.0.6"

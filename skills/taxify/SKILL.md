@@ -1,6 +1,7 @@
 ---
 name: taxify
 description: taxify, an R package that matches species names offline to Catalogue of Life, GBIF, WFO, WoRMS and others. Use when cleaning long name lists, resolving synonyms, or joining traits by accepted name.
+license: CC0-1.0
 metadata:
   package: cran:taxify
   version: "0.7.1"

@@ -1,6 +1,7 @@
 ---
 name: phenology-jl
 description: Phenology.jl, a Julia package that predicts budbreak and bloom dates from temperature. Use when fitting degree-day or chilling-and-forcing models to observed dates, or combining several into an ensemble.
+license: CC0-1.0
 metadata:
   package: github:cropbox/Phenology.jl
   version: "0.1.0"

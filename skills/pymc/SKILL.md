@@ -1,6 +1,7 @@
 ---
 name: pymc
 description: PyMC 6, probabilistic programming in Python. Use when you write, sample or predict from a PyMC model, or port PyMC 5 code that expects InferenceData, MutableData or the old sampler defaults.
+license: CC0-1.0
 metadata:
   package: pypi:pymc
   version: "6.5.1"

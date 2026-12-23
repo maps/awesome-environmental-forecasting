@@ -1,6 +1,7 @@
 ---
 name: sbi
 description: sbi 0.28, simulation-based inference with neural networks in PyTorch. Use when you have a simulator and no likelihood and want NPE, NLE or NRE posteriors, or port sbi code that uses SNPE or density_estimator strings.
+license: CC0-1.0
 metadata:
   package: pypi:sbi
   version: "0.28.1"

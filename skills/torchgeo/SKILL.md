@@ -1,6 +1,7 @@
 ---
 name: torchgeo
 description: TorchGeo, PyTorch datasets, samplers, models and training tasks for geospatial data. Use when training on rasters and labels with different grids, sampling image time series, or updating pre-0.10 code.
+license: CC0-1.0
 metadata:
   package: pypi:torchgeo
   version: "0.10.1"

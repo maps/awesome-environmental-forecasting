@@ -1,6 +1,7 @@
 ---
 name: getcrucldata
 description: getCRUCLdata, an R package that loads CRU CL 2.0, a global 10-minute grid of average monthly climate for 1961-1990. Use when you need a global climate normal in R, or when a script calls `get_CRU_stack()` or `get_CRU_df()`.
+license: CC0-1.0
 metadata:
   package: cran:getCRUCLdata
   version: "2.0.0"

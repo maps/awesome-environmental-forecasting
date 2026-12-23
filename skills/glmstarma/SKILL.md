@@ -1,6 +1,7 @@
 ---
 name: glmstarma
 description: glmSTARMA, an R package for space-time autoregressive models of counts and other non-Gaussian series. Use when forecasting case counts, sightings or rates over a fixed set of areas with spatial weight matrices.
+license: CC0-1.0
 metadata:
   package: cran:glmSTARMA
   version: "1.2.0"

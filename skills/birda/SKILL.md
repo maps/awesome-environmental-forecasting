@@ -1,6 +1,7 @@
 ---
 name: birda
 description: birda, a single-binary command line for bird sound detection with BirdNET 2.4 and Perch v2, written in Rust. Use when running detection without Python, on a server, or from another program through JSON.
+license: CC0-1.0
 metadata:
   package: github:tphakala/birda
   version: "1.8.1"

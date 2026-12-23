@@ -1,6 +1,7 @@
 ---
 name: hydrocan
 description: hydrocan, an R package for provincial and utility river gauges in Canada. Use when reading flow or level from Quebec, Hydro-Quebec, British Columbia or Hakai stations that tidyhydat does not cover.
+license: CC0-1.0
 metadata:
   package: cran:hydrocan
   version: "0.0.3"

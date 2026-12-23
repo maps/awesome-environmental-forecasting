@@ -1,6 +1,7 @@
 ---
 name: geozarr-toolkit
 description: geozarr-toolkit, builds and validates GeoZarr attributes in Python. Use when a Zarr store needs CRS and transform metadata, or when checking a store against the GeoZarr conventions.
+license: CC0-1.0
 metadata:
   package: pypi:geozarr-toolkit
   version: "0.1.2"

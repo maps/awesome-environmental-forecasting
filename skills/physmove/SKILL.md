@@ -1,6 +1,7 @@
 ---
 name: physmove
 description: PhysMove, an R package of movement and space-use metrics from statistical physics. Use when computing displacement scaling, step-length distributions, radius of gyration, entropy or predictability from satellite tracks.
+license: CC0-1.0
 metadata:
   package: cran:PhysMove
   version: "1.2.5"

@@ -1,6 +1,7 @@
 ---
 name: spmodel
 description: spmodel, an R package for spatial linear and generalised linear models. Use when fitting or kriging point or areal data with splm() or spglm(), or comparing results across spmodel versions.
+license: CC0-1.0
 metadata:
   package: cran:spmodel
   version: "0.15.0"

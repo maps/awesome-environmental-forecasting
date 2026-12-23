@@ -1,6 +1,7 @@
 ---
 name: evgmrf
 description: evgmrf, an R package for extremes on a grid with smoothly varying GEV or GPD parameters. Use when mapping return levels from gridded rainfall or temperature maxima, or from climate model output.
+license: CC0-1.0
 metadata:
   package: cran:evgmrf
   version: "0.1.0"

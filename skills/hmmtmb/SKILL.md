@@ -1,6 +1,7 @@
 ---
 name: hmmtmb
 description: hmmTMB, hidden Markov models in R with mgcv-style smooths and random effects. Use when finding behavioural states in tracks or sensor series, or forecasting a series that switches between states.
+license: CC0-1.0
 metadata:
   package: cran:hmmTMB
   version: "2.0.0"

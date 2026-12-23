@@ -1,6 +1,7 @@
 ---
 name: auk
 description: auk, the R package that filters the eBird Basic Dataset text files. Use when extracting species, dates or regions from an eBird download, or building presence-absence data from complete checklists.
+license: CC0-1.0
 metadata:
   package: cran:auk
   version: "0.10.0"

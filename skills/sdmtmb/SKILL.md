@@ -1,6 +1,7 @@
 ---
 name: sdmtmb
 description: sdmTMB, an R package for spatial and spatiotemporal species models. Use when fitting survey catch or presence data, computing abundance indices, or updating sdmTMB code written before 1.2.0.
+license: CC0-1.0
 metadata:
   package: cran:sdmTMB
   version: "1.2.0"

@@ -1,6 +1,7 @@
 ---
 name: tabpfn-time-series
 description: TabPFN-TS, zero-shot forecasting through the TabPFN tabular model. Use when known-future covariates such as weather forecasts or calendars drive the series, or timestamps are irregular.
+license: CC0-1.0
 metadata:
   package: pypi:tabpfn-time-series
   version: "1.4.0"

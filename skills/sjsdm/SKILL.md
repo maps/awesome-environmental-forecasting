@@ -1,6 +1,7 @@
 ---
 name: sjsdm
 description: sjSDM, an R package for fast joint species distribution models on CPU or GPU. Use when modelling many species with associations, or when an sjSDM script sets up Python or reloads a model saved before 1.1.0.
+license: CC0-1.0
 metadata:
   package: cran:sjSDM
   version: "1.1.0"

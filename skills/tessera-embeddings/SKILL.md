@@ -1,6 +1,7 @@
 ---
 name: tessera-embeddings
 description: TESSERA v1.1, annual 128-band land embeddings at 10 m for 2017 to 2025. Use when choosing an openly licensed embedding dataset, or opening the TESSERA Zarr store without its Python client.
+license: CC0-1.0
 metadata:
   package: url:https://source.coop/tessera/tessera
   version: "1.1"

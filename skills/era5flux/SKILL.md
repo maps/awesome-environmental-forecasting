@@ -1,6 +1,7 @@
 ---
 name: era5flux
 description: ERA5Flux, an R package that downloads ERA5-Land for AmeriFlux tower sites, aligns the two and fills tower gaps. Use when gap-filling air temperature, solar radiation or precipitation at a flux tower.
+license: CC0-1.0
 metadata:
   package: cran:ERA5Flux
   version: "1.0.0"

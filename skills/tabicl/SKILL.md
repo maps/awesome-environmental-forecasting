@@ -1,6 +1,7 @@
 ---
 name: tabicl
 description: TabICL, an open pretrained model for tables with a scikit-learn interface. Use when you want TabPFN-style regression, classification or forecasting with BSD-licensed weights and no login.
+license: CC0-1.0
 metadata:
   package: pypi:tabicl
   version: "2.2.1"

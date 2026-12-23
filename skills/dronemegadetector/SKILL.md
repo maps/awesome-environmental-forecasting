@@ -1,6 +1,7 @@
 ---
 name: dronemegadetector
 description: DroneMegaDetector, RF-DETR detector for mammals, people and vehicles in drone imagery. Use when finding or counting animals in aerial survey photos or video.
+license: CC0-1.0
 metadata:
   package: github:ConservationDronesAI/DroneMegaDetector
   version: "1.1"

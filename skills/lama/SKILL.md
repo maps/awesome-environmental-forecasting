@@ -1,6 +1,7 @@
 ---
 name: lama
 description: LaMa 3, hidden Markov, semi-Markov and state-space models by maximum likelihood in R. Use when you fit HMMs to movement or ecological series with RTMB, or port code that calls make_matrices or forward_s.
+license: CC0-1.0
 metadata:
   package: cran:LaMa
   version: "3.1.0"

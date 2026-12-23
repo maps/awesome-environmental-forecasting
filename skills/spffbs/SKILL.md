@@ -1,6 +1,7 @@
 ---
 name: spffbs
 description: spFFBS, an R package for Bayesian dynamic models of several outcomes at fixed sites over time. Use when forecasting multivariate space-time data and averaging over covariance settings instead of running MCMC.
+license: CC0-1.0
 metadata:
   package: cran:spFFBS
   version: "1.0-1"

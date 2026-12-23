@@ -1,6 +1,7 @@
 ---
 name: dataretrieval-python
 description: dataretrieval for Python, which downloads USGS streamflow, groundwater and water-quality data. Use when fetching gauge records in Python or replacing nwis.get_dv, get_iv and other nwis calls.
+license: CC0-1.0
 metadata:
   package: pypi:dataretrieval
   version: "1.5.0"

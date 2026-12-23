@@ -1,6 +1,7 @@
 ---
 name: pymc-forecast
 description: pymc-forecast, forecasting on top of PyMC models. Use when you write your own Bayesian time-series model and want the train and forecast split, rolling backtests and CRPS handled for you.
+license: CC0-1.0
 metadata:
   package: pypi:pymc-forecast
   version: "0.4.0"

@@ -1,6 +1,7 @@
 ---
 name: fable
 description: fable, forecasting models for tsibbles in R. Use when fitting ARIMA, ETS or ARFIMA to many tidy series, especially series with missing values.
+license: CC0-1.0
 metadata:
   package: cran:fable
   version: "0.5.0"

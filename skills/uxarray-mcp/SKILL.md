@@ -1,6 +1,7 @@
 ---
 name: uxarray-mcp
 description: uxarray-mcp, an MCP server for unstructured climate and ocean model grids (MPAS, ICON, E3SM, UGRID, HEALPix). Use when an agent should inspect, average, compare, remap or plot such a mesh.
+license: CC0-1.0
 metadata:
   package: pypi:uxarray-mcp
   version: "2026.11.1"

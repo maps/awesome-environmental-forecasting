@@ -1,6 +1,7 @@
 ---
 name: zarr-python
 description: zarr-python 3, chunked array storage. Use when creating, sharding or reading Zarr arrays in Python, porting zarr 2 code, or handling codec errors.
+license: CC0-1.0
 metadata:
   package: pypi:zarr
   version: "3.4.2"

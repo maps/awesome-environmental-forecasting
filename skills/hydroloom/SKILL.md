@@ -1,6 +1,7 @@
 ---
 name: hydroloom
 description: hydroloom, a USGS R package for river network topology. Use when ordering a network, adding stream order or level paths, accumulating downstream, indexing gauges to flowlines, or replacing nhdplusTools.
+license: CC0-1.0
 metadata:
   package: cran:hydroloom
   version: "1.3.0"

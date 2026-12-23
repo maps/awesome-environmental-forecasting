@@ -1,6 +1,7 @@
 ---
 name: ceh-biomonitoring
 description: ceh-biomonitoring, UKCEH command line and R package for bird, bat and light-trap moth pipelines. Use when taking recorder or camera-trap files from detection to expert checks and a site report.
+license: CC0-1.0
 metadata:
   package: github:NERC-CEH/ceh-biomonitoring
   version: "0.5.10"

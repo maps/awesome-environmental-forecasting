@@ -1,6 +1,7 @@
 ---
 name: gbif-range
 description: gbif.range, an R package that builds range maps from GBIF records and ecoregions. Use when a species has no expert range map, or when downloading many GBIF records without credentials.
+license: CC0-1.0
 metadata:
   package: cran:gbif.range
   version: "1.9.2"

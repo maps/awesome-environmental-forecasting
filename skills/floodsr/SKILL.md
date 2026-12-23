@@ -1,6 +1,7 @@
 ---
 name: floodsr
 description: floodsr, a command line tool that sharpens coarse flood depth rasters 16 times with a DEM and a pretrained network. Use when downscaling a flood depth grid, for example 32 m to 2 m.
+license: CC0-1.0
 metadata:
   package: pypi:floodsr
   version: "0.2.0"

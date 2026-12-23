@@ -1,6 +1,7 @@
 ---
 name: copernicus-marine-toolbox
 description: copernicusmarine, the client for Copernicus Marine ocean data such as GLORYS12 currents, waves and biogeochemistry. Use when subsetting or opening ocean model or satellite data by box, polygon, depth and date.
+license: CC0-1.0
 metadata:
   package: pypi:copernicusmarine
   version: "2.5.3"

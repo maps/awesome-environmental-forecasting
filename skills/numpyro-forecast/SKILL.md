@@ -1,6 +1,7 @@
 ---
 name: numpyro-forecast
 description: numpyro-forecast, Bayesian forecasting with plain NumPyro models. Use when you write a time-series model in NumPyro and want horizon handling, backtests and CRPS, or are moving off pyro.contrib.forecast.
+license: CC0-1.0
 metadata:
   package: pypi:numpyro-forecast
   version: "0.5.1"

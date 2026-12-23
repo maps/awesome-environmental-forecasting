@@ -1,6 +1,7 @@
 ---
 name: aifs-single-v2
 description: AIFS Single v2, ECMWF's operational deterministic AI weather model with ocean waves. Use when running one 15-day global forecast from open data, or updating code written for AIFS Single 1.0 or 1.1.
+license: CC0-1.0
 metadata:
   package: hf:ecmwf/aifs-single-2.0
   version: "2.0"

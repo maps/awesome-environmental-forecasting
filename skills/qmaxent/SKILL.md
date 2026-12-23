@@ -1,6 +1,7 @@
 ---
 name: qmaxent
 description: QMaxent, a QGIS plugin that runs Maxent-style species distribution models through elapid. Use when someone wants a point-and-click SDM inside QGIS 3.44 with spatial cross-validation and survey-site selection.
+license: CC0-1.0
 metadata:
   package: qgis:qmaxent
   version: "0.2.1"

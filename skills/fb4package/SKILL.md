@@ -1,6 +1,7 @@
 ---
 name: fb4package
 description: fb4package, Fish Bioenergetics 4.0 as an R package. Use when estimating how much a fish ate from its growth, or simulating growth from ration, temperature and diet in a script instead of the FB4 Shiny app.
+license: CC0-1.0
 metadata:
   package: cran:fb4package
   version: "2.1.0"

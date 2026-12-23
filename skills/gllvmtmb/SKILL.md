@@ -1,6 +1,7 @@
 ---
 name: gllvmtmb
 description: gllvmTMB, an R package for latent-variable models of many species or traits at once. Use when estimating species or trait correlations, ordinations or joint species distributions from wide or long data.
+license: CC0-1.0
 metadata:
   package: cran:gllvmTMB
   version: "0.9.1"

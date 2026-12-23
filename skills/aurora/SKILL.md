@@ -1,6 +1,7 @@
 ---
 name: aurora
 description: Aurora, Microsoft's Earth system forecast model. Use when making weather, wave or air-quality forecasts with Aurora weights, or when you need its hourly steps or ensemble from version 1.5.
+license: CC0-1.0
 metadata:
   package: pypi:microsoft-aurora
   version: "2.0.1"

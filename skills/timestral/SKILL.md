@@ -1,6 +1,7 @@
 ---
 name: timestral
 description: Timestral, Mistral AI's zero-shot forecaster for one or many series with covariates. Use when forecasting without training, on a CPU, or with drivers known over the horizon such as weather forecasts.
+license: CC0-1.0
 metadata:
   package: github:mistralai/timestral
   version: "1.0.0"

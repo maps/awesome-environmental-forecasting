@@ -1,6 +1,7 @@
 ---
 name: ebirdst
 description: ebirdst, the R package for eBird Status and Trends rasters, ranges and trends. Use when you need modelled bird abundance, occurrence, range polygons or population trends for a species.
+license: CC0-1.0
 metadata:
   package: cran:ebirdst
   version: "4.2023.0"

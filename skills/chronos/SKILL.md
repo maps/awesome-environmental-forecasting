@@ -1,6 +1,7 @@
 ---
 name: chronos
 description: Chronos, Amazon's pretrained forecasters. Use when making zero-shot forecasts with covariates from a dataframe, forecasting a horizon's peak or total, or updating Chronos-2, Bolt or T5 code.
+license: CC0-1.0
 metadata:
   package: pypi:chronos-forecasting
   version: "3.0.0"

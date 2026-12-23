@@ -1,6 +1,7 @@
 ---
 name: skforecast-ai
 description: skforecast-ai, a rule-based forecasting assistant with an MCP server. Use when you want a validated baseline forecast plus the skforecast script behind it, or forecasting tools for a coding agent.
+license: CC0-1.0
 metadata:
   package: pypi:skforecast-ai
   version: "0.6.0"

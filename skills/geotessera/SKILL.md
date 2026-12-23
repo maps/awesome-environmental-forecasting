@@ -1,6 +1,7 @@
 ---
 name: geotessera
 description: geotessera, the Python reader for TESSERA satellite embeddings. Use when sampling TESSERA at points, reading a region or patch, exporting GeoTIFFs, or replacing the old tile downloads.
+license: CC0-1.0
 metadata:
   package: pypi:geotessera
   version: "0.11.1"
