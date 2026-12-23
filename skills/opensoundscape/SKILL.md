@@ -11,7 +11,7 @@ metadata:
 
 0.13.0 makes spectrograms with torchaudio, so values, features and scores differ from 0.12: recompute everything in a project rather than mixing versions. Models saved earlier load with their old preprocessing, and `use_legacy_spectrogram=True` keeps it for new ones. `CNN` now requires `sample_rate`.
 
-Repeat any localisation done before 0.13.4 with `algorithm="gillette"`, which gave wrong positions, or with `soundfinder` defaults, which could pick the wrong solution.
+Repeat any localisation done before 0.13.4. `least_squares`, the default, often stopped far from the solution, `gillette` gave wrong positions, and `soundfinder` could pick the wrong one of two candidates.
 
 ```python
 # pip install opensoundscape

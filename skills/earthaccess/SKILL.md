@@ -11,7 +11,7 @@ metadata:
 
 Version 1.0.0 needs Python 3.12 or newer. `open()`, `download()` and `virtualize()` now read over HTTPS everywhere. Inside AWS us-west-2, pass `access="s3"` for direct bucket access; region detection was removed, and an S3 call takes granules from one provider at a time.
 
-`search_data()` returns a `GranuleResults` object. It loops, indexes and passes to `open()` like a list; use `list(results)` where a real list is needed, and `results.to_gdf()` for footprints. The query classes are now `DataGranulesQuery` and `DataCollectionsQuery`. `open()` and `download()` raise an error when any granule lacks a link for the chosen access. Searching works without a login; reading needs a free Earthdata account, from `~/.netrc` or `EARTHDATA_USERNAME` and `EARTHDATA_PASSWORD`.
+`search_data()` returns a `GranuleResults` object. It loops, indexes and passes to `open()` like a list; use `list(results)` where a real list is needed, and `results.to_gdf()` for footprints, which needs `earthaccess[geopandas]`. The query classes are now `DataGranulesQuery` and `DataCollectionsQuery`. `open()` and `download()` raise an error when any granule lacks a link for the chosen access. Searching works without a login; reading needs a free Earthdata account, from `~/.netrc` or `EARTHDATA_USERNAME` and `EARTHDATA_PASSWORD`.
 
 ```python
 # pip install earthaccess

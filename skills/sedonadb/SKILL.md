@@ -9,7 +9,7 @@ metadata:
   example: ran
 ---
 
-SedonaDB runs inside Python with no Spark or Java. Install `"sedonadb[geopandas]"`, because `to_pandas()` needs GeoPandas, pyarrow and geoarrow-pyarrow and returns a GeoDataFrame.
+SedonaDB runs inside Python with no Spark or Java. Install `"sedonadb[geopandas]"`, because `to_pandas()` needs GeoPandas, pyarrow and geoarrow-pyarrow. It returns a GeoDataFrame when the result has a geometry column and a plain DataFrame otherwise.
 
 ```python
 import sedonadb

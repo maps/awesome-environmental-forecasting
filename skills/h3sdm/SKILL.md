@@ -11,7 +11,7 @@ metadata:
 
 Every step works on an `sf` grid keyed by `h3_address`. `h3sdm_extract_num()` takes area-weighted means of raster layers, and models are ordinary parsnip specifications.
 
-Refit anything made with earlier versions. Before 0.1.8 `final_model` was trained on the first fold only, and 0.1.8 mixed projected and degree coordinates when the input was projected. Area-of-applicability results for GAMs also changed in 0.1.9.
+Refit anything made with earlier versions. Before 0.1.8 `final_model` was fitted to the first fold's training set only (four fifths of the data with `v = 5`), and 0.1.8 mixed projected and degree coordinates when the input was projected. Area-of-applicability results for GAMs also changed in 0.1.9.
 
 Use `h3sdm_pa_from_records()` for your own points. `h3sdm_pres()` downloads records for a species name instead, and `h3sdm_pa()` then adds pseudo-absences from its result plus the predictors.
 

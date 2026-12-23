@@ -13,7 +13,7 @@ Needs no key. The six tools are `erddap_list_servers`, `erddap_search_datasets`,
 
 Three things go wrong in 0.1.3. Pass `response_format: "json"` to both data tools, because the default markdown table comes back with empty cells. Leave `stride` at 1, because any other value makes ERDDAP answer HTTP 400; ask for a smaller box to cut the size. Pass `server_url` on every info and data call, although the README examples omit it.
 
-Variable names are case sensitive (`WVHT`), so read them from `erddap_get_dataset_info` first. A wrong name returns text saying the server may be unavailable. JSON output stops at `max_records`, 2000 by default, and sets `truncated`.
+Variable names are case sensitive (`WVHT`), so read them from `erddap_get_dataset_info` first. A wrong name returns text saying the server may be unavailable. `erddap_get_tabledap_data` returns at most `limit` rows, 1000 by default, and still reports `truncated: false`, so raise `limit` and treat a result of exactly `limit` rows as cut short. JSON output also stops at `max_records`, 2000 by default, and that cut does set `truncated`.
 
 ```sh
 claude mcp add erddap -- uvx erddap-mcp

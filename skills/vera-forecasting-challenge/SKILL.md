@@ -11,7 +11,7 @@ metadata:
 
 Forecast 1 day to 10 years ahead for `fcre`, `bvre` or the stream `tubr`. Read variable names from the target file, because the web page lists only some of them; `WaterLevel_m_mean` was added in October 2026. Focal depths are 1.6 m at `fcre` and 1.5 m at `bvre`, and `depth_m` is `NA` for variables without a depth.
 
-Every forecast needs uncertainty: a listed `family` with its parameters, or `ensemble`. A `model_id` containing `example` needs no registration and is left out of analyses. When the validator returns `TRUE`, `vera4castHelpers::submit(f)` uploads the file; pass `first_submission = FALSE` after the first one. It uploads without a further prompt.
+Every forecast needs uncertainty: a listed `family` with its parameters, or `ensemble`. A `model_id` containing `example` needs no registration and is left out of analyses. When the validator returns `TRUE`, `vera4castHelpers::submit(f)` uploads the file; pass `first_submission = FALSE` after the first one. It uploads without a further prompt. Give `submit()` a path with a folder in it, because a bare file name makes it write to the root of the disk and fail.
 
 ```r
 # remotes::install_github("LTREB-reservoirs/vera4castHelpers")
@@ -23,7 +23,7 @@ fc <- data.frame(project_id = "vera4cast", model_id = "rw_example", datetime = t
   reference_datetime = today, duration = "P1D", site_id = "fcre", depth_m = 1.6,
   family = "normal", parameter = fc$parameter, variable = "Temp_C_mean",
   prediction = ifelse(fc$parameter == "mu", last, 0.5 * sqrt(fc$h)))
-f <- paste0("daily-", today, "-rw_example.csv"); write.csv(fc, f, row.names = FALSE)
+f <- file.path(tempdir(), paste0("daily-", today, "-rw_example.csv")); write.csv(fc, f, row.names = FALSE)
 vera4castHelpers::forecast_output_validator(f)
 ```
 

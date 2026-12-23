@@ -18,7 +18,8 @@ library(openaq)
 places <- list_locations(parameters_id = 2, radius = 10000,
                          coordinates = c(latitude = -18.90848, longitude = 47.53751))
 sensors <- list_location_sensors(places$id[1])
-daily <- list_sensor_measurements(sensors$id[1], data = "days",
+pm25 <- sensors$id[sensors$parameters_id == 2]        # a site has one sensor per pollutant
+daily <- list_sensor_measurements(pm25[1], data = "days",
                                   datetime_from = as.Date("2024-06-01"),
                                   datetime_to = as.Date("2024-06-30"), limit = 100)
 ```

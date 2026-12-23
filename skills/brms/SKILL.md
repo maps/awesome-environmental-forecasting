@@ -9,7 +9,7 @@ metadata:
   example: ran
 ---
 
-Since 2.24.0 `backend = "stanli"` fits a model with no compile step, which suits sessions without a C++ toolchain and short models that you change often. The stanli package is not on CRAN: install its binary from `https://seantalts.r-universe.dev`. A source install does need a compiler and takes long. This backend refuses OpenCL and `future`, and its Pathfinder runs a single path. Set it for a session with `options(brms.backend = "stanli")`; the other choices are `"rstan"` and `"cmdstanr"`.
+Since 2.24.0 `backend = "stanli"` fits a model with no compile step, which suits sessions without a C++ toolchain and short models that you change often. The stanli package comes from `https://seantalts.r-universe.dev`. On macOS and Windows add `type = "binary"`. On Linux that address gives source, which needs a compiler and takes long; ready-made Linux binaries exist only for Ubuntu 26.04, at the address in stanli's [teaching guide](https://github.com/seantalts/stanli/blob/main/docs/teaching.md#linux-labs). This backend refuses OpenCL and `future`, and its Pathfinder runs a single path. Set it for a session with `options(brms.backend = "stanli")`; the other choices are `"rstan"` and `"cmdstanr"`.
 
 `posterior_predict` gained `output`, which returns `"probability"`, `"pit"`, `"density"` or `"quantile"` (with `p`) in place of random draws. Version 2.24 also adds the `ordbeta` family for data in the closed unit interval.
 

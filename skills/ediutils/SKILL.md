@@ -9,7 +9,7 @@ metadata:
   example: read
 ---
 
-Reading now needs a key as well. Without one, search, revision lists and file names all returned "403 Forbidden, Public Access not authorized" when we tried them, although the README asks for a login only to upload. Create a free profile and key at auth.edirepository.org, then set `EDI_API_KEY` or call `login(key = "...")`. This needs EDIutils 3.0.0 or newer.
+Reading now needs a key as well. Without one, search, revision lists and file names all failed with HTTP 403 (public access not authorised) when we tried them, although the README asks for a login only to upload. Create a free profile and key at auth.edirepository.org, then set `EDI_API_KEY` or call `login(key = "...")`. This needs EDIutils 3.0.0 or newer.
 
 A package id is `scope.identifier.revision`, such as "knb-lter-cap.691.2", and each revision is fixed, so ask for the newest. `read_data_entity()` returns raw bytes to pass to your reader. Functions that took a distinguished name, such as `list_user_data_packages()`, now take the EDI-ID from your profile page, and `create_dn()` no longer works. Test uploads with `env = "staging"`.
 

@@ -23,6 +23,6 @@ risk_ratio(fit, climate = scen, n_draws = 300, seed = 1)
 
 `longlat = TRUE` is the default and measures great-circle kilometres from longitude and latitude, so set it to `FALSE` for projected coordinates. Climate covariates shift the location through spatially varying coefficients and the log-scale through constant ones; the shape is one value for all sites.
 
-Fit `type = "global"` and `type = "stationary"` as baselines, then compare them with `cv_svcgev()`. The model uses a Laplace approximation in TMB and holds hyperparameters at their posterior mode.
+Fit `type = "global"` and `type = "stationary"` as baselines, then compare them with `cv_svcgev()`. The model uses a Laplace approximation in TMB, and its intervals include the uncertainty of the hyperparameters.
 
 Docs: https://cran.r-project.org/web/packages/svcGEV/vignettes/svcGEV.html

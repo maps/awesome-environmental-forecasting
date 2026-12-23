@@ -15,7 +15,7 @@ On 0.1.0 (CRAN): `build_ellipsoid(range = )` with default `cl = 0.99`; `sample_d
 
 On 0.2.0 (GitHub): `build_ellipsoid(ranges = )` with default `cl = 0.95`; `sample_data(n = )` with `"uniform"` in place of `"random"`; `virtual_data(sampling = "centroid" or "edge")`. Set `cl` yourself so results match across versions.
 
-`predict()` returns `suitability` without a cut-off. Ask for `suitability_truncated = TRUE` and sample from the `suitability_trunc` layer to keep points inside the ellipsoid. Sampling uses `seed = 1` by default, so change it for each replicate.
+`predict()` returns `suitability` without a cut-off. Ask for `suitability_truncated = TRUE` and sample from the `suitability_trunc` layer to keep points inside the ellipsoid. On 0.1.0 sampling uses `seed = 1` by default, so change it for each replicate; on 0.2.0 the default is `NULL`, so set one to repeat a result.
 
 ```r
 install.packages("nicheR")

@@ -9,7 +9,7 @@ metadata:
   example: ran
 ---
 
-`crps_logs_score(forecast, target)` joins the two tables and returns CRPS, log score and summary quantiles per forecast. It needs `model_id`, `reference_datetime`, `site_id`, `datetime`, `family`, `variable`, `parameter` and `prediction`.
+`crps_logs_score(forecast, target)` joins the two tables and returns CRPS, log score and summary quantiles per forecast. It needs `site_id`, `datetime`, `family`, `variable`, `parameter` and `prediction`; add `model_id` and `reference_datetime` when the table holds several models or start dates, so they are scored apart.
 
 Since December 2026, `family = "quantile"` takes one row per level, with the level in `parameter`; its log score is `NA`. Reinstall before scoring beta forecasts, because earlier builds never passed `shape2`. In the output, `quantile90` and `quantile10` are the 95% and 5% points. The challenge pages do not list the quantile family yet, so submit an ensemble or a listed distribution, checked with `neon4cast::forecast_output_validator()` from `eco4cast/neon4cast`. NEON targets are at `https://sdsc.osn.xsede.org/bio230014-bucket01/challenges/targets/project_id=neon4cast/duration=P1D/aquatics-targets.csv.gz`; the address in the neon4cast README no longer answers.
 

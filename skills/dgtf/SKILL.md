@@ -9,7 +9,7 @@ metadata:
   example: ran
 ---
 
-Fits Hawkes, distributed-lag, Koyck and autoregressive count models with Poisson or negative binomial observations. `dgtf()` takes `method = "hva"` (hybrid variational, the default), `"mcmc"` or `"vb"`.
+Fits Hawkes, distributed-lag, Koyck and autoregressive count models with Poisson or negative binomial observations. `dgtf()` takes `method = "hva"` (hybrid variational, the default; `"vb"` means the same) or `"mcmc"`.
 
 A parameter is estimated only if it appears in `dgtf_prior()`. Everything left out stays fixed at the value in the model object, without a message. Match `control` to the method: `vb_control()` for the variational fits, `mcmc_control()` for MCMC. `summary(fit)` prints a convergence check for the variational run; raise `iter` when it reports no clear stabilization. Forecast a fit with `dgtf_forecast_fit()`, whose interval is fixed at 95%; ask for `return_samples = TRUE` to compute others.
 

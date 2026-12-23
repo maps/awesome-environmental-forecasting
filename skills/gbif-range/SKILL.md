@@ -11,7 +11,7 @@ metadata:
 
 Reach for gbif.range over `rgbif::occ_search()` when a species has more than 100,000 records: `get_gbif()` tiles the query, needs no GBIF account and filters as it goes. It then clips clusters of points to the ecoregions they fall in, which gives a range without fitting an SDM.
 
-The default filters are strict. Preserved specimens are left out of `basis`, duplicates and absences are removed, and records less precise than `grain = 100` km are dropped. Add `"PRESERVED_SPECIMEN"` to `basis` for plants or historical ranges.
+The default filters are strict. Preserved specimens are left out of `basis`, duplicates and absences are removed, and so are records whose stated uncertainty exceeds half of `grain` (100 km by default, so 50 km) or whose coordinates are whole degrees. Records with no stated uncertainty stay. Add `"PRESERVED_SPECIMEN"` to `basis` for plants or historical ranges.
 
 `get_range()` returns an object whose map is in `rangeOutput`, as a `SpatVector` unless you set `format`. `read_ecoreg()` downloads about 50 MB for `eco_terra`. For a citable DOI, call `get_doi()`, which does need a GBIF login.
 
