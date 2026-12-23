@@ -29,4 +29,4 @@ model.run(finalize=True)
 
 The project ships a full migration guide: https://github.com/DOI-USGS/pywatershed/blob/develop/version_migration_guides/v2_to_v3.md
 
-Docs: https://pywatershed.readthedocs.io
+Docs: https://github.com/DOI-USGS/pywatershed/tree/main/examples

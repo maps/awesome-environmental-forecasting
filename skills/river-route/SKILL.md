@@ -23,4 +23,4 @@ rr.Router(conf).route()          # out/discharge_runoff.zarr, variable Q in m3/s
 
 The network table needs `riverId`, `nextRiverId` (-1 at outlets), `muskingumK` in seconds, `muskingumX`, `riverIndex` and `upstreamCount`, with rows in depth-first order, headwaters first. Runoff files hold `catchment_runoff(riverId, time)` with a `units` attribute of `m3`, `m` or `mm`, and `catchment_area` in m2, in the same river order. `examples/migrate_v2_to_v3.py` in the repository converts version 2 inputs.
 
-Docs: https://river-route.code.hales.app
+Docs: https://github.com/rileyhales/river-route/tree/main/docs

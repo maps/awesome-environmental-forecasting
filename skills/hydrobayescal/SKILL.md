@@ -1,0 +1,28 @@
+---
+name: hydrobayescal
+description: HydroBayesCal, Bayesian calibration of TELEMAC, OpenFOAM and Delft3D models with a Gaussian process surrogate. Use when calibrating roughness or sediment parameters of a slow hydrodynamic model.
+metadata:
+  package: pypi:hydrobayescal
+  version: "1.16.0"
+  checked: "2026-12-23"
+  example: read
+---
+
+Install with `pip install hydrobayescal`; the import name is `hydroBayesCal`. The solver itself must already run on the machine. Development and testing are on Linux.
+
+```python
+import hydroBayesCal as hbc
+
+print(hbc.available_drivers())
+hbc.copy_driver("bal_telemac.py", "my_case")
+hbc.copy_driver("config_Telemac.py", "my_case")
+# edit my_case/config_Telemac.py, then in a TELEMAC shell:
+#   python bal_telemac.py --config config_Telemac.py
+df = hbc.extract_results("r2d.slf", variable="WATER DEPTH", x=[371522.5], y=[5345152.0])
+```
+
+The config file holds the paths, solver settings, parameter ranges, measurement file and sampling sizes. `init_runs` is the first design and `max_runs` the total number of solver runs.
+
+Several releases change results, so pin the version for a study. Since 1.16.0 one relative `measurement_error` is no longer applied to targets measured from a datum, such as `WATER LEVEL` or `BED ELEVATION`: fill their `<target>_ERROR` column. Set `sampling["random_seed"]` to repeat a run. Since 1.14 emulator inputs are scaled by default.
+
+Docs: https://hydrobayescal.readthedocs.io
