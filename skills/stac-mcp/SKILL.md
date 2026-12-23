@@ -1,0 +1,19 @@
+---
+name: stac-mcp
+description: stac-mcp, MCP server for STAC catalogues. Use when an agent should search Planetary Computer, Earth Search or another STAC API for scenes by place, date and cloud cover, or estimate download size.
+metadata:
+  package: pypi:stac-mcp
+  version: "6.5.0"
+  checked: "2026-12-23"
+  example: ran
+---
+
+Every tool searches the Microsoft Planetary Computer unless you pass `catalog_url`, for example `https://earth-search.aws.element84.com/v1`. Collection ids differ between catalogues, so call `search_collections` on the one you use.
+
+`search_items` takes `collections`, `bbox` (west, south, east, north), `datetime`, `query`, `intersects`, `ids`, `sortby`, `fields` and `limit`. Text replies name the items and assets only; set `output_format: "json"` for links and paging. For Planetary Computer files set `sign_assets: true`, since most links are refused without a signature. `estimate_data_size` reports how much a search would load before you fetch it. `get_capabilities` shows whether a catalogue supports sorting or filters. The server searches; read the files with rasterio or odc-stac.
+
+```sh
+claude mcp add stac -- uvx stac-mcp
+```
+
+Docs: https://github.com/BnJam/stac-mcp
