@@ -3,7 +3,7 @@ name: rivretrieve
 description: RivRetrieve, a Python package for discharge, stage and water temperature from 43 river agencies. Use when finding gauges and downloading river observations across countries in one format.
 metadata:
   package: pypi:rivretrieve
-  version: "0.3.0"
+  version: "0.3.1"
   checked: "2026-12-23"
   example: ran
 ---
