@@ -39,7 +39,7 @@ ENTRY = re.compile(
     r"- \[(?P<name>[^\]]+)\]\((?P<link>https?://\S+)\) - (?P<what>[^|]+)\. \| (?P<status>New|Changed: [^|]+) \| "
     r"(?P<version>[^|]+), (?P<date>\d{4}-\d\d-\d\d) \| (?P<licence>[^|]+) \| (?P<install>[^|]+) \| "
     r"login: (?P<login>[^|]+) \| skill: (?P<skill>`[a-z0-9-]+`|none \([a-z ]+\))")
-MOVED = re.compile(r"- .+ - .+\. \| use \[.+\]\(https?://\S+\) \| \[source\]\(https?://\S+\)")
+MOVED = re.compile(r"- .+ - .+\. \| use [^|]+ \| \[source\]\(https?://\S+\)")
 LINK = re.compile(r"https?://[^\s<>`\"']+")
 
 
@@ -51,7 +51,7 @@ def read_readme(text):
             section = line[3:]
         if section in (None, "Contents", "Contributing", "Skills", "Licence") or not line.startswith("- "):
             continue
-        if section == "Moved and retired":
+        if section == "Moved, retired or not yet out":
             if not MOVED.fullmatch(line):
                 errors.append(f"README line {n}: not in the moved format")
         elif m := ENTRY.fullmatch(line):

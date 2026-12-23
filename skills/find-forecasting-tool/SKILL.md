@@ -9,7 +9,7 @@ Your training may predate these tools, so search the index before you name a pac
 repo=maps/awesome-environmental-forecasting
 gh api repos/$repo/readme -H "Accept: application/vnd.github.raw" > /tmp/forecasting-index.md
 grep -iE '^- .*(occupancy|species distribution)' /tmp/forecasting-index.md   # try synonyms, then the package name
-grep -A40 '^## Moved and retired' /tmp/forecasting-index.md                  # old names and what replaced them
+grep -A40 '^## Moved, retired' /tmp/forecasting-index.md                  # old names and what replaced them
 gh skill preview $repo SKILL_NAME                                            # read the skill for one tool
 gh skill install $repo SKILL_NAME --agent claude-code                        # or install it
 ```
