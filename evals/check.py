@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.10"
-# dependencies = ["pyyaml"]
+# dependencies = ["certifi", "pyyaml"]
 # ///
 """Check the README index and its skills against each other and against the registries.
 
@@ -19,6 +19,7 @@ import concurrent.futures as cf
 import json
 import os
 import re
+import ssl
 import subprocess
 import sys
 import threading
@@ -28,6 +29,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
+import certifi
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -129,6 +131,7 @@ def offline(root):
 
 
 TOKEN = os.environ.get("GITHUB_TOKEN")
+TLS = ssl.create_default_context(cafile=certifi.where())
 GATES = {}
 LOCK = threading.Lock()
 
@@ -145,14 +148,14 @@ def request(url, method="GET"):
     for wait in (2, 10, 40, 0):
         with gate:
             try:
-                with urllib.request.urlopen(urllib.request.Request(url, headers=headers, method=method), timeout=45) as r:
+                with urllib.request.urlopen(urllib.request.Request(url, headers=headers, method=method), timeout=45, context=TLS) as r:
                     return r.status, b"" if method == "HEAD" else r.read(8_000_000)
             except urllib.error.HTTPError as err:
                 status = err.code
                 if status not in (429, 500, 502, 503, 504):
                     return status, b""
             except Exception as err:
-                status = f"no answer ({type(err).__name__})"
+                status = f"no answer ({getattr(err, 'reason', err)})"
         time.sleep(wait)
     return status, b""
 
@@ -235,7 +238,8 @@ def bad_link(url):
     status, _ = request(url, "HEAD")
     if status != 200:
         status, _ = request(url)
-    if isinstance(status, int) and status < 400:
+    # An API address given without its parameters answers 400 or 422, which shows it is there.
+    if isinstance(status, int) and (status < 400 or status in (400, 422)):
         return url, None, False
     if status in (401, 403, 405, 406, 429):
         return url, None, True
@@ -265,7 +269,8 @@ def main():
         for _, body in chosen.values():
             prose = re.sub(r"```.*?```", "", body, flags=re.S)
             urls |= {u.rstrip(".,;:").removesuffix(")") if u.count("(") < u.count(")") else u.rstrip(".,;:") for u in LINK.findall(prose)}
-        urls = {u for u in urls if "{" not in u and "localhost" not in u}
+        urls = {re.sub(r"(github\.com/[^/]+/[^/@]+)@.*", r"\1", u) for u in urls  # git+https://...@tag
+                if "{" not in u and not re.match(r"https?://(localhost|127\.)", u)}
         with cf.ThreadPoolExecutor(16) as pool:
             registry = pool.map(lambda kv: (kv[0], *in_registry(*kv[1])), packages.items())
             answers = pool.map(bad_link, sorted(urls))

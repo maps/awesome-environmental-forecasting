@@ -28,4 +28,4 @@ The published GeoTIFFs are stored bottom-up. With version 0.1.1 and GDAL 3.8, pa
 
 Values stay as signed 8-bit integers. Decode them with `sign(v) * (v / 127.5)^2`, treating -128 as missing, or pass the raster to `aeflab::embedding_matrix(r, raw = TRUE)`. `as_cube(tiles, to = "stars")` and `as_vrt()` stream without downloading. Call functions with `alphaearth::`, because `search` and `download` are common names.
 
-Docs: https://m3nin0-labs.github.io/alphaearth/
+Docs: https://github.com/spatial-tools/alphaearth

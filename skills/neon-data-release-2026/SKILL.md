@@ -2,7 +2,7 @@
 name: neon-data-release-2026
 description: NEON RELEASE-2026, the fixed, citable version of NEON's ecological data. Use when a study needs NEON data that will not change, when citing NEON, or when code asks for an older airborne release.
 metadata:
-  package: cran:neonUtilities
+  package: url:https://www.neonscience.org/data-samples/data-management/data-revisions-releases/release-2026
   version: "2026"
   checked: "2026-12-23"
   example: read

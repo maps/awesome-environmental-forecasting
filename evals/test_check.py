@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.10"
-# dependencies = ["pyyaml"]
+# dependencies = ["certifi", "pyyaml"]
 # ///
 """Prove that check.py catches each fault it claims to: uv run evals/test_check.py"""
 import tempfile

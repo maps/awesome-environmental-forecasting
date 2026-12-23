@@ -2,7 +2,7 @@
 name: nisar-l-band-products
 description: NISAR, free L-band radar from NASA and ISRO for biomass, wetlands, soil moisture and ground motion. Use when cloud or canopy defeats Sentinel-1 or optical data, or when you need repeat radar from 2026 on.
 metadata:
-  package: pypi:asf_search
+  package: url:https://asf.alaska.edu/notices/nisar-l-band-data-now-publicly-available/
   version: "1"
   checked: "2026-12-23"
   example: ran
