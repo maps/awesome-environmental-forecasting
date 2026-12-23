@@ -12,6 +12,11 @@ Every entry needs a skill except three kinds, whose lines end `skill: none (<kin
 benchmark (it scores tools), list (a page to read) and skill pack (it already is skills).
 Every skill needs an entry, except those in STANDALONE.
 
+A link that is wrong fails the check: the page is missing (404, 410) or the host name does
+not exist. A server that is down or slow (5xx, 408, a timeout, a dropped connection) is
+retried with growing waits and then listed as a warning, which does not fail the check.
+A warning means the link was not checked, so run the check again later.
+
 Set GITHUB_TOKEN, or sign in with `gh`, to raise GitHub's rate limit.
 """
 import argparse
@@ -19,6 +24,7 @@ import concurrent.futures as cf
 import json
 import os
 import re
+import socket
 import ssl
 import subprocess
 import sys
@@ -136,8 +142,25 @@ GATES = {}
 LOCK = threading.Lock()
 
 
+WAITS = (2, 10, 40)  # seconds between tries
+TIMEOUT = 45
+
+
+class Outage(Exception):
+    """A registry could not be asked, so its answer is unknown."""
+
+
+def down(status):
+    """True when the status says the server is down or slow, which says nothing about the link."""
+    if isinstance(status, int):
+        return status == 408 or status >= 500
+    return status.startswith("no answer")
+
+
 def request(url, method="GET", limit=None):
-    """Return (status, body). Retries when a server asks us to slow down."""
+    """Return (status, body). Status is an HTTP code, "no such host" or "no answer (reason)".
+
+    A busy, failing or silent server is tried again after each wait in WAITS."""
     host = urllib.parse.urlsplit(url).netloc
     with LOCK:
         gate = GATES.setdefault(host, threading.Semaphore(4))
@@ -145,23 +168,34 @@ def request(url, method="GET", limit=None):
     if TOKEN and host == "api.github.com":
         headers["Authorization"] = f"Bearer {TOKEN}"
     status = "no answer"
-    for wait in (2, 10, 40, 0):
+    for wait in (*WAITS, None):
         with gate:
             try:
-                with urllib.request.urlopen(urllib.request.Request(url, headers=headers, method=method), timeout=45, context=TLS) as r:
+                with urllib.request.urlopen(urllib.request.Request(url, headers=headers, method=method), timeout=TIMEOUT, context=TLS) as r:
                     return r.status, b"" if method == "HEAD" else r.read(limit)
             except urllib.error.HTTPError as err:
                 status = err.code
-                if status not in (429, 500, 502, 503, 504):
+                err.close()
+                if status != 429 and not down(status):
                     return status, b""
             except Exception as err:
-                status = f"no answer ({getattr(err, 'reason', err)})"
-        time.sleep(wait)
+                reason = getattr(err, "reason", err)
+                status = "no such host" if isinstance(reason, socket.gaierror) else f"no answer ({reason})"
+        if wait is not None:
+            time.sleep(wait)
     return status, b""
 
 
+def fetch(url, limit=None):
+    """request() for a registry: raise Outage when the server is down, slow or rate-limiting."""
+    status, body = request(url, limit=limit)
+    if status == 429 or down(status):
+        raise Outage(f"{url} answers {status}")
+    return status, body
+
+
 def get_json(url):
-    status, body = request(url)
+    status, body = fetch(url)
     return json.loads(body) if status == 200 else None
 
 
@@ -176,7 +210,7 @@ def in_registry(package, version):
     elif kind == "cran":
         if d := get_json(f"https://crandb.r-pkg.org/{name}/all"):
             versions, latest = set(d["versions"]), d["latest"]
-        status, body = request(f"https://cran.r-project.org/web/packages/{name}/DESCRIPTION")
+        status, body = fetch(f"https://cran.r-project.org/web/packages/{name}/DESCRIPTION")
         if status != 200:
             return f"{package} is not on CRAN today", None
         latest = re.search(r"^Version:\s*(\S+)", body.decode("utf-8", "replace"), re.M)[1]
@@ -189,7 +223,7 @@ def in_registry(package, version):
         if d := get_json(f"https://registry.npmjs.org/{name.replace('/', '%2F')}"):
             versions, latest = set(d["versions"]), d["dist-tags"]["latest"]
     elif kind == "julia":
-        status, body = request(f"https://raw.githubusercontent.com/JuliaRegistries/General/master/{name[0].upper()}/{name}/Versions.toml")
+        status, body = fetch(f"https://raw.githubusercontent.com/JuliaRegistries/General/master/{name[0].upper()}/{name}/Versions.toml")
         if status == 200:
             found = re.findall(r'^\["([^"]+)"\]', body.decode(), re.M)
             versions, latest = set(found), max(found, key=lambda v: [int(x) for x in re.findall(r"\d+", v)])
@@ -197,12 +231,12 @@ def in_registry(package, version):
         if d := get_json(f"https://api.anaconda.org/package/conda-forge/{name}"):
             versions, latest = set(d["versions"]), d["latest_version"]
     elif kind == "duckdb":
-        status, body = request(f"https://raw.githubusercontent.com/duckdb/community-extensions/main/extensions/{name}/description.yml")
+        status, body = fetch(f"https://raw.githubusercontent.com/duckdb/community-extensions/main/extensions/{name}/description.yml")
         if status == 200:
             latest = str(yaml.safe_load(body)["extension"]["version"])
             versions = {latest}
     elif kind == "qgis":
-        status, body = request(f"https://plugins.qgis.org/plugins/{name}/")
+        status, body = fetch(f"https://plugins.qgis.org/plugins/{name}/")
         if status == 200:
             versions = set(re.findall(r"\d+(?:\.\d+)+", body.decode("utf-8", "replace")))
     elif kind == "github":
@@ -213,7 +247,7 @@ def in_registry(package, version):
                     versions |= set(re.findall(r"\d+(?:\.\d+)+\S*", r.get("tag_name") or r["name"]))
             if not free and version not in versions:
                 for file in ("DESCRIPTION", "pyproject.toml", "Project.toml", "package.json", "Cargo.toml", "setup.py", "CITATION.cff"):
-                    status, body = request(f"https://raw.githubusercontent.com/{name}/HEAD/{file}")
+                    status, body = fetch(f"https://raw.githubusercontent.com/{name}/HEAD/{file}")
                     if status == 200 and re.search(rf"^\W*version\W+{re.escape(version)}\W*$", body.decode("utf-8", "replace"), re.M | re.I):
                         versions.add(version)
     elif kind in ("hf", "hf-dataset"):
@@ -223,7 +257,10 @@ def in_registry(package, version):
         if d := get_json(f"https://zenodo.org/api/records/{name}"):
             return None, None
     elif kind == "url":
-        return bad_link(name)[1], None
+        _, error, _, warning = bad_link(name)
+        if warning:
+            raise Outage(warning)
+        return error, None
     else:
         return f"{package}: unknown registry", None
     if versions is None:
@@ -233,17 +270,37 @@ def in_registry(package, version):
     return None, latest
 
 
+def registry_check(package, version):
+    """in_registry(), with an outage as a warning: return (error or None, newest version or None, warning or None)."""
+    try:
+        return (*in_registry(package, version), None)
+    except Outage as outage:
+        return None, None, f"{package} could not be checked: {outage}"
+
+
 def bad_link(url):
-    """Return (url, error or None, refused)."""
+    """Return (url, error or None, refused, warning or None)."""
     status, _ = request(url, "HEAD")
     if status != 200:
         status, _ = request(url, limit=1000)
     # An API address given without its parameters answers 400 or 422, which shows it is there.
     if isinstance(status, int) and (status < 400 or status in (400, 422)):
-        return url, None, False
+        return url, None, False, None
     if status in (401, 403, 405, 406, 429):
-        return url, None, True
-    return url, f"{url} answers {status}", False
+        return url, None, True, None
+    if down(status):
+        return url, None, False, f"{url} could not be checked: {status} after {len(WAITS) + 1} tries"
+    return url, f"{url} answers {status}", False, None
+
+
+def finish(errors, warnings):
+    """Print the warnings, the errors and the result. Return the exit code: warnings alone pass."""
+    for w in warnings:
+        print("WARN", w)
+    for e in errors:
+        print("FAIL", e)
+    print("FAILED" if errors else "PASSED", f"with {len(errors)} errors and {len(warnings)} warnings")
+    return 1 if errors else 0
 
 
 def main():
@@ -253,6 +310,7 @@ def main():
     args.add_argument("--only", default="")
     args = args.parse_args()
     entries, skills, errors, links = offline(ROOT)
+    warnings = []
     ran = sum((fm.get("metadata") or {}).get("example") == "ran" for fm, _ in skills.values())
     vendored = sum(bool((fm.get("metadata") or {}).get("source")) for fm, _ in skills.values())
     print(f"{len(entries)} entries, {links} links in the README (limit {MAX_LINKS})")
@@ -272,29 +330,30 @@ def main():
         urls = {re.sub(r"(github\.com/[^/]+/[^/@]+)@.*", r"\1", u) for u in urls  # git+https://...@tag
                 if "{" not in u and not re.match(r"https?://(localhost|127\.)", u)}
         with cf.ThreadPoolExecutor(16) as pool:
-            registry = pool.map(lambda kv: (kv[0], *in_registry(*kv[1])), packages.items())
+            registry = pool.map(lambda kv: (kv[0], *registry_check(*kv[1])), packages.items())
             answers = pool.map(bad_link, sorted(urls))
             checked = 0
-            for slug, err, latest in registry:
-                checked += err is None
+            for slug, err, latest, warning in registry:
+                checked += err is None and warning is None
                 if err:
                     errors.append(f"{slug}: {err}")
+                elif warning:
+                    warnings.append(f"{slug}: {warning}")
                 elif latest and packages[slug][1] not in (latest, "none"):
                     print(f"note: {slug} lists {packages[slug][1]}, newest is {latest}")
             print(f"{checked} of {len(packages)} packages and versions found in their registry")
             refused = []
-            for url, err, blocked in answers:
+            for url, err, blocked, warning in answers:
                 if err:
                     errors.append(err)
+                if warning:
+                    warnings.append(warning)
                 if blocked:
                     refused.append(url)
-        print(f"{len(urls)} links requested, {len(refused)} refused a script")
+        print(f"{len(urls)} links requested, {len(refused)} refused a script, {len(warnings)} not checked because a server was down or slow")
         for url in refused:
             print("  refused:", url)
-    for e in errors:
-        print("FAIL", e)
-    print("FAILED" if errors else "PASSED", f"with {len(errors)} errors")
-    return 1 if errors else 0
+    return finish(errors, warnings)
 
 
 if __name__ == "__main__":

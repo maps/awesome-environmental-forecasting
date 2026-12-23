@@ -3,7 +3,13 @@
 # dependencies = ["certifi", "pyyaml"]
 # ///
 """Prove that check.py catches each fault it claims to: uv run evals/test_check.py"""
+import collections
+import contextlib
+import http.server
+import io
 import tempfile
+import threading
+import time
 import unittest
 from pathlib import Path
 
@@ -57,6 +63,99 @@ class Offline(unittest.TestCase):
     def test_vendored_needs_source_and_licence(self):
         text = SKILL.format(name="tool").replace("  example", "  source: owner/repo/SKILL.md\n  example")
         self.assertIn("vendored skill needs", self.errors(skills={"tool": text}))
+
+
+class Server(http.server.BaseHTTPRequestHandler):
+    """A local site with one page per kind of answer."""
+    hits = collections.Counter()
+
+    def do_GET(self):
+        Server.hits[self.path] += 1
+        if self.path == "/slow":
+            time.sleep(1)
+        code = {"/ok": 200, "/gone": 404, "/down": 503, "/slow": 200}.get(self.path)
+        if self.path == "/flaky":
+            code = 503 if Server.hits[self.path] < 3 else 200
+        self.send_response(code)
+        self.send_header("Content-Length", "2")
+        self.end_headers()
+        if self.command == "GET":
+            self.wfile.write(b"ok")
+
+    do_HEAD = do_GET
+
+    def log_message(self, *args):
+        pass
+
+
+class Quiet(http.server.ThreadingHTTPServer):
+    def handle_error(self, request, client_address):
+        pass  # the slow page writes to a client that has already hung up
+
+
+class Links(unittest.TestCase):
+    """A server that is down or slow gets a warning. A link that is wrong fails."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.server = Quiet(("127.0.0.1", 0), Server)
+        threading.Thread(target=cls.server.serve_forever, daemon=True).start()
+        cls.base = f"http://127.0.0.1:{cls.server.server_port}"
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.server.shutdown()
+        cls.server.server_close()
+
+    def setUp(self):
+        Server.hits.clear()
+        waits, timeout = check.WAITS, check.TIMEOUT
+        check.WAITS, check.TIMEOUT = (0.01, 0.01, 0.01), 0.2
+        self.addCleanup(setattr, check, "WAITS", waits)
+        self.addCleanup(setattr, check, "TIMEOUT", timeout)
+
+    def test_good_page_passes(self):
+        self.assertEqual(check.bad_link(self.base + "/ok")[1:], (None, False, None))
+
+    def test_missing_page_fails_without_retries(self):
+        _, error, _, warning = check.bad_link(self.base + "/gone")
+        self.assertIn("answers 404", error)
+        self.assertIsNone(warning)
+        self.assertEqual(Server.hits["/gone"], 2)  # one HEAD, one GET
+
+    def test_server_down_warns_after_retries(self):
+        _, error, _, warning = check.bad_link(self.base + "/down")
+        self.assertIsNone(error)
+        self.assertIn("503", warning)
+        self.assertEqual(Server.hits["/down"], 2 * (len(check.WAITS) + 1))
+
+    def test_server_that_recovers_passes(self):
+        self.assertEqual(check.bad_link(self.base + "/flaky")[1:], (None, False, None))
+        self.assertEqual(Server.hits["/flaky"], 3)
+
+    def test_slow_server_warns(self):
+        _, error, _, warning = check.bad_link(self.base + "/slow")
+        self.assertIsNone(error)
+        self.assertIn("no answer", warning)
+
+    def test_unknown_host_fails(self):
+        _, error, _, warning = check.bad_link("http://no-such-host.invalid/")
+        self.assertIn("no such host", error)
+        self.assertIsNone(warning)
+
+    def test_registry_page_down_warns(self):
+        self.assertEqual(check.registry_check(f"url:{self.base}/ok", "none"), (None, None, None))
+        error, _, warning = check.registry_check(f"url:{self.base}/down", "none")
+        self.assertIsNone(error)
+        self.assertIn("could not be checked", warning)
+        self.assertIn("answers 404", check.registry_check(f"url:{self.base}/gone", "none")[0])
+
+    def test_warnings_alone_pass(self):
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            self.assertEqual(check.finish([], ["x could not be checked"]), 0)
+            self.assertEqual(check.finish(["x answers 404"], []), 1)
+        self.assertIn("WARN x could not be checked", out.getvalue())
+        self.assertIn("FAIL x answers 404", out.getvalue())
 
 
 class Registries(unittest.TestCase):
