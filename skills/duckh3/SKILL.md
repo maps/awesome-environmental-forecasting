@@ -22,8 +22,8 @@ cells <- tbl(conn, "pts") |>
 hex <- ddbh3_h3_to_spatial(cells, h3 = "h3", mode = "sf")
 ```
 
-Coordinates are longitude then latitude in EPSG:4326. Inside `mutate()` the functions are DuckDB macros, so they work only on lazy tables from `tbl()`; they fail on a data frame. Call `ddbh3_lonlat_to_h3(pts, resolution = 7)` on the whole table instead and it returns a lazy table with a new column `h3string`. `ddbh3_h3_to_spatial()` looks for that name, so pass `h3 =` when yours differs. Finish with `collect()`, or `mode = "sf"` as above, to bring results into R.
+Coordinates are longitude then latitude in EPSG:4326. Inside `mutate()`, `ddbh3_lonlat_to_h3()` works only on lazy tables from `tbl()` and fails on a data frame; functions that take one cell column, such as `ddbh3_get_parent()`, work on both. For a data frame call `ddbh3_lonlat_to_h3(pts, resolution = 7)` on the whole table and it returns a lazy table with a new column `h3string`. `ddbh3_h3_to_spatial()` looks for that name, so pass `h3 =` when yours differs. Finish with `collect()`, or `mode = "sf"` as above, to bring results into R.
 
-Since 0.3.0 `resolution` has no default and the package needs duckdb 2.0.0 or newer. H3 cells differ in area by latitude, so divide by cell area before comparing densities.
+Since 0.3.0 `resolution` has no default and the package needs duckdb 2.0.0 or newer. H3 cells of one resolution differ in area from place to place, by up to about two times, so divide by cell area (`ddbh3_get_area()`) before comparing densities.
 
 Docs: https://cidree.github.io/duckh3/

@@ -9,7 +9,7 @@ metadata:
   example: ran
 ---
 
-From 2.0.0 the default is CHIRPS v3, which gives different daily values from v2. Use `version = "2.0"` to match older work; v2 ends with December 2026 data. Fetch again anything saved from 1.x with several points or polygons: that version could pair values with the wrong dates, use only the first polygon, or return rainfall from `get_chirts()`.
+From 2.0.0 the default is CHIRPS v3, which gives different daily values from v2. Use `version = "2.0"` to match older work; v2 ends with December 2026 data. Fetch again three kinds of 1.x result. Values were paired with the wrong dates for several points given as `sf`, geojson or `SpatVector`, and in `get_chirts()` also as a data frame. `get_chirps()` used only the first of several `sf` polygons. `get_chirts()` returned rainfall for a `SpatRaster` or `SpatExtent`.
 
 `get_chirps()` is rainfall in mm and `get_chirts()` is temperature in °C. CHIRTS-daily stops in 2016, so pass `product = "CHIRTS-ERA5"` for later years. Polygons are averaged over their cells, and `operation = 4` sums the cells instead. Keep requests inside each product's period, because the server blocks addresses that ask for many missing files. For maps, `get_chirps_raw()` returns a `terra` raster with one layer per day.
 

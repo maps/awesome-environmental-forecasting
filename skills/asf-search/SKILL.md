@@ -11,7 +11,7 @@ metadata:
 
 Searching needs no login; downloading needs a free Earthdata account. Give `intersectsWith` as WKT with longitude first. Without `maxResults` a search returns everything it matches.
 
-Version 14 regrouped UAVSAR into two collections, with processing levels `POLSAR` and `RPI`. Filter flights with `siteDescription`, which replaces `campaign` there. Constants such as `PRODUCT_TYPE.AMPLITUDE` and `INTERFEROMETRY` were removed. Each UAVSAR result now bundles many files, so pick them with `find_urls(extension=".kmz")`, on one result or the whole list. NASA's NISAR science products have their own dataset, `DATASET.NISAR_SCIENCE_PRODUCTS`. Since 14.1 `search()` accepts `session=` directly.
+Version 14 regrouped UAVSAR into two collections, with processing levels `POLSAR` and `RPI`. Filter flights with `siteDescription`, which replaces `campaign` there. Old constants such as `PRODUCT_TYPE.AMPLITUDE` and `INTERFEROMETRY` still exist, but a UAVSAR search with them returns nothing and no error, as does one with `campaign`. Each UAVSAR result now bundles many files, so pick them with `find_urls(extension=".kmz")`, on one result or the whole list. NASA's NISAR science products have their own dataset, `DATASET.NISAR_SCIENCE_PRODUCTS`. Since 14.1 `search()` accepts `session=` directly.
 
 ```python
 # pip install asf-search

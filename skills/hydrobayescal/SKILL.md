@@ -22,8 +22,8 @@ hbc.copy_driver("config_Telemac.py", "my_case")
 df = hbc.extract_results("r2d.slf", variable="WATER DEPTH", x=[371522.5], y=[5345152.0])
 ```
 
-The config file holds the paths, solver settings, parameter ranges, measurement file and sampling sizes. `init_runs` is the first design and `max_runs` the total number of solver runs.
+The config file holds the paths, solver settings, parameter ranges, measurement file and sampling sizes. `max_runs` is the total number of solver runs. `init_runs` is the most the first design may use: with the shipped `adaptive_init_runs = True` it stops earlier once the design is good enough, and the runs saved go to the later search.
 
-Several releases change results, so pin the version for a study. Since 1.16.0 one relative `measurement_error` is no longer applied to targets measured from a datum, such as `WATER LEVEL` or `BED ELEVATION`: fill their `<target>_ERROR` column. Set `sampling["random_seed"]` to repeat a run. Since 1.14 emulator inputs are scaled by default.
+Several releases change results, so pin the version for a study. Since 1.16.0 one relative `measurement_error` is no longer applied to targets measured from a datum, such as `WATER LEVEL` or `BED ELEVATION`: fill their `<target>_ERROR` column. Each run logs its random seed; set `sampling["random_seed"]` to that number to repeat it. Since 1.14 emulator inputs are scaled by default.
 
 Docs: https://hydrobayescal.readthedocs.io

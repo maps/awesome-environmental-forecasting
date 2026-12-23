@@ -11,7 +11,7 @@ metadata:
 
 The API serves recent sightings: `back` reaches 30 days at most, and `ebirdhistorical()` returns one date at a time. For full history, request the eBird Basic Dataset and filter it with `auk`.
 
-Use 1.4.0 or newer. It calls version 2 of the API at `api.ebird.org`, and 1.3.0 called an address that fails with certificate errors on some systems. `ebirdhotspot()`, `ebirdloc()` and `ebirdregioncheck()` now stop with an error, so use `ebirdregion()`, which takes a region code or a hotspot id such as `"L196159"`. `ebirdhistorical()` ignores `limitToHotspots` and warns. `ebirdchecklist()` is new and returns one checklist by its id.
+Use 1.4.0 or newer. It calls version 2 of the API at `api.ebird.org`, and 1.3.0 called an address that fails with certificate errors on some systems. `ebirdhotspot()` and `ebirdloc()` now stop with an error, so use `ebirdregion()`, which takes a region code or a hotspot id such as `"L196159"`. `ebirdregioncheck()` stops too; its replacement is `ebirdregioninfo()`. `ebirdhistorical()` ignores `limitToHotspots` and warns. `ebirdchecklist()` is new and returns one checklist by its id.
 
 Species arguments take eBird codes. `species_code()` converts a scientific name offline, using the 2026 taxonomy. Every API call needs a free key from https://ebird.org/api/keygen in the `EBIRD_KEY` environment variable, or passed as `key =`.
 

@@ -9,7 +9,7 @@ metadata:
   example: ran
 ---
 
-`taruwind_downscale(lon, lat, period, roughness = "worldcover")` does everything from coordinates: it downloads ERA5, a 90 m elevation model and land cover. It needs a Climate Data Store key in `CDSAPIKEY` or `~/.cdsapirc`, plus `terra`, `Rarr` and `ncdf4`. In its output, `wind_speed` is interpolated ERA5 and `taruwind_speed` is the downscaled value; `u` and `v` stay ERA5.
+`taruwind_downscale(lon = 29.02, lat = 41.02, period = c("2020-01-01", "2020-01-02"), roughness = "worldcover")` does everything from coordinates: it downloads ERA5, a 90 m elevation model and land cover. Name the arguments, because the first one is a table of sites. It needs a Climate Data Store key in `CDSAPIKEY` or `~/.cdsapirc`, plus `terra`, `ncdf4` and `Rarr`, which comes from Bioconductor: `BiocManager::install("Rarr")`. In its output, `wind_speed` is interpolated ERA5 and `taruwind_speed` is the downscaled value; `u` and `v` stay ERA5.
 
 With your own grids, build a response once and apply it to any wind series, as below. Matrix rows run south to north, coordinates are projected metres, and roughness is a length in metres, so convert land-cover codes first. `source_z0` is the roughness behind the input wind.
 

@@ -24,6 +24,6 @@ states <- sac_snow_states(dt_hours, forcing, nrkw1_pars)
 
 Forcing is a named list with one data frame per zone: `year`, `month`, `day`, `hour`, `map_mm`, `mat_degc`, `ptps` (fraction falling as snow). Parameters are a long table with `name`, `type`, `zone` and `value`. `nwsrfs_run()` reads a whole calibration folder.
 
-In 1.0.3, the current CRAN release, `forcing_adj = FALSE` has no effect; the repository fixes it in 1.0.4. From 1.1.0 the default of `shift_sf` changes from TRUE to FALSE, which moves local flow by one time step, so set it explicitly.
+In 1.0.3, the current CRAN release, `forcing_adj = FALSE` has no effect; 1.0.4 fixes it. GitHub already has 1.1.1. From 1.1.0 the default of `shift_sf` is FALSE where it was TRUE, which moves local flow by one time step, so set it explicitly.
 
 Docs: https://noaa-nwrfc.github.io/nwsrfs-hydro-models/r/

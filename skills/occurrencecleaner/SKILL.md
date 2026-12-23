@@ -19,10 +19,10 @@ Counts differ from CoordinateCleaner by default, because the institution list is
 install.packages("OccurrenceCleaner")
 library(OccurrenceCleaner)
 x <- data.frame(species = c("a", "a", "b", "c"),
-                decimalLongitude = c(12.58, 0, 16.37, 2.35),
-                decimalLatitude  = c(55.67, 0, 48.21, 48.85))
+                decimalLongitude = c(12.55, 0, 16.37, 2.35),
+                decimalLatitude  = c(55.69, 0, 48.21, 48.85))
 f <- flag_occurrences(x)
-clean <- keep_unflagged(f, tests = c("invalid", "zero", "sea", "institution"))
+clean <- keep_unflagged(f, tests = c("invalid", "zero", "sea", "institution"))   # drops only 0, 0
 tally_flags(f, by = "species", rules = list(strict = c("zero", "capital"), mild = "zero"))
 ```
 

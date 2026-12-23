@@ -13,7 +13,7 @@ QMaxent runs inside QGIS 3.44 or a later 3.x; its metadata stops at 3.99, so QGI
 
 After installing the plugin, a second step is needed: open QMaxent Dependencies and install the missing Python packages (about 150 MB on Windows). Repeat it once after updating from 0.2.0, then restart QGIS if asked.
 
-The default evaluation is Geographic K-Fold, so AUC is usually not comparable with random splits. Jackknife test AUC changed in 0.2.1; fitted models did not. Saved models are Python pickles, so load only files you trust. "Export for external Maxent" writes inputs for maxent.jar.
+The default evaluation is Geographic K-Fold, so AUC is usually not comparable with random splits. With that setting, jackknife test AUC changed in 0.2.1; fitted models did not. Saved models are Python pickles, so load only files you trust. "Export for external Maxent" writes inputs for maxent.jar.
 
 ```text
 Plugins > Manage and Install Plugins > search "QMaxent" > Install Plugin
