@@ -13,7 +13,7 @@ Since 0.7.0 `oceanbench evaluate challenger.py` prints its tables and writes `ch
 
 The 1 degree data needs no login. The 1/12 degree track needs a free Copernicus Marine account. Data is read over the network, and one start date at 1 degree took about three minutes for one score table.
 
-Train only on 1993 to 2019, because the benchmark covers later years. The changelog says whether scores can be compared between versions. The next release will change mixed layer depth and observation scores, so quote the version. The licence is EUPL-1.2.
+Train only on 1993 to 2019, because the benchmark covers later years. In 0.7.0, start a new Python session for each model you score with `oceanbench.metrics`, because a second one can be compared with the first one's reference data; `oceanbench evaluate` is not affected. The changelog says whether scores can be compared between versions. The next release will change mixed layer depth and observation scores, so quote the version. The licence is EUPL-1.2.
 
 ```python
 # pip install oceanbench

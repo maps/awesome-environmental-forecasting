@@ -3,8 +3,8 @@ name: earthdata-mcp
 description: earthdata-mcp, NASA MCP server for the Earthdata catalogue. Use when finding a NASA dataset, checking that files exist for a place and date, or getting its variables, services or citations.
 license: CC0-1.0
 metadata:
-  package: url:https://cmr.earthdata.nasa.gov/mcp/v1
-  version: "none"
+  package: github:nasa/earthdata-mcp
+  version: "26.2.6-4"
   checked: "2026-12-23"
   example: ran
 ---

@@ -9,7 +9,7 @@ metadata:
   example: ran
 ---
 
-fev fixes the dataset, cutoffs, horizon and metric in a `Task`, so two people get the same number. Rerun scores made before 0.11.0 if you used `convert_input_data(..., as_univariate=True)` or passed a `datasets.Dataset` after `.sort()`, `.select()` or `.filter()`: both could pair forecasts with the wrong series. 0.11.0 needs Python 3.11 and prefixes univariate ids with the item position.
+fev fixes the dataset, cutoffs, horizon and metric in a `Task`, so two people get the same number. Rerun scores made before 0.11.0 if you used `convert_input_data(..., as_univariate=True)` with a library that returns series sorted by id, such as StatsForecast, or passed a `datasets.Dataset` after `.sort()`, `.select()` or `.filter()`: both could pair forecasts with the wrong series. 0.11.0 needs Python 3.11 and prefixes univariate ids with the item position.
 
 Predictions are one list per window, in the item order of `past_data`. Pass `quantile_levels` to the task for probabilistic metrics. `Task.scores_per_item` gives one row per item and window. Benchmark definitions are YAML files under `benchmarks/` in the repository, loaded with `fev.Benchmark.from_yaml`.
 
