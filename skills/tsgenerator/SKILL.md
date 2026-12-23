@@ -1,6 +1,6 @@
 ---
 name: tsgenerator
-description: TSGenerator, an R package that downloads Copernicus HR-VPP phenology and productivity rasters and extracts polygon time series. Use for 10 m plant phenology index series or season dates in Europe.
+description: TSGenerator, an R package that downloads Copernicus HR-VPP phenology and productivity rasters and extracts polygon time series. Use when you need 10 m vegetation series or season dates in Europe.
 metadata:
   package: cran:TSGenerator
   version: "2.0.1"
@@ -14,8 +14,9 @@ Use the 2.x names: `extract_ts()` for seasonal trajectories, `extract_vpp()` for
 
 ```r
 library(TSGenerator)
-found <- download_st(start = "2020-04-01", end = "2020-04-30", tile_id = "30TXM",
-                     product = c("PPI", "QFLAG"), download = FALSE)  # needs login
+# needs a WEkEO login:
+# download_st(start = "2020-04-01", end = "2020-04-30", tile_id = "30TXM",
+#             product = c("PPI", "QFLAG"), output_dir = "HRVPP_ST")
 
 parcels <- sf::st_read("parcels.gpkg")
 ts <- extract_ts("HRVPP_ST/PPI", polygons = parcels,
