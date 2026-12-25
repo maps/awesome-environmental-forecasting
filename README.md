@@ -1,14 +1,14 @@
 # Awesome Environmental Forecasting
 
-> Software, pretrained models and open data for forecasting ecosystems, water, oceans and weather that appeared or changed since 23 December 2025.
+> Software, pretrained models and open data for forecasting ecosystems, water, oceans and weather that appeared or changed in the past 12 months.
 
-Use it to catch up on tools you learned before that date. AI agents often need to, because their training stopped earlier. Last reviewed 23 December 2026.
+Use it to catch up on tools that have changed since you last used them. AI agents often need to, because their training stopped earlier. Last reviewed 25 December 2026.
 
 Every line follows one pattern:
 
 `name - what it does | New or Changed | version, date | licence | install | login | skill`
 
-- **New** means the first public release came after 23 December 2025, from a project that opened its repository in July 2025 or later.
+- **New** means the first public release fell in the past 12 months.
 - **Changed** says what is different now. It includes older projects that reached CRAN or PyPI for the first time this year.
 - **date** is the release date of that version. Without a numbered release, it is when the project was published or last updated.
 - **login** covers accounts and keys. A tool marked `login: no` may still need a GPU or another program.
