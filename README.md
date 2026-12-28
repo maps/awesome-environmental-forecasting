@@ -18,13 +18,20 @@ Each section of tools runs from newest to oldest.
 
 ## Skills
 
-Install the skill for one tool with the [GitHub CLI](https://cli.github.com/), using the name at the end of its line. Change `claude-code` to the agent you use, such as `codex` or `cursor`.
+Clone the repository, then read the skill for a tool, using the name at the end of its line. This needs no login.
+
+```sh
+git clone --depth 1 https://github.com/maps/awesome-environmental-forecasting ~/awesome-environmental-forecasting
+cat ~/awesome-environmental-forecasting/skills/chronos/SKILL.md
+```
+
+To let an agent search this index and pick a tool, copy `skills/find-forecasting-tool` into the folder where your agent looks for skills, such as `~/.claude/skills`. It searches the clone above, or a copy anywhere else if you set `FORECASTING_TOOLS_DIR` to its path.
+
+If you have the [GitHub CLI](https://cli.github.com/), it can install any of these skills for you. Change `claude-code` to the agent you use, such as `codex` or `cursor`.
 
 ```sh
 gh skill install maps/awesome-environmental-forecasting chronos --agent claude-code
 ```
-
-To let an agent search this index and pick a tool, install `find-forecasting-tool` the same way.
 
 The header of each skill says whether its example code has been run. `example: ran` means the calls worked on a fresh install, sometimes with small or made-up data. `example: read` means they were only compared with the project's documentation and source, so test them first.
 
