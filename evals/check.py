@@ -11,6 +11,7 @@
 Every entry needs a skill except three kinds, whose lines end `skill: none (<kind>)`:
 benchmark (it scores tools), list (a page to read) and skill pack (it already is skills).
 Every skill needs an entry, except those in STANDALONE.
+Every section that find-forecasting-tool names must be a heading in the README.
 
 A link that is wrong fails the check: the page is missing (404, 410) or the host name does
 not exist. A server that is down or slow (5xx, 408, a timeout, a dropped connection) is
@@ -97,6 +98,15 @@ def read_skill(folder):
     return fm, m[2], [f"{folder.name}: {b}" for b in bad]
 
 
+def named_sections(body):
+    """Return (full section names, starts of names) that the find-forecasting-tool skill sends a reader to."""
+    full = re.findall(r"^- \*\*([^*]+)\*\*:", body, re.M)
+    cells = [row.strip("| ").split("|")[-1] for row in body.splitlines() if row.startswith("| ")]
+    starts = [s.strip() for cell in cells[2:] for s in cell.split(";")]  # after the header and its rule
+    commands = re.findall(r"""section\.sh"? '([^']+)'|/\^## ([^/]+)/""", body)
+    return full, starts + [a or b for a, b in commands]
+
+
 def offline(root):
     """Return (entries, skills, errors, links)."""
     text = (root / "README.md").read_text()
@@ -120,6 +130,11 @@ def offline(root):
     errors += [f"{s}: entry has no skill" for s in wanted if s not in skills]
     errors += [f"{s}: skill has no entry" for s in skills if s not in wanted and s not in STANDALONE]
     errors += [f"{s}: missing" for s in STANDALONE if s not in skills]
+    headings = re.findall(r"^## (.+)$", text, re.M)
+    full, starts = named_sections(skills.get("find-forecasting-tool", ({}, ""))[1])
+    errors += [f"find-forecasting-tool: README has no section '{s}'" for s in full if s not in headings]
+    errors += [f"find-forecasting-tool: no README section starts with '{s}'" for s in starts
+               if not any(h.startswith(s) for h in headings)]
     for slug, e in wanted.items():
         if slug not in skills:
             continue
