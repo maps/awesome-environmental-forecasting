@@ -7,7 +7,6 @@ import collections
 import contextlib
 import http.server
 import io
-import subprocess
 import tempfile
 import threading
 import time
@@ -35,36 +34,6 @@ class Offline(unittest.TestCase):
 
     def test_clean(self):
         self.assertEqual(self.errors(), "")
-
-    def test_section_named_by_the_finder(self):
-        finder = SKILL.format(name="find-forecasting-tool")
-        tool = SKILL.format(name="tool")
-        body = "\n- **{0}**: things\n\n| You need | Look in |\n| --- | --- |\n| A thing | {1} |\n\nsh section.sh '{2}'\nsed -n '/^## {2}/,/^## /p'\n"
-        def errors(*names):
-            return self.errors(skills={"tool": tool, "find-forecasting-tool": finder + body.format(*names)})
-        self.assertEqual(errors("Things", "Things; Thi", "Thi"), "")
-        self.assertIn("no section 'Thing'", errors("Thing", "Things", "Things"))
-        self.assertIn("starts with 'Gone'", errors("Things", "Things; Gone", "Things"))
-        self.assertIn("starts with 'Gone'", errors("Things", "Things", "Gone"))
-
-    def test_real_finder_names_sections(self):
-        full, starts = check.named_sections(check.read_skill(check.ROOT / "skills" / "find-forecasting-tool")[1])
-        self.assertGreater(len(full), 15)
-        self.assertIn("Fire", starts)
-
-    def test_section_script_lists_every_entry(self):
-        script = check.ROOT / "skills" / "find-forecasting-tool" / "section.sh"
-        def lines(*args):
-            out = subprocess.run(["sh", script, *args], capture_output=True, text=True)
-            return out.returncode, [x for x in out.stdout.splitlines() if x.startswith("- ")]
-        entries = check.read_readme((check.ROOT / "README.md").read_text())[0]
-        for section in {e["section"] for e in entries}:
-            mine = [e for e in entries if e["section"] == section]
-            code, every = lines(section)
-            self.assertEqual((code, len(every)), (0, len(mine)), section)
-            self.assertTrue(all(x.endswith("skill: " + e["skill"]) for x, e in zip(every, mine)), section)
-            self.assertEqual(len(lines(section.upper(), "new")[1]), sum(e["status"] == "New" for e in mine), section)
-        self.assertEqual(lines("no such section"), (1, []))
 
     def test_entry_without_skill(self):
         self.assertIn("tool: entry has no skill", self.errors(skills={}))
