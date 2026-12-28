@@ -50,7 +50,7 @@ class Offline(unittest.TestCase):
     def test_real_finder_names_sections(self):
         full, starts = check.named_sections(check.read_skill(check.ROOT / "skills" / "find-forecasting-tool")[1])
         self.assertGreater(len(full), 15)
-        self.assertIn("Time-series", starts)
+        self.assertIn("Fire", starts)
 
     def test_section_script_lists_every_entry(self):
         script = check.ROOT / "skills" / "find-forecasting-tool" / "section.sh"
@@ -60,10 +60,10 @@ class Offline(unittest.TestCase):
         entries = check.read_readme((check.ROOT / "README.md").read_text())[0]
         for section in {e["section"] for e in entries}:
             mine = [e for e in entries if e["section"] == section]
-            code, every = lines(section, "all")
+            code, every = lines(section)
             self.assertEqual((code, len(every)), (0, len(mine)), section)
             self.assertTrue(all(x.endswith("skill: " + e["skill"]) for x, e in zip(every, mine)), section)
-            self.assertEqual(len(lines(section.upper())[1]), sum(e["status"] == "New" for e in mine), section)
+            self.assertEqual(len(lines(section.upper(), "new")[1]), sum(e["status"] == "New" for e in mine), section)
         self.assertEqual(lines("no such section"), (1, []))
 
     def test_entry_without_skill(self):
