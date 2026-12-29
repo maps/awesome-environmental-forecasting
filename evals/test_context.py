@@ -81,6 +81,13 @@ class Context(unittest.TestCase):
         self.assertEqual([], lookup("How much will the paper cover cost?"))
         self.assertEqual([], lookup("A model may study waves. Use a clean directory."))
 
+    def test_short_gaps_and_compounds(self):
+        self.assertEqual(lookup("Will a red tide close the beaches?"), [])
+        self.assertEqual(lookup("Will the tide be low at 9 am?"), lookup("How low is low tide?"))
+        self.assertIn("parcels", lookup("Where will the floating plastic debris drift?"))
+        self.assertIn("rctool", lookup("How much carbon is in the soil?"))
+        self.assertEqual([], lookup("How high will the roof be? Will a red tide come?"))
+
     def test_instructions_alone(self):
         self.assertEqual(lookup(BEFORE + AFTER), [])
 
