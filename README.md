@@ -25,7 +25,7 @@ git clone --depth 1 https://github.com/maps/awesome-environmental-forecasting ~/
 cat ~/awesome-environmental-forecasting/skills/chronos/SKILL.md
 ```
 
-To let an agent search this index and pick a tool, copy `skills/find-forecasting-tool` into the folder where your agent looks for skills, such as `~/.claude/skills`. It searches the clone above, or a copy anywhere else if you set `FORECASTING_TOOLS_DIR` to its path.
+To let an agent search this index and pick a tool, copy `skills/find-forecasting-tool` into the folder where your agent looks for skills, such as `~/.claude/skills`. The skill carries a short copy of this index in its `sections` folder, so copy it again after you pull to pick up new entries. It reads each tool's guide from the clone above, or from a copy anywhere else if you set `FORECASTING_TOOLS_DIR` to its path.
 
 If you have the [GitHub CLI](https://cli.github.com/), it can install any of these skills for you. Change `claude-code` to the agent you use, such as `codex` or `cursor`.
 
