@@ -9,54 +9,63 @@ import sys
 
 HERE = Path(__file__).resolve()
 CATALOG = HERE.parents[1] / "references" / "catalog.jsonl"
-# Common task words can match an unrelated guide. Keep them for explicit searches.
-GENERIC = set("""
-and are can could data date dates day days environmental estimate find fix fixing import imports error
-package install for forecast forecasts forecasting from give has have how into its like model models month months next observations
-one over past predict prediction predictions probability python question series should that
-the their these this time tool tools use used using want what when where which will with year years
-""".split())
+SUBJECTS = CATALOG.with_name("subjects.tsv")
 
 
-def search(entries, text, context):
-    words = list(dict.fromkeys(re.findall(r"[^\W_]+", text.casefold())))
-    if context:
-        words = [w for w in words if len(w) > 2 and not w.isdigit() and w not in GENERIC]
-    if len(words) < (2 if context else 1):
+def words(text):
+    return re.findall(r"[^\W_]+", text.casefold())
+
+
+def subjects():
+    for line in SUBJECTS.read_text(encoding="utf-8").splitlines():
+        if line and not line.startswith("#"):
+            aliases, ids = line.split("\t")
+            yield aliases.split("|"), ids.split()
+
+
+def opening(entries, text):
+    # Keep decimal points inside measurements. Never join phrases across lines.
+    sentences = re.split(r"(?<=[?!])|\.(?=\s)|\n", text)
+    questions = [s for s in sentences if s.endswith("?")]
+    lines = [" " + " ".join(words(s)) + " " for s in questions or sentences]
+    matches = []
+    for aliases, ids in subjects():
+        for alias in aliases:
+            phrase = " ".join(words(alias))
+            if any(f" {phrase} " in line for line in lines):
+                matches.append((len(phrase.split()), alias, ids))
+    # Prefer a measurement such as snow water equivalent over its component words.
+    if not matches:
         return []
-    # Only token literals reach MATCH. Limit work even for pasted documents.
-    terms = words[:128]
+    size = max(n for n, _, _ in matches)
+    selected = {uid: phrase for n, phrase, ids in matches if n == size for uid in ids}
+    return [dict(r, subject=selected[r["id"]]) for r in entries if r.get("id") in selected][:3]
+
+
+def search(entries, text):
+    terms = list(dict.fromkeys(words(text)))[:128]
+    if not terms:
+        return []
+    # Only token literals reach MATCH.
     query = " OR ".join(f'"{w}"' for w in terms)
     with sqlite3.connect(":memory:") as db:
         db.execute("CREATE VIRTUAL TABLE docs USING fts5(label, summary, description, tokenize='porter unicode61')")
         db.executemany("INSERT INTO docs(rowid, label, summary, description) VALUES (?, ?, ?, ?)", (
             (i, f"{r['name']} {r.get('id', '')}", r["what"], r.get("description", ""))
-            for i, r in enumerate(entries) if not context or "guide" in r
+            for i, r in enumerate(entries)
         ))
-        # Count stems, so "water" and "waters" count once even across fields.
-        if context:
-            db.execute("CREATE VIRTUAL TABLE tokens USING fts5vocab(docs, instance)")
-            db.execute("INSERT INTO docs(rowid, label) VALUES (-1, ?)", (" ".join(terms),))
-            eligible = {row[0] for row in db.execute("""
-                SELECT doc FROM tokens WHERE doc >= 0
-                AND term IN (SELECT term FROM tokens WHERE doc = -1)
-                GROUP BY doc HAVING count(DISTINCT term) >= 2
-            """)}
-            db.execute("DELETE FROM docs WHERE rowid = -1")
         matches = db.execute("""
             SELECT rowid, highlight(docs, 2, char(1), char(2))
             FROM docs WHERE docs MATCH ? ORDER BY rank, label
         """, (query,))
         rows = []
         for i, description in matches:
-            if context and i not in eligible:
-                continue
             row = entries[i]
             visible = (row["name"] + " " + row["what"]).casefold()
             hits = re.findall(r"\x01(.*?)\x02", description.casefold())
             extra = dict.fromkeys(w for w in hits if w not in visible)
             rows.append(dict(row, extra=", ".join(extra)))
-            if len(rows) == (3 if context else 6):
+            if len(rows) == 6:
                 break
         return rows
 
@@ -74,8 +83,8 @@ def context_for(rows):
     if not rows:
         return ""
     return "\n".join([
-        "Optional environmental catalogue matches by wording. Examples can require local inputs.",
-        *map(card, rows),
+        "Optional catalogue entries on this subject. Coverage and inputs vary.",
+        *(f"[{row['subject']}] {card(row)}" for row in rows),
         f"Local guides: python3 -I {shlex.quote(str(HERE))} --show ID",
     ])
 
@@ -104,7 +113,7 @@ def main():
                         if "notice" in r and args.moved.casefold() in r["notice"].casefold()) or "No notice found.")
     elif args.context or args.hook:
         text = json.load(sys.stdin).get("prompt", "") if args.hook else sys.stdin.read()
-        content = context_for(search(entries, text, True))
+        content = context_for(opening(entries, text))
         if args.hook:
             print(json.dumps({"hookSpecificOutput": {
                 "hookEventName": "UserPromptSubmit", "additionalContext": content,
@@ -112,7 +121,7 @@ def main():
         elif content:
             print(content)
     elif args.terms:
-        rows = search(entries, " ".join(args.terms), False)
+        rows = search(entries, " ".join(args.terms))
         print("\n".join(map(card, rows)) or "No matches in this catalogue.")
     else:
         parser.print_help()

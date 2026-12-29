@@ -60,6 +60,27 @@ class Context(unittest.TestCase):
                 self.assertTrue(set(hits) <= relevant, hits)
                 self.assertEqual(hits, lookup(BEFORE + question + AFTER))
 
+    def test_every_subject_points_to_available_guides(self):
+        folder = FINDER.parents[1] / "references"
+        guides = {row["id"] for row in map(json.loads, (folder / "catalog.jsonl").read_text().splitlines())
+                  if "guide" in row}
+        phrases = set()
+        for line in (folder / "subjects.tsv").read_text().splitlines():
+            if line.startswith("#"):
+                continue
+            aliases, tools = line.split("\t")
+            self.assertTrue(1 <= len(tools.split()) <= 3)
+            self.assertTrue(set(tools.split()) <= guides, tools)
+            for alias in aliases.split("|"):
+                self.assertTrue(alias and alias not in phrases, alias)
+                phrases.add(alias)
+
+    def test_phrase_in_instructions_is_not_the_target(self):
+        self.assertEqual([], lookup("For example, a forecast of tree cover. How many beetles will hatch?"))
+        self.assertEqual([], lookup("Save your work near the rain gauge. How many notes did you save?"))
+        self.assertEqual([], lookup("How much will the paper cover cost?"))
+        self.assertEqual([], lookup("A model may study waves. Use a clean directory."))
+
     def test_instructions_alone(self):
         self.assertEqual(lookup(BEFORE + AFTER), [])
 
