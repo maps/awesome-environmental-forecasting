@@ -6,25 +6,25 @@ license: CC0-1.0
 
 # Find a forecasting tool
 
-The catalogue includes recent releases and changed interfaces. You can look up a measurement or an output in ordinary words. For example, the two entries for river water temperature distinguish daily records in R from a Python client that needs Python 3.13.
+The catalogue includes recent releases and changed interfaces. You can look up a measurement or an output in ordinary words. For example, a search for fire spread returns WildlandFire.jl, which computes spread from fuel and wind in Julia, and Cell2FireR, which runs the Cell2Fire simulator from R.
 
 Lookup runs offline with Python 3.10 or later and SQLite FTS5. Paths below start beside this file. From another directory, the absolute path to [scripts/find.py](scripts/find.py) works too.
 
 ```sh
-python3 -I scripts/find.py river gauge water temperature
-python3 -I scripts/find.py threshold crossing consecutive steps
+python3 -I scripts/find.py fire spread
+python3 -I scripts/find.py budbreak bloom date
 ```
 
-Each match gives a short description and any login requirement. A guide opens by its ID. For example, Bantham's guide shows the call for a threshold event and explains why only the last 512 steps of history count.
+Each match gives a short description and any login requirement. A guide opens by its ID. For example, the guide for Phenology.jl shows how to fit bloom dates to a temperature record and explains why to check the `reached` column before using a date.
 
 ```sh
-python3 -I scripts/find.py --show bantham
+python3 -I scripts/find.py --show phenology-jl
 ```
 
 The guide includes the version and an example. A maintainer either ran the example or checked it by reading the source and documentation. Neither check measures forecast accuracy. The helper only reads the local catalogue.
 
-For a service that changed address, the notices include replacements and sources.
+For a package or service that was renamed or retired, the notices include replacements and sources.
 
 ```sh
-python3 -I scripts/find.py --moved waterservices.usgs.gov
+python3 -I scripts/find.py --moved PytorchWildlife
 ```

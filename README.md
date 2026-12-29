@@ -23,8 +23,8 @@ An agent can look up a job without knowing the name of a tool. Copy the whole [f
 From the root of this repository you can also read the same guides yourself.
 
 ```sh
-python3 -I skills/find-forecasting-tool/scripts/find.py river gauges water temperature
-python3 -I skills/find-forecasting-tool/scripts/find.py --show rivretrieve
+python3 -I skills/find-forecasting-tool/scripts/find.py fire spread
+python3 -I skills/find-forecasting-tool/scripts/find.py --show wildlandfire-jl
 ```
 
 If you used `FORECASTING_TOOLS_DIR` to point at a separate checkout, the finder now reads its own snapshot. Copy the folder again to update it.
