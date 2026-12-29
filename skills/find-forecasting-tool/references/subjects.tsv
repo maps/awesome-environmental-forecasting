@@ -1,0 +1,84 @@
+# Subject phrases (alternatives separated by |)	Guide IDs (space separated)
+air quality|air pollution	openaq aurora
+air temperature|overnight low|daily high temperature|daily maximum temperature|daily minimum temperature	meteostat open-meteo
+animal sounds|animal vocalisations|animal vocalizations	avex
+animal tracks|animal tracking|gps tracks	animotum move2
+aqi|air quality index	airnow
+bird abundance|bird population trends	ebirdst
+bird migration|bird observations	ebirdst rebird
+bird sightings|bird counts|bird checklist|bird checklists	rebird auk
+bird song|birdsong|bird calls|bird recordings	birdnet birda
+burned area|burnt area|fire emissions	gfed5nrt
+camera trap|camera traps|trail camera|trail cameras	camtrapr speciesnet
+compound flooding|coastal flood|coastal flooding	hydromt-sfincs
+coral cover|benthic cover	deepreefmap
+drought|droughts|spei|drought index	xnc-drought climate-indices
+eddy covariance|latent heat flux	flux-data-qaqc
+edna occupancy|metabarcoding counts	occumb
+fire risk|burn probability	scenfire
+fire spread|spread of fire|wildfire spread	cell2firer wildlandfire-jl
+fire weather|fire danger|wildfire danger	wildlandfire-jl climate-indices
+fish biomass|fish communities	mizer
+fish growth|fish bioenergetics	fb4package
+fish stocks|fish stock	multisa gadget3
+fishing effort|angler survey|creel survey	tidycreel
+flood depth	floodsr
+flood extent|flood inundation	hydromt-sfincs
+flood return period|flood frequency|return flood	aquascope xhydro
+flower|flowering|budbreak|bud break|blossom|blossoming|leaf out|leafing|trees bloom|buds open	phenology-jl
+forest biomass|aboveground biomass	gedi-version-3 gedidb
+forest growth|tree growth	echosat finn
+groundwater|water table|aquifer|aquifers	pastas timflow
+growing degree days	pyghcnh
+growing season|green up|greenup|greening|vegetation index|ndvi	timesat copernicus-land-monitoring-service
+heat stress	varunayan
+heatwave index|heatwave duration	climatekit xclim
+home range|home ranges	homeranger
+insect development|insect emergence	insectecol
+insect phenology|insect population growth	insectecol
+land cover	copernicus-land-monitoring-service dynamic-world-pytorch
+marine biodiversity|marine species records	obisclient-jl
+marine heatwave|marine heatwaves|marine heat wave|marine heat waves|marine cold spell	xrmhw mhw-mad
+ocean currents|ocean current|surface currents	copernicus-marine-toolbox parcels
+ocean drift|larval drift|particle drift|plastic drift	parcels
+ocean oxygen|ocean acidity|ocean ph|ocean nitrate|ocean carbon	bgc-argo
+ocean salinity|sea salinity|ocean temperature|sea temperature|seawater temperature|salinity profiles	argopy copernicus-marine-toolbox
+ocean waves|swell height|significant wave height	wavespectra aifs-ens-v2
+passive acoustic|passive acoustics|soundscape|soundscapes	pamscapes
+pm2.5|pm25|ozone|particulate matter	openaq
+protected areas|protected area boundaries	wdpca
+rain radar|weather radar|precipitation radar|rainfall radar|radar echoes	pysteps
+rainfall runoff|rain runoff	lisflood neuralhydrology
+rainfall totals|daily rainfall|monthly rainfall	chirps open-meteo
+rain|rainfall|precipitation|rain totals|total rain|rain gauge	open-meteo
+river discharge|river flow|streamflow|stream flow|river gauge|river gauges	glofas hydrodownloadr rivretrieve
+river flooding|river flood	glofas
+river water temperature|stream temperature|river temperature	hydrodownloadr rivretrieve
+runoff	lisflood glofas
+sea ice	numericalearth-jl
+sea level	noaa-coops
+sea surface salinity	argopy copernicus-marine-toolbox
+sea surface temperature|sea surface temperatures|sst	jaxa-earth-api copernicus-marine-toolbox
+snow cover	copernicus-land-monitoring-service
+snow water equivalent|snow accumulation	snowin
+snowmelt|snow melt	nwsrfsr
+soil infiltration|soil water flow	hydrotrixi-jl
+soil moisture	nisar-l-band-products jaxa-earth-api
+soil organic carbon|soil carbon|soil carbon stock|soil carbon stocks	rctool
+soil respiration|soil carbon flux	neonsoilflux
+soil water content	jaxa-earth-api
+species occupancy|site occupancy|occupancy probability	flocker spoccupancy
+species range|species ranges|range shift|range shifts	gbif-range corridor
+species richness|biodiversity indicators	b3gbi
+storm surge	noaa-marine-mcp-server
+stream discharge|river stage|river level|river levels	rivretrieve hydrodownloadr
+stream network|river network	hydroloom hydrogeofetch
+tide|tides|tidal height|tidal range|tidal prediction	pytmd noaa-coops
+tree cover|forest loss|deforestation|tree loss	hansen-global-forest-change
+tree height|canopy height|canopy heights	echosat gedi-version-3
+tree mortality|forest regeneration	finn
+vegetation recovery|recovery after fire	recovermetricsr
+wave height|wave period|wave direction|swell|wave spectra	wavespectra aifs-ens-v2
+weather station|weather stations|station rainfall|station precipitation	meteostat worldmet
+wildfire|wildfires|burn severity|fire perimeter|fire perimeters	wildfiredata-jl
+wind speed|surface wind|wind speeds	taruwind open-meteo
