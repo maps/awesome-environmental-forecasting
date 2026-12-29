@@ -45,10 +45,10 @@ The sections:
 - **Benchmarks and living reviews**: test datasets and leaderboards for forecasting models and AI agents; open challenges with targets for rivers, reservoirs, wildlife and weather.
 - **Moved, retired or not yet out**: services, datasets and packages that closed, were renamed or are not released yet, with what replaces them.
 
-Each tool has a short guide at `skills/guide-name/SKILL.md`, about a screen long. An index line is too short to show whether a tool fits a problem. The guide shows it: what the tool takes and returns, where it stops working, a first call, and the version and date it was checked. For example:
+A line that ends `skill: guide-name` has a short guide at `skills/guide-name/SKILL.md`, about a screen long. An index line is too short to show whether a tool fits a problem. The guide shows it: what the tool takes and returns, where it stops working, a first call, and the version and date it was checked. For example:
 
 ```sh
-grep -i 'wildfire' README.md
+grep -i 'fire spread' README.md
 cat skills/cell2firer/SKILL.md
 ```
 
