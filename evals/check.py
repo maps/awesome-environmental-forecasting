@@ -5,7 +5,8 @@
 """Check the README index and its skills against each other and against the registries.
 
     uv run evals/check.py             everything, about five minutes
-    uv run evals/check.py --offline   README, skills and coverage only
+    uv run evals/check.py --offline   README, skills and catalogue only
+    uv run evals/check.py --offline --bundle   rebuild the finder from the checked files
     uv run evals/check.py --only a,b  limit the registry and link checks to these skills
 
 Every entry needs a skill except three kinds, whose lines end `skill: none (<kind>)`:
@@ -303,13 +304,46 @@ def finish(errors, warnings):
     return 1 if errors else 0
 
 
+def bundle(root: Path, entries, skills):
+    for entry in entries:
+        row = {k: v for k, v in entry.items() if k not in ("line", "skill")}
+        skill = entry["skill"]
+        if skill.startswith("none"):
+            row["kind"] = skill[6:-1]
+        else:
+            slug = skill.strip("`")
+            fm, body = skills[slug]
+            if fm.get("license") != "CC0-1.0" or fm["metadata"].get("source"):
+                raise ValueError(f"Review redistribution and licence files for {slug} before bundling")
+            row.update(id=slug, description=fm["description"], example=fm["metadata"]["example"],
+                       checked=fm["metadata"].get("checked", "unknown"), guide=body.strip())
+        yield row
+    for line in (root / "README.md").read_text().splitlines():
+        if MOVED.fullmatch(line):
+            yield {"notice": line}
+
+
+def catalogue(root, entries, skills):
+    return "".join(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n"
+                   for row in bundle(root, entries, skills))
+
+
 def main():
     global TOKEN
     args = argparse.ArgumentParser()
     args.add_argument("--offline", action="store_true")
     args.add_argument("--only", default="")
+    args.add_argument("--bundle", action="store_true", help="refresh the finder after editing an entry or guide")
     args = args.parse_args()
     entries, skills, errors, links = offline(ROOT)
+    if not errors:
+        path = ROOT / "skills/find-forecasting-tool/references/catalog.jsonl"
+        data = catalogue(ROOT, entries, skills)
+        if args.bundle:
+            path.parent.mkdir(exist_ok=True)
+            path.write_text(data, encoding="utf-8")
+        elif not path.is_file() or path.read_text(encoding="utf-8") != data:
+            errors.append("Finder out of date. Run uv run evals/check.py --offline --bundle")
     warnings = []
     ran = sum((fm.get("metadata") or {}).get("example") == "ran" for fm, _ in skills.values())
     vendored = sum(bool((fm.get("metadata") or {}).get("source")) for fm, _ in skills.values())
