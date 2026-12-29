@@ -45,7 +45,9 @@ By default the agent decides whether to look anything up. To show a few options 
 python3 -I skills/find-forecasting-tool/scripts/find.py --context < question.txt
 ```
 
-The finder compares the first 128 distinct terms left after filtering with tool names and descriptions. It shows up to three guides that share at least two word roots with the question. It ranks by wording. A match says nothing about which tool will work best.
+Pass the question alone when you can. If the input contains a question mark, the finder looks only at sentences ending in one. Otherwise it reads each line. The [subject list](skills/find-forecasting-tool/references/subjects.tsv) links measurements to guide IDs. For example, “soil carbon” also matches “carbon in the soil”.
+
+The finder takes the longest matching phrases and shows at most three entries in catalogue order. Each card names the subject it matched. Check coverage in the guide. A tool can cover the right measurement in the wrong country. If the finder recognises no subject, it adds nothing. The agent can still search the entire catalogue by keyword.
 
 <details>
 <summary>Optional hook for Claude Code or Codex</summary>
@@ -661,7 +663,7 @@ Open a pull request with one line in the pattern at the top of this page, and a 
 
 Keep a skill to a paragraph or two about what an agent would get wrong, with one code block and a link to the official documentation. If you want to include a project’s own skill, ask the maintainers in an issue first. Link the source at a specific commit and include the licence. Maintainers need to review redistribution and update the builder to include the licence before contributors can add a copied guide.
 
-In the entry, name the input and the output in words a forecaster would search for. Add a limit that might rule the tool out, if you know one. The finder searches that line and the description in the guide.
+In the entry, name the input and the output in words a forecaster would search for. Add a limit that might rule the tool out, if you know one. The keyword search covers that line and the description in the guide. For opening matches, the subject list pairs general environmental terms with guides that cover them. Keep places, named forecasts and workflow advice out of that list. Run `python3 evals/test_context.py` to check the links and example questions.
 
 After editing the list or a guide, run `uv run evals/check.py --offline --bundle` and include the updated `skills/find-forecasting-tool/references/catalog.jsonl`. Run `uv run evals/test_finder.py` to check a standalone copy.
 

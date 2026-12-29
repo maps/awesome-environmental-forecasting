@@ -20,25 +20,41 @@ def subjects():
     for line in SUBJECTS.read_text(encoding="utf-8").splitlines():
         if line and not line.startswith("#"):
             aliases, ids = line.split("\t")
-            yield aliases.split("|"), ids.split()
+            for alias in aliases.split("|"):
+                yield alias, ids.split()
+
+
+def overlap(phrase, line):
+    # A measurement can be written as "soil carbon" or "carbon in the soil".
+    if f" {phrase} " in line:
+        return True
+    parts = phrase.split()
+    if len(parts) != 2:
+        return False
+    a, b = map(re.escape, parts)
+    gap = r" (?:\w+ ){0,3}"
+    return re.search(f" (?:{a}{gap}{b}|{b}{gap}{a}) ", line) is not None
 
 
 def opening(entries, text):
-    # Keep decimal points inside measurements. Never join phrases across lines.
+    # Keep decimal points inside measurements. Ignore instructions outside the question.
     sentences = re.split(r"(?<=[?!])|\.(?=\s)|\n", text)
     questions = [s for s in sentences if s.endswith("?")]
-    lines = [" " + " ".join(words(s)) + " " for s in questions or sentences]
+    lines = []
+    for s in questions or sentences:
+        line = " " + " ".join(words(s)) + " "
+        # The biological event shares a word with the astronomical tide.
+        lines.append(re.sub(r"\bred tides?\b", "", line))
     matches = []
-    for aliases, ids in subjects():
-        for alias in aliases:
-            phrase = " ".join(words(alias))
-            if any(f" {phrase} " in line for line in lines):
-                matches.append((len(phrase.split()), alias, ids))
-    # Prefer a measurement such as snow water equivalent over its component words.
+    for alias, ids in subjects():
+        phrase = " ".join(words(alias))
+        if any(overlap(phrase, line) for line in lines):
+            matches.append((len(phrase.split()), alias, ids))
     if not matches:
         return []
+    # Longer phrases identify a more specific subject. Keep catalogue order within a tie.
     size = max(n for n, _, _ in matches)
-    selected = {uid: phrase for n, phrase, ids in matches if n == size for uid in ids}
+    selected = {uid: alias for n, alias, ids in matches if n == size for uid in ids}
     return [dict(r, subject=selected[r["id"]]) for r in entries if r.get("id") in selected][:3]
 
 
