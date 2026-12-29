@@ -17,20 +17,25 @@ import check
 
 LINE = ("- [Tool](https://example.org/tool) - Does a thing. | New | 1.0, 2026-01-02 | MIT | "
         "`pip install tool` | login: no | skill: `tool`")
-README = f"# List\n\n## Contents\n\n- [Things](#things)\n\n## Things\n\n{LINE}\n"
+README = f"# List\n\n## Contents\n\n- [Fire](#fire)\n\n## Fire\n\n{LINE}\n"
 SKILL = ('---\nname: {name}\ndescription: A tool. Use when testing.\nmetadata:\n  package: pypi:tool\n'
          '  version: "1.0"\n  checked: "2026-01-02"\n  example: ran\n---\n\nBody.\n')
 
 
 class Offline(unittest.TestCase):
-    def errors(self, readme=README, skills=None):
+    def build(self, readme=README, skills=None):
+        """Write a small repository, with its section files, and return its folder."""
         root = Path(tempfile.mkdtemp())
         (root / "README.md").write_text(readme)
         for name, text in {"find-forecasting-tool": SKILL.format(name="find-forecasting-tool"),
                            **({"tool": SKILL.format(name="tool")} if skills is None else skills)}.items():
             (root / "skills" / name).mkdir(parents=True)
             (root / "skills" / name / "SKILL.md").write_text(text)
-        return " ".join(check.offline(root)[2])
+        check.offline(root, write=True)
+        return root
+
+    def errors(self, readme=README, skills=None):
+        return " ".join(check.offline(self.build(readme, skills))[2])
 
     def test_clean(self):
         self.assertEqual(self.errors(), "")
@@ -63,6 +68,43 @@ class Offline(unittest.TestCase):
     def test_vendored_needs_source_and_licence(self):
         text = SKILL.format(name="tool").replace("  example", "  source: owner/repo/SKILL.md\n  example")
         self.assertIn("vendored skill needs", self.errors(skills={"tool": text}))
+
+    def test_section_file_text(self):
+        old = LINE.replace("[Tool]", "[Old]").replace("| New |", "| Changed: new address |").replace("`tool`", "`old`")
+        score = LINE.replace("[Tool]", "[Score]").replace("skill: `tool`", "skill: none (benchmark)")
+        moved = ("\n## Moved, retired or not yet out\n\nNote.\n\n- `gone` (R) - Renamed. | use [here](https://example.org/a) "
+                 "or there | [source](https://example.org/b)\n\n## Contributing\n\n- a rule\n")
+        root = self.build(README.replace(LINE, f"{old}\n{LINE}\n{score}") + moved,
+                          {n: SKILL.format(name=n) for n in ("tool", "old")})
+        self.assertEqual(check.offline(root)[2], [])
+        self.assertEqual((root / check.SECTIONS / "fire.md").read_text(),
+                         "# Fire\n\n"
+                         "- Tool (New) - Does a thing. Use when testing. | guide: tool\n"
+                         "- Score (New) - Does a thing.\n"
+                         "- Old (Changed) - Does a thing. Use when testing. | guide: old\n")
+        self.assertEqual((root / check.SECTIONS / "moved-retired.md").read_text(),
+                         "# Moved, retired or not yet out\n\n- `gone` (R) - Renamed. | use here or there\n")
+
+    def test_section_file_out_of_step(self):
+        root = self.build()
+        file = root / check.SECTIONS / "fire.md"
+        file.write_text(file.read_text() + "- By hand\n")
+        self.assertIn("fire.md: out of step", " ".join(check.offline(root)[2]))
+        file.unlink()
+        self.assertIn("fire.md: out of step", " ".join(check.offline(root)[2]))
+        self.assertEqual(check.offline(root, write=True)[2], [])
+
+    def test_section_file_without_section(self):
+        root = self.build()
+        (root / check.SECTIONS / "stray.md").write_text("x")
+        self.assertIn("stray.md: no README section", " ".join(check.offline(root)[2]))
+
+    def test_section_without_file_name(self):
+        self.assertIn("section 'Things' has no file name", self.errors(README.replace("## Fire", "## Things")))
+
+    def test_guide_without_use_when(self):
+        text = SKILL.format(name="tool").replace("Use when", "For")
+        self.assertIn("tool: description has no 'Use when'", self.errors(skills={"tool": text}))
 
 
 class Server(http.server.BaseHTTPRequestHandler):

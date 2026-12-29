@@ -628,6 +628,8 @@ Open a pull request with one line in the pattern at the top of this page, and a 
 
 Keep a skill to a paragraph or two about what an agent would get wrong, with one code block and a link to the official documentation. You may copy a project's own skill when its licence allows. Keep the licence file beside it, and give the source and commit in the metadata.
 
+After you add or edit an entry or a skill, run `uv run evals/check.py --write-sections`. It rewrites the short index files that `find-forecasting-tool` searches, so do not edit those by hand.
+
 Before you open the pull request, run `uv run evals/check.py`. It checks that every entry has its skill, that each package and version exists in its registry, and that the links work.
 
 Leave out routine patch releases, rankings and advice on which tool to pick. At each review the dates at the top move forward, and entries that fall outside them come off.

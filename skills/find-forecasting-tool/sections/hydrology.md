@@ -1,0 +1,32 @@
+# Hydrology and water quality
+
+- RivRetrieve (New) - River discharge, stage and temperature from national agencies worldwide in one interface. Use when finding gauges and downloading river observations across countries in one format. | guide: rivretrieve
+- AquaScope (New) - Water records from 39 sources with flood-frequency and forecast tools, as a package and MCP server. Use when finding gauges worldwide, fetching flow or estimating return periods, also from an agent. | guide: aquascope
+- SnowIn (New) - Snow water equivalent change from repeat-pass radar phase. Use when estimating snow accumulation from NISAR or other InSAR pairs with xarray. | guide: snowin
+- hydrocan (New) - River flow and level from provincial and utility gauges in Quebec and British Columbia, which the national-data package tidyhydat leaves out. Use when reading flow or level from Quebec, Hydro-Quebec, British Columbia or Hakai stations that tidyhydat does not cover. | guide: hydrocan
+- HydroTrixi.jl (New) - High-order adaptive solvers for the one-dimensional Richards equation of soil water flow in Julia. Use when simulating infiltration in unsaturated soil and mass conservation or adaptive meshes matter. | guide: hydrotrixi-jl
+- rcamelspe (New) - Access to CAMELS-PE, catchment attributes and streamflow for Peru. Use when doing large-sample hydrology or regionalisation with Peruvian catchments. | guide: rcamelspe
+- GraphRiverCast (New) - Small pretrained graph model that routes runoff through a river network to discharge, depth and storage. Use when you have runoff for connected reaches, including ungauged ones, and want a fast routing model. | guide: graphrivercast
+- OpenHydroNet (New) - Google's open code and weights for the daily river-flow model behind Flood Hub. Use when training, fine-tuning or running daily streamflow forecasts up to 7 days ahead on Caravan-style basins. | guide: openhydronet
+- hydrodownloadR (New) - Finds and downloads daily river data from national agencies in many countries. Use when listing gauges or downloading discharge, level or water temperature in R. | guide: hydrodownloadr
+- timflow (New) - Analytic element groundwater flow, steady and transient. Use when modelling wells, rivers or pumping tests without a grid, or porting TimML or TTim code. | guide: timflow
+- OpenFloodHub (New) - Trains a small neural network for each US river gauge you choose and serves 12-hour flood forecasts on a map. Use when setting up local flood forecasts for a few US gauges with a long record. | guide: openfloodhub
+- nwaa (New) - Client for the USGS National Water Availability Assessment model output. Use when pulling modelled water use, streamflow components, soil moisture or water availability for US HUC12 watersheds. | guide: nwaa
+- sceua (New) - Calibrates hydrological models with the Shuffled Complex Evolution optimiser, written in Rust. Use when calibrating a hydrological model in R by global search, or replacing a slow R SCE-UA. | guide: sceua
+- floodsr (New) - Sharpens coarse flood depth grids to 16 times finer resolution using a DEM and a pretrained network. Use when downscaling a flood depth grid, for example 32 m to 2 m. | guide: floodsr
+- ADELM (New) - Differentiable land surface model for water, energy and carbon in PyTorch. Use when learning ecohydrological parameters from flux or runoff data by gradient descent, at sites or on a grid. | guide: adelm
+- HydroMT-SFINCS (Changed) - Builds SFINCS compound-flood models. Use when setting up or editing a SFINCS model from elevation, tide, river or rain data, or porting a 1.x build file to 2.0. | guide: hydromt-sfincs
+- GloFAS (Changed) - Global daily river discharge reanalysis and forecasts at 0.05 degrees. Use when you need river flow or runoff where gauges are missing, or must repair an old GloFAS request. | guide: glofas
+- LISFLOOD (Changed) - JRC's distributed rainfall-runoff model behind EFAS and GloFAS. Use when running or configuring LISFLOOD catchments, or moving 4.x or 5.0 settings to 5.1. | guide: lisflood
+- HydroBayesCal (Changed) - Bayesian calibration of TELEMAC, OpenFOAM and Delft3D models with surrogate models. Use when calibrating roughness or sediment parameters of a slow hydrodynamic model. | guide: hydrobayescal
+- HydroModPy (Changed) - Catchment-scale shallow groundwater modelling on MODFLOW. Use when building a catchment water-table model, or moving a HydroModPy 1.x script to 2. | guide: hydromodpy
+- hydrodl2 (Changed) - Differentiable hydrologic models in PyTorch. Use when training a network to predict HBV parameters or backpropagating through a rainfall-runoff model, for non-commercial work. | guide: hydrodl2
+- Pastas (Changed) - Time-series models of groundwater heads. Use when explaining or simulating a well hydrograph from rain, evaporation or pumping, or when moving a pastas 1.x script to 2.0. | guide: pastas
+- hydrogeofetch (Changed) - Retrieval and navigation of NHDPlus and related river-network data. Use when fetching US flowlines, catchments or basins, or updating nhdplusTools code. | guide: hydrogeofetch
+- hydroloom (Changed) - Builds and indexes river networks. Use when ordering a network, adding stream order or level paths, accumulating downstream, indexing gauges to flowlines, or replacing nhdplusTools. | guide: hydroloom
+- river-route (Changed) - River routing on large networks. Use when turning catchment or gridded runoff into discharge, or moving a river-route 1.x or 2.x config to 3.0. | guide: river-route
+- xHydro (Changed) - Hydrological analysis on xarray. Use when fitting return periods to streamflow, or running Hydrotel or Raven from Python. | guide: xhydro
+- nwsrfsr (Changed) - SAC-SMA, SNOW-17 and routing models used by the US river forecast centres. Use when running or calibrating the National Weather Service models from R. | guide: nwsrfsr
+- pywatershed (Changed) - USGS process-based hydrologic model in Python. Use when running PRMS processes from control and parameter files, simulating stream temperature, or moving 2.x code to 3.0. | guide: pywatershed
+- hydrotools (Changed) - Retrieval of USGS data and evaluation of National Water Model output. Use when fetching USGS streamflow into pandas, scoring a forecast, or replacing hydrotools.nwis_client. | guide: hydrotools
+- NeuralHydrology (Changed) - Deep learning for rainfall-runoff modelling. Use when training or evaluating LSTM streamflow models on CAMELS, Caravan or your own basins. | guide: neuralhydrology

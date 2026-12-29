@@ -1,0 +1,15 @@
+# Bioacoustics
+
+- ceh-biomonitoring (New) - Pipelines from the UK Centre for Ecology & Hydrology for birds, bats and light-trap moths, from recordings or photos to expert checks and reports. Use when taking recorder or camera-trap files from detection to expert checks and a site report. | guide: ceh-biomonitoring
+- BirdNET 3.0 model (New) - BirdNET 3.0 weights: 11,709 animal species, including insects, amphibians and mammals. Use when choosing or upgrading a bird sound model, setting BirdNET thresholds, or checking whether BirdNET may be used commercially. | guide: birdnet-3-0-model
+- HawkEars 2 (New) - Classifier for birds, amphibians and mammals of Canada and the northern USA. Use when analysing recordings from that region, or when HawkEars 1 instructions no longer fit. | guide: hawkears-2
+- birda (New) - Command-line bird detection with BirdNET and Perch models, written in Rust. Use when running detection without Python, on a server, or from another program through JSON. | guide: birda
+- birdnet (Changed) - Python package for running BirdNET 3.0, BirdNET 2.4 and Perch v2. Use when detecting species or extracting embeddings from recordings in code, or listing species expected at a place and week. | guide: birdnet
+- bioacoustics-model-zoo (Changed) - Collection of pretrained sound models with one interface. Use when applying BirdNET, Perch, HawkEars, BirdSet or BatDetect2 through OpenSoundscape, or when scores moved after an upgrade. | guide: bioacoustics-model-zoo
+- OpenSoundscape (Changed) - Sound classification, localisation and active learning for ecology. Use when training or running a CNN on recordings, locating calls with recorder arrays, or upgrading from 0.12. | guide: opensoundscape
+- BirdNET-Analyzer (Changed) - Desktop app and command line for analysing recordings with BirdNET, checking detections and training custom classifiers. Use when batch-analysing folders, training or evaluating a custom classifier, or upgrading a BirdNET 2.4 project. | guide: birdnet-analyzer
+- bacpipe (Changed) - Runs many bioacoustic models over one dataset and compares their embeddings. Use when comparing embeddings from BirdNET, Perch, BirdMAE, bat or whale models on the same recordings. | guide: bacpipe
+- echopype (Changed) - Processing of scientific echosounder data. Use when converting EK60, EK80, AZFP or BI500 raw files to Sv or MVBS, or when an install gives a version older than 0.12. | guide: echopype
+- avex (Changed) - Animal vocalisation encoders and training code from Earth Species Project. Use when you need embeddings or species logits for animal sounds, or a probe trained on a frozen encoder. | guide: avex
+- PAMscapes (Changed) - Soundscape summaries for passive acoustic monitoring. Use when plotting hybrid millidecade or octave levels, detection timelines with effort, or loading Makara exports. | guide: pamscapes
+- perch-hoplite (Changed) - Vector database for bird and other animal sound embeddings, with active learning. Use when searching recordings for similar sounds, training a classifier from few examples, or opening a pre-1.0 database. | guide: perch-hoplite

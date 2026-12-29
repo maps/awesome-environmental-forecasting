@@ -1,0 +1,23 @@
+# Water, ocean, land and air data clients
+
+- foehn (New) - Downloads MeteoSwiss open data: stations, climate grids, forecasts and radar. Use when loading Swiss station records, climate grids, ICON forecasts or radar, or giving an agent Swiss weather tools. | guide: foehn
+- lightson (New) - Downloads night-time lights from NASA Black Marble and India's space agency. Use when tracking light emissions, electrification or outages by district or country. | guide: lightson
+- CopernicusDataspace (New) - Copernicus Data Space search and download from R. Use when finding Sentinel scenes in R, downloading single bands, or calling Sentinel Hub. | guide: copernicusdataspace
+- edr4r (New) - Client for OGC Environmental Data Retrieval services. Use when querying stations, points, areas or grids from an EDR endpoint such as the Western Water Datahub. | guide: edr4r
+- dataRetrieval (R) (Changed) - Downloads USGS and Water Quality Portal data. Use when fetching gauge records in R or replacing readNWISdv, readNWISuv and other readNWIS calls. | guide: dataretrieval-r
+- asf-search (Changed) - Searches the Alaska Satellite Facility radar archive. Use when finding or downloading Sentinel-1, NISAR, ALOS, OPERA or UAVSAR products, or when UAVSAR searches stop matching. | guide: asf-search
+- earthdatalogin (Changed) - Signs in to NASA Earthdata from R. Use when an R script needs NASA data or stops for missing Earthdata credentials. | guide: earthdatalogin
+- EODAG (Changed) - One interface to many Earth-observation providers. Use when finding Sentinel or Landsat scenes, or porting EODAG 2.x or 3.x code. | guide: eodag
+- Copernicus Marine Toolbox (Changed) - Client for Copernicus Marine ocean models and satellite data, including the GLORYS12 reanalysis. Use when subsetting or opening ocean model or satellite data by box, polygon, depth and date. | guide: copernicus-marine-toolbox
+- Earth Engine Python API (Changed) - Google Earth Engine from Python. Use when writing ee code, when a gs:// export or load fails on credentials, or when loading Zarr arrays into Earth Engine. | guide: earth-engine-python-api
+- earthlens (Changed) - One Python interface to many climate and Earth-observation sources. Use when a script needs clipped GeoTIFFs or tables from several sources. | guide: earthlens
+- dataretrieval (Python) (Changed) - Downloads USGS and Water Quality Portal data. Use when fetching gauge records in Python or replacing nwis.get_dv, get_iv and other nwis calls. | guide: dataretrieval-python
+- erddapy (Changed) - Builds ERDDAP requests in Python. Use when pulling buoy, glider, satellite or model data from any ERDDAP server in Python. | guide: erddapy
+- earthaccess (Changed) - Searches and opens NASA Earthdata collections. Use when getting NASA data such as MODIS, HLS, GEDI or ICESat-2, or when porting pre-1.0 earthaccess code. | guide: earthaccess
+- rerddap (Changed) - Downloads data from ERDDAP servers in R. Use when pulling satellite, buoy or model data from an ERDDAP server in R. | guide: rerddap
+- airnow (Changed) - Downloads US air-quality observations and forecasts. Use when fetching current AQI, monitor readings or AQI forecasts in the United States, or when get_airnow_conditions warns or fails. | guide: airnow
+- USGS Water Data APIs (Changed) - USGS streamflow, groundwater and water-quality data over OGC, statistics, STAC and image APIs. Use when requesting USGS streamflow, groundwater or water-quality data over HTTP, or replacing waterservices.usgs.gov or ogcapi/v0 calls. | guide: usgs-water-data-apis
+- EDIutils (Changed) - Searches, downloads and publishes data in the Environmental Data Initiative repository. Use when searching, downloading or publishing ecological data packages, or when EDI requests return a 403 error. | guide: ediutils
+- openaq (Changed) - Downloads air-quality measurements from OpenAQ. Use when fetching PM2.5, ozone or other pollutant readings from monitoring stations in R through version 3 of the API. | guide: openaq
+- rATTAINS (Changed) - Downloads EPA water-quality assessments. Use when you need Clean Water Act listings, causes of impairment or pollution plans (TMDLs) for US waters. | guide: rattains
+- JAXA Earth API (Changed) - Python access to JAXA satellite data such as rainfall, sea temperature, soil moisture and elevation, by area and date. Use when fetching GSMaP rainfall, AMSR2 or GCOM-C sea temperature, soil moisture, NDVI or AW3D30 elevation for an area, or giving an agent those tools. | guide: jaxa-earth-api

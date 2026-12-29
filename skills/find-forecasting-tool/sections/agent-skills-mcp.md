@@ -1,0 +1,27 @@
+# Agent skills and MCP servers
+
+- geo-mcp-servers (New) - List of geospatial MCP servers that shows which are still maintained.
+- nasa-power-mcp-server (New) - MCP server for NASA POWER solar, wind and agroclimate data. Use when an agent needs daily or typical-month weather at a point for solar sizing, crops or buildings. | guide: nasa-power-mcp-server
+- us-drought-monitor-mcp-server (New) - MCP server for the U.S. Drought Monitor. Use when an agent needs drought severity, history or rankings for a US state, county, watershed or tribal area. | guide: us-drought-monitor-mcp-server
+- openmapstack-skills (New) - Four skills for spatial SQL, data discovery and reproducible GIS analysis on open tools.
+- inaturalist-mcp-server (New) - MCP server for iNaturalist observations and taxa. Use when an agent should list species seen in an area, chart a season, or check how a sighting was identified. | guide: inaturalist-mcp-server
+- gbif-biodiversity-mcp-server (New) - MCP server for GBIF taxonomy, occurrences and datasets. Use when an agent should match a taxon, count or map records, or trace who published them. | guide: gbif-biodiversity-mcp-server
+- ecmwf-weather-skills (New) - Nine agent skills for ECMWF open data, ERA5, MARS, Polytope, earthkit and other ECMWF services.
+- noaa-marine-mcp-server (New) - MCP server for NOAA tide stations and data buoys. Use when an agent needs US tide or current predictions, observed water levels, storm surge, or the latest buoy reading. | guide: noaa-marine-mcp-server
+- GeoNeMo Toolkit (New) - Skills and MCP tools that let an agent analyse satellite imagery, including vessel detection.
+- uxarray-mcp (New) - MCP server for unstructured climate and ocean model grids. Use when an agent should inspect, average, compare, remap or plot such a mesh. | guide: uxarray-mcp
+- earthdata-mcp (New) - NASA-hosted MCP server that finds Earthdata collections, files, variables and access services. Use when finding a NASA dataset, checking that files exist for a place and date, or getting its variables, services or citations. | guide: earthdata-mcp
+- AI-Hydro (New) - MCP server of hydrological research tools: basins, forcing, signatures and modelling. Use when an agent should delineate a basin from a US river gauge, fetch flow and climate, compute flow signatures or train a runoff model. | guide: ai-hydro
+- roda-mcp-server (New) - MCP server that searches the Registry of Open Data on AWS and samples files from its public buckets. Use when looking for an open dataset on S3, its bucket layout, licence or STAC endpoint, before writing code to read it. | guide: roda-mcp-server
+- erddap-mcp (New) - MCP server for ERDDAP servers worldwide. Use when an agent needs buoy, glider, ship or satellite ocean data from NOAA, IOOS or another ERDDAP. | guide: erddap-mcp
+- usgs-mcp (New) - MCP server for USGS streamflow, flood stages and peaks, built on USGS Water Services, which shuts down on 22 February 2027. Use when an agent needs current streamflow, flood stage, annual peaks or flow statistics for a US river. Check the shutdown note first. | guide: usgs-mcp
+- copernicus-mcp (New) - MCP server for reproducible Copernicus climate, atmosphere and ocean data requests. Use when an agent should find, size, download and log ERA5, CAMS, GloFAS or ocean model data itself. | guide: copernicus-mcp
+- ai-science-toolkit (New) - Skills and reviewer agents that check climate science code and writing.
+- TerraLab GeoAI Skills (New) - 15 skills for GIS work: coordinate systems, PyQGIS, Sentinel-2 and result checks.
+- geoai-skills (New) - 18 skills for geospatial AI, each with checks to run before reporting a result.
+- AQUAVIEW MCP (New) - Hosted MCP server that searches ocean and atmosphere datasets from NOAA, IOOS, Argo and others, and returns rows from some of them. Use when looking for NOAA, IOOS, Argo or World Ocean Database data without knowing which server holds it. | guide: aquaview-mcp
+- ecological-agent-skills (New) - 17 skills for biostatistics, species distributions, camera traps, acoustic monitoring and other ecology tasks.
+- Data Commons MCP (Changed) - Google-hosted MCP server for public statistics on population, health, economy and climate by place. Use when an agent needs population, health, economic or climate figures by country, state or county, or when datacommons-mcp stops working. | guide: data-commons-mcp
+- open-meteo-mcp (Changed) - MCP server for Open-Meteo: forecasts, ensembles, ERA5 history, marine, air quality, seasonal outlooks and river discharge. Use when an agent needs forecasts, ensemble members, ERA5 history, waves, air quality or river discharge for a point without a key. | guide: open-meteo-mcp
+- scientific-agent-skills (Changed) - 177 agent skills for scientific software and databases, including GIS, Zarr, TimesFM, PyMC and seawater chemistry.
+- stac-mcp (Changed) - MCP server that searches any STAC catalogue for satellite and other geospatial data. Use when an agent should search Planetary Computer, Earth Search or another STAC API for scenes by place, date and cloud cover. | guide: stac-mcp

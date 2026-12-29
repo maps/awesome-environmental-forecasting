@@ -1,0 +1,18 @@
+# Camera traps, aerial and underwater imagery, eDNA
+
+- SPARROW Engine (New) - Runs MegaDetector, species classifiers and bioacoustic models on ONNX, replacing PyTorch-Wildlife, whose development has ended. Use when detecting or classifying wildlife in camera-trap images, video or audio, or when porting PytorchWildlife code. | guide: sparrow-engine
+- edna2dwc (New) - Turns eDNA results into a Darwin Core Archive for GBIF and OBIS, with an agent skill. Use when publishing metabarcoding data from Excel, QIIME 2, BIOM, phyloseq or CSV files. | guide: edna2dwc
+- DeepReefMap (New) - Builds 3D semantic maps and benthic cover statistics of coral reefs from underwater video. Use when turning GoPro dive footage into a labelled point cloud, orthomosaic or cover percentages. | guide: deepreefmap
+- DroneMegaDetector (New) - Detector for mammals, people and vehicles in drone images and video, with weights. Use when finding or counting animals in aerial survey photos or video. | guide: dronemegadetector
+- eDNAbridge (New) - Turns eDNA metabarcoding tables into Darwin Core Archives and uploads them to a GBIF publishing server. Use when publishing metabarcoding results to GBIF from R, or working with Wilderlab data. | guide: ednabridge
+- Planktonzilla-17M (New) - 17 million plankton images from 15 datasets, labelled with one harmonised taxonomy. Use when training or testing plankton classifiers across instruments, or looking for labelled plankton images. | guide: planktonzilla-17m
+- TreeOfLife-200M embeddings (New) - BioCLIP 2 and BioCLIP 2.5 embeddings for the 233 million TreeOfLife-200M images, for retrieval and training. Use when training a species classifier, building a similarity index or pulling reference vectors for a taxon without embedding images. | guide: treeoflife-200m-embeddings
+- BioCLIP 2.5 (New) - Vision-language model for identifying organisms from images. Use when classifying organisms against your own species list, or embedding biological images. | guide: bioclip-2-5
+- R2camtrapdp (Changed) - Builds Camtrap DP packages from spreadsheets. Use when publishing camera-trap or acoustic tables as Camtrap DP, or checking a package against its schema in R. | guide: r2camtrapdp
+- camtrapR (Changed) - Camera-trap data management and occupancy models. Use when building occupancy input from camera traps, reading Camtrap DP into R, or simulating camera-trap data. | guide: camtrapr
+- ct (Changed) - Camera-trap data workflow from metadata to activity and density estimates. Use when estimating density of unmarked animals (REM, distance sampling, REST, TTE, STE) or activity patterns in R. | guide: ct
+- SpeciesNet (Changed) - Google's camera-trap classifier for about 2,000 animal labels worldwide. Use when naming species in camera-trap images, or when code that reads SpeciesNet output stops working. | guide: speciesnet
+- planktonclass (Changed) - Phytoplankton image classification toolkit from LifeWatch Belgium. Use when classifying FlowCam, FlowCyto, ZooScan or PI10 images, or training on your own labelled plankton. | guide: planktonclass
+- Zamba (Changed) - Species detection in camera-trap images and videos. Use when classifying African, European or worldwide camera-trap footage, running SpeciesNet, or fine-tuning on your own labels. | guide: zamba
+- MegaDetector V6 (Changed) - Detects animals, people and vehicles in camera-trap images. Use when filtering empty camera-trap frames, choosing a V6 variant by size or licence, or replacing a V5 workflow. | guide: megadetector-v6
+- DeepForest (Changed) - Tree, bird and livestock detection in aerial images. Use when finding or counting objects in drone or aircraft imagery, or porting DeepForest 1.x code. | guide: deepforest

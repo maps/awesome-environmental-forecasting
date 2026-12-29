@@ -1,0 +1,33 @@
+# Cloud formats, vector search and geospatial tools
+
+- GeoLibre (New) - GIS application for browser, desktop and Jupyter with processing tools that run locally. Use when building an interactive map from Python or letting an agent edit a map project through MCP. | guide: geolibre
+- RustGIS (New) - Desktop GIS written in Rust, with a Python package and an MCP server. Use when running GIS tools and rendering maps from a script or agent without QGIS or ArcGIS. | guide: rustgis
+- async-geotiff (New) - Asynchronous reader for cloud GeoTIFFs in Python. Use when fetching many windows or tiles from COGs on S3, GCS, Azure or HTTP concurrently in Python. | guide: async-geotiff
+- topozarr (New) - Writes multiscale Zarr pyramids from xarray datasets for web maps. Use when a gridded dataset must display at several zoom levels in a browser, or when appending time steps to such a store. | guide: topozarr
+- DuckIR (New) - Filtered vector search inside DuckDB, for tables larger than memory. Use when searching embeddings by similarity together with SQL filters, on tables larger than memory. | guide: duckir
+- duckh3 (New) - H3 grid functions on large tables through DuckDB. Use when indexing or counting large point tables by H3 hexagon with dplyr, without loading them into memory. | guide: duckh3
+- duckdb-stac (New) - Searches and reads STAC catalogues with SQL in DuckDB. Use when listing collections or finding satellite scenes by area, date and cloud cover from DuckDB. | guide: duckdb-stac
+- geozarr (New) - Adds coordinates and a CRS to Zarr arrays in R, following the GeoZarr conventions. Use when writing or subsetting georeferenced Zarr stores in R. | guide: geozarr
+- duckdb-raster (New) - Reads and writes rasters with SQL in DuckDB. Use when computing band maths, zonal statistics or point samples from rasters inside DuckDB. | guide: duckdb-raster
+- duckdb-zarr (New) - Queries Zarr stores with SQL from DuckDB. Use when aggregating or joining gridded Zarr data in DuckDB without loading xarray. | guide: duckdb-zarr
+- a5R (New) - A5 equal-area pentagonal grid in R. Use when binning points or polygons into equal-area global cells, or migrating A5 cell ids stored before version 1.0. | guide: a5r
+- geozarr-toolkit (New) - Writes and validates GeoZarr metadata in Python. Use when a Zarr store needs CRS and transform metadata, or when checking a store against the GeoZarr conventions. | guide: geozarr-toolkit
+- Icechunk (Changed) - Transactional, versioned storage for Zarr. Use when writing Zarr stores that need commits, branches, time travel or safe appends, or when opening an existing Icechunk repository. | guide: icechunk
+- eopf-geozarr (Changed) - Converts Sentinel-1, 2 and 3 products to GeoZarr with overviews. Use when turning EOPF Zarr or SAFE products into cloud-ready multiscale stores, or validating one. | guide: eopf-geozarr
+- GDAL (Changed) - Raster and vector translation library. Use when reprojecting, converting, clipping or summarising geospatial files from a shell. | guide: gdal
+- sf (Changed) - Vector geometry in R. Use when comparing two layers row by row, moving counts or densities between polygons and grids, or fixing sf code that broke after an update. | guide: sf
+- stac-valid (Changed) - Validates STAC files. Use when checking STAC items, collections or whole catalogues from a shell, CI job or Python. | guide: stac-valid
+- xarray (Changed) - Labelled multi-dimensional arrays. Use when writing or updating code for NetCDF and Zarr data, especially code written for xarray before 2026.09. | guide: xarray
+- GeoPandas (Changed) - Vector data in pandas. Use when buffering, gridding, plotting or saving vector layers in Python, or updating code written for GeoPandas before 1.2. | guide: geopandas
+- geoparquet-io (Changed) - Checks, converts and tunes GeoParquet files. Use when preparing vector files for cloud reading or validating GeoParquet from a shell or Python. | guide: geoparquet-io
+- zarr (Changed) - Native Zarr reader and writer for R. Use when opening or creating Zarr arrays in R from disk, HTTP or S3 without Python. | guide: zarr
+- DuckDB (Changed) - In-process analytical database. Use when querying Parquet, CSV or GeoParquet from Python, or when 1.x DuckDB code or extensions break. | guide: duckdb
+- PySTAC (Changed) - Creates and reads STAC catalogues. Use when building items, adding extension fields, or validating STAC metadata. | guide: pystac
+- xarray-sql (Changed) - Runs SQL on xarray datasets. Use when joining or aggregating gridded data with SQL, or querying a dataset from DuckDB, and returning xarray results. | guide: xarray-sql
+- GeoParquet (Changed) - Specification for vector data in Parquet. Use when writing or checking GeoParquet files, choosing a version, or meeting native GEOMETRY columns. | guide: geoparquet
+- rasterix (Changed) - Raster index and rasterisation functions for xarray. Use when selecting or aligning rasters by affine transform, or computing zonal statistics with groupby. | guide: rasterix
+- zarr-python (Changed) - Chunked array storage for Python. Use when creating, sharding or reading Zarr arrays in Python, porting zarr 2 code, or handling codec errors. | guide: zarr-python
+- Zarr.jl (Changed) - Zarr for Julia. Use when creating or reading Zarr arrays in Julia, writing Zarr format 3, or fixing code that broke after 0.11. | guide: zarr-jl
+- VirtualiZarr (Changed) - Presents NetCDF, HDF5 and GRIB archives as virtual Zarr stores. Use when combining many archive files into a cloud-readable cube or replacing kerchunk scripts. | guide: virtualizarr
+- SedonaDB (Changed) - Spatial SQL engine in one process, from Apache Sedona. Use when running spatial joins or zonal statistics over GeoParquet and rasters in Python without a Spark cluster. | guide: sedonadb
+- Rasters.jl (Changed) - Raster data in Julia. Use when reading, resampling, aggregating or extracting from GeoTIFF and NetCDF in Julia, or updating code written before 0.15. | guide: rasters-jl

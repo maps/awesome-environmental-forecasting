@@ -7,6 +7,10 @@
     uv run evals/check.py             everything, about five minutes
     uv run evals/check.py --offline   README, skills and coverage only
     uv run evals/check.py --only a,b  limit the registry and link checks to these skills
+    uv run evals/check.py --write-sections   write the finder skill's section files, then check offline
+
+The files in skills/find-forecasting-tool/sections are generated from the README and the
+guides. The check fails when one differs from what --write-sections would write.
 
 Every entry needs a skill except three kinds, whose lines end `skill: none (<kind>)`:
 benchmark (it scores tools), list (a page to read) and skill pack (it already is skills).
@@ -48,6 +52,32 @@ ENTRY = re.compile(
     r"(?P<version>[^|]+), (?P<date>\d{4}-\d\d-\d\d) \| (?P<licence>[^|]+) \| (?P<install>[^|]+) \| "
     r"login: (?P<login>[^|]+) \| skill: (?P<skill>`[a-z0-9-]+`|none \([a-z ]+\))")
 MOVED = re.compile(r"- .+ - .+\. \| use [^|]+ \| \[source\]\(https?://\S+\)")
+MOVED_SECTION = "Moved, retired or not yet out"
+SECTIONS = Path("skills/find-forecasting-tool/sections")
+SLUGS = {
+    "Spatial and space-time statistics": "spatial-statistics",
+    "Bayesian tools, state-space models and data assimilation": "bayesian-state-space",
+    "Time-series and tabular forecasting, including pretrained models": "time-series",
+    "Scoring, calibration, backtesting and conformal prediction": "scoring-calibration",
+    "Species distributions, occupancy and biodiversity": "species-distributions",
+    "Population dynamics, fisheries, movement and conservation planning": "populations-movement",
+    "Vegetation, phenology, carbon and soils": "vegetation-carbon-soils",
+    "Bioacoustics": "bioacoustics",
+    "Camera traps, aerial and underwater imagery, eDNA": "imagery-edna",
+    "Hydrology and water quality": "hydrology",
+    "Ocean, waves and plankton": "ocean",
+    "Fire": "fire",
+    "Weather and climate models that anyone can run": "weather-climate-models",
+    "Weather and climate data, downscaling and indices": "weather-climate-data",
+    "Earth observation models and embeddings": "earth-observation",
+    "Open data layers": "open-data",
+    "Cloud formats, vector search and geospatial tools": "cloud-geospatial",
+    "Biodiversity data clients": "biodiversity-clients",
+    "Water, ocean, land and air data clients": "environment-data-clients",
+    "Agent skills and MCP servers": "agent-skills-mcp",
+    "Benchmarks and living reviews": "benchmarks",
+    MOVED_SECTION: "moved-retired",
+}
 LINK = re.compile(r"https?://[^\s<>`\"']+")
 
 
@@ -59,7 +89,7 @@ def read_readme(text):
             section = line[3:]
         if section in (None, "Contents", "Contributing", "Skills", "Licence") or not line.startswith("- "):
             continue
-        if section == "Moved, retired or not yet out":
+        if section == MOVED_SECTION:
             if not MOVED.fullmatch(line):
                 errors.append(f"README line {n}: not in the moved format")
         elif m := ENTRY.fullmatch(line):
@@ -97,8 +127,39 @@ def read_skill(folder):
     return fm, m[2], [f"{folder.name}: {b}" for b in bad]
 
 
-def offline(root):
-    """Return (entries, skills, errors, links)."""
+def render_sections(text, entries, skills):
+    """Return ({file name: text} for every section file, errors)."""
+    lines, errors = {}, []
+    for e in sorted(entries, key=lambda e: e["status"] != "New"):  # New first, else README order
+        line = f"- {e['name']} ({e['status'].split(':')[0]}) - {e['what']}."
+        if not e["skill"].startswith("none"):
+            slug = e["skill"].strip("`")
+            _, found, use = str(skills.get(slug, ({}, ""))[0].get("description")).partition("Use when")
+            if slug in skills and not found:
+                errors.append(f"{slug}: description has no 'Use when'")
+            line += f" {found}{use}".rstrip() + f" | guide: {slug}"
+        lines.setdefault(e["section"], []).append(line)
+    _, _, moved = text.partition(f"\n## {MOVED_SECTION}\n")
+    for line in moved.split("\n## ")[0].splitlines():
+        if MOVED.fullmatch(line):  # keep what it was and what to use; drop the links
+            line = re.sub(r"\[([^\]]+)\]\(https?://\S+\)", r"\1", line.rpartition(" | ")[0])
+            lines.setdefault(MOVED_SECTION, []).append(line)
+    errors += [f"section '{s}' has no file name: add it to SLUGS in evals/check.py" for s in lines if s not in SLUGS]
+    return {f"{SLUGS[s]}.md": "\n".join([f"# {s}", "", *rows, ""]) for s, rows in lines.items() if s in SLUGS}, errors
+
+
+def check_sections(root, files):
+    """Return an error for each section file on disk that is not what render_sections() gives."""
+    folder = root / SECTIONS
+    errors = [f"{SECTIONS / name}: out of step with the README or a guide; run uv run evals/check.py --write-sections"
+              for name, text in files.items()
+              if not (folder / name).exists() or (folder / name).read_text() != text]
+    return errors + [f"{SECTIONS / f.name}: no README section makes this file; delete it"
+                     for f in sorted(folder.glob("*")) if f.name not in files]
+
+
+def offline(root, write=False):
+    """Return (entries, skills, errors, links). With write, write the section files first."""
     text = (root / "README.md").read_text()
     entries, errors, links = read_readme(text)
     if links > MAX_LINKS:
@@ -133,6 +194,12 @@ def offline(root):
             errors.append(f"{slug}: metadata.example must be ran or read")
         if meta.get("source") and not (re.search(r"@[0-9a-f]{40}$", meta["source"]) and list((root / "skills" / slug).glob("LICEN[CS]E*"))):
             errors.append(f"{slug}: a vendored skill needs source as owner/repo/path@commit and a licence file")
+    files, bad = render_sections(text, entries, skills)
+    if write:
+        (root / SECTIONS).mkdir(parents=True, exist_ok=True)
+        for name, content in files.items():
+            (root / SECTIONS / name).write_text(content)
+    errors += bad + check_sections(root, files)
     return entries, skills, errors, links
 
 
@@ -308,14 +375,15 @@ def main():
     args = argparse.ArgumentParser()
     args.add_argument("--offline", action="store_true")
     args.add_argument("--only", default="")
+    args.add_argument("--write-sections", action="store_true")
     args = args.parse_args()
-    entries, skills, errors, links = offline(ROOT)
+    entries, skills, errors, links = offline(ROOT, args.write_sections)
     warnings = []
     ran = sum((fm.get("metadata") or {}).get("example") == "ran" for fm, _ in skills.values())
     vendored = sum(bool((fm.get("metadata") or {}).get("source")) for fm, _ in skills.values())
     print(f"{len(entries)} entries, {links} links in the README (limit {MAX_LINKS})")
     print(f"{len(skills)} skills, {vendored} vendored, {ran} with an example that was run")
-    if not args.offline:
+    if not (args.offline or args.write_sections):
         if not TOKEN:
             TOKEN = subprocess.run(["gh", "auth", "token"], capture_output=True, text=True).stdout.strip() or None
         only = set(filter(None, args.only.split(",")))

@@ -1,0 +1,28 @@
+# Moved, retired or not yet out
+
+- USGS Water Services (`waterservices.usgs.gov`) - Shuts down on 22 February 2027, with delays and outages before then. Its `gwlevels` service has already gone. | use USGS Water Data APIs
+- USGS Observations API (`labs.waterdata.usgs.gov`) - Shut down on 19 October 2026. | use USGS Water Data APIs
+- Copernicus Data Space OpenSearch catalogue - Ended on 2 March 2026. | use STAC or OData catalogue
+- PolarWatch ERDDAP - NOAA moved its datasets to CoastWatch on 15 May 2026, though some may have been dropped. The old address answers only at times. | use CoastWatch ERDDAP
+- NAM, HREF, SREF and most HiResW forecasts - Replaced on 3 November 2026. | use RRFS and REFS
+- NOMADS OPeNDAP and the `ftpprd.ncep.noaa.gov` FTP server - Both ended on 23 February 2026. | use GRIB filter or HTTPS on NOMADS
+- GraphCast, Pangu-Weather, Aurora and FourCastNet charts from ECMWF - ECMWF stopped running these models in real time in May 2026. | use ECMWF's own AIFS forecasts, or run the models yourself from ECMWF open data
+- ERA6 reanalysis - Not released yet. The first decades are due towards the end of 2027. | use ERA5
+- ERSSTv5 sea surface temperature - NOAA's own products moved to version 6 in 2026. Version 5 files still appeared for November 2026, although NOAA had announced an end in June. | use ERSSTv6
+- NCEP/NCAR Reanalysis 1 - The data end on 17 March 2026. | use CORe, NOAA's conventional observation reanalysis
+- NCEI Integrated Surface Data (Global Hourly) - The data stop at 24 August 2025. Some of NCEI's download addresses now redirect to a copy on AWS. | use GHCNh, the Global Historical Climatology Network hourly data
+- CHIRPS version 2 rainfall - Production ends after December 2026. | use CHIRPS version 3
+- Terra satellite observations (MODIS, ASTER, MISR) - Stopped on 1 December 2026. | use VIIRS on NOAA-20 and NOAA-21 for MODIS records
+- Suomi NPP satellite observations (VIIRS, ATMS, OMPS, CERES, CrIS) - NOAA set 2 November 2026 as the last day of data. CrIS had already ended on 23 December 2025. | use NOAA-20 and NOAA-21
+- LAADS DAAC Classic API - NASA announced that it would close after 31 August 2026. | use LAADS API v2
+- EMIT methane and carbon dioxide version 1 - No longer distributed since 26 March 2026. | use version 2
+- GBIF Backbone Taxonomy as the default - Replaced as the default in GBIF clients during 2026. | use Catalogue of Life extended release
+- nhdplusTools (R) - Renamed. | use hydrogeofetch
+- PytorchWildlife (Python) - 1.3.1 is the final release. | use sparrow-engine
+- stac-validator (Python) - Renamed. | use stac-valid
+- u8darts (Python) - Renamed. | use darts, with extras such as `darts[torch]`
+- torchgeo-bench - Renamed. | use geo-eval-harness
+- `google-deepmind/graphcast` repository - Renamed. | use weathernext
+- hydrotools `nwis_client` - Deprecated, and no longer installed with hydrotools since 4.0.0 (May 2026). | use `waterdata_client`
+- `kratzert/RivRetrieve-Python` repository - Deprecated. | use the `rivretrieve` package, a rewrite
+- Earth Engine noncommercial use without a quota - Monthly quotas for each project have been arriving in stages since 27 April 2026. The basic Community tier gets 150 EECU-hours, Earth Engine's unit of computing time. | use the tier page to see your project's limit

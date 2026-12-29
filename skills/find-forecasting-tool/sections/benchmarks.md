@@ -1,0 +1,22 @@
+# Benchmarks and living reviews
+
+- TerraBench (New) - 470 tool-using tasks that test agents on gridded climate data, satellite imagery, simulators and documents.
+- SAGE (New) - Global benchmark for species distribution models that reports scores by how well sampled and how common each species is.
+- TIME (New) - Time-series forecasting benchmark of 50 recent datasets and 98 tasks, built to avoid data that pretrained models have already seen.
+- PhiLiveBench (New) - Tests language-model agents on Earth-observation tasks that call live and fixed data sources through MCP tools.
+- geo-eval-harness (New) - Evaluates geospatial foundation models on common tasks; released as torchgeo-bench until 0.5.0. Use when comparing pretrained Earth observation backbones. | guide: geo-eval-harness
+- probeBench (New) - Compares bioacoustic embedding models with linear probes on 15 public tasks.
+- GeoNatureAgent Benchmark (New) - 103 tool-calling tasks for agents doing environmental geospatial analysis.
+- HydroTuring (New) - Tests whether hydrologic models conserve mass, energy and momentum.
+- Doñana Biodiversity Forecasting Challenge (New) - Open challenge to forecast shrub, rabbit and dung-beetle abundance in Doñana National Park, Spain.
+- Ocean and sea-ice emulators review (New) - Maintained review of machine-learning emulators for oceans and sea ice.
+- EarthVerse (New) - 405 tasks on 199 documented disasters and extreme events that test whether agents can reach a checkable answer from an evidence archive.
+- AI Weather Quest (Changed) - ECMWF competition for AI sub-seasonal forecasts, with a Python package for training data, submission and scoring. Use when preparing, submitting or scoring forecasts for days 19 to 32, MJO phases or tropical storm days with AI-WQ-package. | guide: ai-weather-quest
+- fev (Changed) - Library for repeatable forecast evaluation, with the fev-bench and fev-text benchmarks and leaderboards. Use when scoring a time-series model on fixed rolling windows, comparing with the fev-bench or fev-text leaderboards, or reading scores made before 0.11. | guide: fev
+- ForecastBench (Changed) - Live benchmark of language-model forecasts on questions that have not resolved yet, compared with people.
+- OceanBench (Changed) - Benchmark of global ocean forecasts against observations and reanalysis. Use when scoring an ocean model or comparing it with published systems. | guide: oceanbench
+- Extreme Weather Bench (Changed) - Scores weather models on a fixed set of extreme-weather cases. Use when testing a weather model on high-impact events. | guide: extreme-weather-bench
+- EFI-USGS River Chlorophyll Challenge (Changed) - Open challenge to forecast daily river chlorophyll 30 days ahead, with updated targets, weather drivers and automatic scoring. Use when getting its targets, or formatting, validating or submitting a 30-day forecast for USGS or Sacramento Delta sites. | guide: efi-usgs-river-chlorophyll-challenge
+- GIFT-Eval (Changed) - Leaderboard and datasets for general time-series forecasting models, point and probabilistic.
+- VERA Forecasting Challenge (Changed) - Open challenge to forecast water quality in two Virginia drinking-water reservoirs, with daily targets and automatic scoring. Use when getting its targets, or formatting, validating or submitting a forecast for Falling Creek or Beaverdam Reservoir. | guide: vera-forecasting-challenge
+- LifeCLEF (Changed) - Yearly challenges on identifying species and individual animals from sound, images and text, including BirdCLEF+.
