@@ -15,7 +15,7 @@ from pathlib import Path
 
 import check
 
-LINE = ("- [Tool](https://example.org/tool) - Does a thing. | New | 1.0, 2026-01-02 | MIT | "
+LINE = ("- [Tool](https://example.org/tool) - Does a thing. Use when testing. | New | 1.0, 2026-01-02 | MIT | "
         "`pip install tool` | login: no | skill: `tool`")
 README = f"# List\n\n## Contents\n\n- [Things](#things)\n\n## Things\n\n{LINE}\n"
 SKILL = ('---\nname: {name}\ndescription: A tool. Use when testing.\nmetadata:\n  package: pypi:tool\n'
@@ -55,6 +55,13 @@ class Offline(unittest.TestCase):
 
     def test_version_differs(self):
         self.assertIn("README says 1.1", self.errors(README.replace("1.0,", "1.1,")))
+
+    def test_use_when_differs(self):
+        for line in ("Does a thing. Use when guessing.", "Does a thing."):
+            readme = README.replace("Does a thing. Use when testing.", line)
+            self.assertIn("with the skill's text: Use when testing.", self.errors(readme))
+        text = SKILL.format(name="tool").replace(" Use when testing.", "")
+        self.assertIn("has no 'Use when'", self.errors(skills={"tool": text}))
 
     def test_too_many_links(self):
         extra = "\n".join(f"[x](https://example.org/{n})" for n in range(500))

@@ -11,6 +11,7 @@
 Every entry needs a skill except three kinds, whose lines end `skill: none (<kind>)`:
 benchmark (it scores tools), list (a page to read) and skill pack (it already is skills).
 Every skill needs an entry, except those in STANDALONE.
+The "Use when ..." text that ends a skill's description also ends what its entry says it does.
 
 A link that is wrong fails the check: the page is missing (404, 410) or the host name does
 not exist. A server that is down or slow (5xx, 408, a timeout, a dropped connection) is
@@ -97,6 +98,12 @@ def read_skill(folder):
     return fm, m[2], [f"{folder.name}: {b}" for b in bad]
 
 
+def use_when(text):
+    """Return the text from "Use when" to the end, or None."""
+    at = text.find("Use when")
+    return text[at:] if at >= 0 else None
+
+
 def offline(root):
     """Return (entries, skills, errors, links)."""
     text = (root / "README.md").read_text()
@@ -123,6 +130,11 @@ def offline(root):
     for slug, e in wanted.items():
         if slug not in skills:
             continue
+        wording = use_when(str(skills[slug][0].get("description")))
+        if wording is None:
+            errors.append(f"{slug}: the skill's description has no 'Use when'")
+        elif use_when(e["what"] + ".") != wording:
+            errors.append(f"{slug}: the README line must end what it does with the skill's text: {wording}")
         meta = skills[slug][0].get("metadata") or {}
         listed = "none" if e["version"] == "no numbered release" else e["version"]
         if meta.get("version") != listed:
